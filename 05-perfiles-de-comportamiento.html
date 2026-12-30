@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfiles de comportamiento · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="perfiles-de-comportamiento">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>Perfiles de comportamiento: lo normal de cada cliente</h1><p class="lede">Lunes, 11:40 en Madrid. Patricia compra un libro por 21,80 euros. En el banco son las 05:40, el país es nuevo para su tarjeta y el perfil tiene que saber que ella avisó que viajaba.</p><p class="descargas"><a href="05-perfiles-de-comportamiento.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p><b>Patricia Rojas</b> vuela el sábado 8 de abril de 2028 a Madrid a ver a su hermano <b>Agustín</b>. El miércoles 5 marcó en la app de Banco Ejemplo «viajo a España, del 8 al 22 de abril». El lunes 10, a las 11:40 de allá, paga con su tarjeta <b>0181</b> un libro en una librería: <b>21,80 euros</b>, que a la tasa de referencia del curso de banca (1,1000 USD por euro) son <b>23,98 dólares</b>.</p><p>Para Centinela, esa compra tiene dos rarezas: un país que la tarjeta nunca vio y una hora, las <b>05:40</b> del banco, en la que Patricia no compra. Para ella es lo más normal del mundo. La diferencia la hace su <b>perfil</b>.</p></div></section>
+<section><h2>La analogía del vecino que siempre sale a las ocho: lo raro depende de quién es</h2><div class="analogia"><b>Imagínalo así</b><p>El vecino del segundo sale a las ocho, todos los días, con su maletín. Si una mañana lo ves salir a las tres, te preocupas. El enfermero del tercero, que hace turnos de noche, sale a las tres sin que nadie piense nada. La hora no es rara ni normal: es rara o normal <b>para él</b>.</p></div><div class="prose"><p>Un <b>perfil de comportamiento</b> (<i>behavioral profile</i>) es el resumen de lo que una persona, un comercio o un dispositivo suele hacer. No guarda cada operación para releerla: guarda números que la describen. Con esos números, el motor pregunta una sola cosa: ¿<b>cuánto se aleja</b> esta operación de lo habitual?</p></div></section>
+<section><h2>Del dato a la variable: monto promedio, comercios habituales, horas, países y canales</h2><div class="analogia"><b>Imagínalo así</b><p>El médico no memoriza cada día de tu vida: anota tu presión habitual, tu peso, si fumas. De esos pocos datos saca que la presión de hoy es alta <b>para ti</b>.</p></div><div class="prose"><p>Del <b>dato</b> (una compra con su monto, comercio, hora y lugar) se saca una <b>variable</b> (<i>feature</i>): un número o una categoría que resume muchos datos. Estas son algunas de las variables de Patricia, calculadas con sus compras con la tarjeta 0181, que le llegó el miércoles 12 de enero, hasta el 9 de abril: unos 90 días (datos simulados). Lo que se cuenta por tarjeta empieza con la 0181; el perfil de la clienta, en cambio, viene de la 4417 y sigue:</p><div class="tbl"><table><thead><tr><th>Variable</th><th>Valor de Patricia</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Compras al mes con la 0181</td><td>unas 38</td><td>velocidad normal</td></tr><tr><td>Monto medio</td><td>34,50</td><td>¿es un monto habitual?</td></tr><tr><td>Proporción de compras en el país</td><td>92 %</td><td>¿de dónde suele comprar?</td></tr><tr><td>Hora habitual</td><td>08:00 a 21:00</td><td>¿a qué hora?</td></tr><tr><td>Comercios en línea habituales</td><td>3</td><td>¿conoce ese comercio?</td></tr><tr><td>Países vistos</td><td>su país y comercios del exterior en línea</td><td>¿es un lugar nuevo?</td></tr></tbody></table></div><p>Otras variables salen del mismo modo: el canal más usado (chip, sin contacto, en línea), el monto mayor de los últimos tres meses, los días desde la primera compra con ese comercio. El motor no decide cuál importa: las guarda en el <b>almacén de variables</b> (<i>feature store</i>) y las reglas y modelos las consultan dentro de los pocos milisegundos del enriquecimiento (capítulo <a href="03-el-flujo-en-tiempo-real.html">3</a>).</p></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 560 300" role="img" aria-label="Perfil de Patricia en una tarjeta: compras al mes 38, monto medio 34,50, 92 por ciento en su país, hora habitual 08:00 a 21:00, 3 comercios en línea habituales y el canal y monto máximo.">
+<defs><marker id="af05-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af05-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af05-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af05-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af05-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af05-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af05-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af05-1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="150" y="8" width="260" height="40" rx="8" class="c-enl"/>
+<text x="280.0" y="32.9" text-anchor="middle" class="t t-b" style="font-size:13.5px">Perfil de Patricia (90 días)</text>
+<rect x="10" y="68" width="260" height="54" rx="8" class="c-tra"/>
+<text x="140.0" y="91.2" text-anchor="middle" class="t t-b" style="font-size:13px">Cuánto compra</text>
+<text x="140.0" y="108.2" text-anchor="middle" class="t" style="font-size:13px">unas 38 al mes</text>
+<rect x="290" y="68" width="260" height="54" rx="8" class="c-tra"/>
+<text x="420.0" y="91.2" text-anchor="middle" class="t t-b" style="font-size:13px">Cuánto gasta</text>
+<text x="420.0" y="108.2" text-anchor="middle" class="t" style="font-size:13px">media 34,50</text>
+<rect x="10" y="138" width="260" height="54" rx="8" class="c-red"/>
+<text x="140.0" y="161.2" text-anchor="middle" class="t t-b" style="font-size:13px">Dónde</text>
+<text x="140.0" y="178.2" text-anchor="middle" class="t" style="font-size:13px">92 % en su país</text>
+<rect x="290" y="138" width="260" height="54" rx="8" class="c-red"/>
+<text x="420.0" y="161.2" text-anchor="middle" class="t t-b" style="font-size:13px">Cuándo</text>
+<text x="420.0" y="178.2" text-anchor="middle" class="t" style="font-size:13px">08:00 a 21:00</text>
+<rect x="10" y="208" width="260" height="54" rx="8" class="c-apl"/>
+<text x="140.0" y="231.2" text-anchor="middle" class="t t-b" style="font-size:13px">En qué comercios</text>
+<text x="140.0" y="248.2" text-anchor="middle" class="t" style="font-size:13px">3 en línea habituales</text>
+<rect x="290" y="208" width="260" height="54" rx="8" class="c-apl"/>
+<text x="420.0" y="231.2" text-anchor="middle" class="t t-b" style="font-size:13px">Desde qué equipo</text>
+<text x="420.0" y="248.2" text-anchor="middle" class="t" style="font-size:13px">su teléfono</text>
+<text x="280" y="292" text-anchor="middle" class="t t-m" style="font-size:12px">Números y categorías: no se guardan las compras para releerlas</text>
+</svg></div><figcaption><b>El perfil de Patricia, la clienta.</b> Cada bloque es un grupo de variables. No están las 114 compras, sino lo que dicen de ella. El perfil es <b>de la clienta</b>: al cambiar de tarjeta, como en enero, su historia sigue; solo los contadores por tarjeta vuelven a empezar.</figcaption></figure><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Constructor de perfiles: alimenta un mes de compras y mete una de la banda</h3></div><p class="hint">Avanza semana a semana y mira cómo se forman las variables. Después aparece una compra de la banda: antes de pulsar «Comprobar», marca las variables que crees que se van a disparar.</p><style>
+[id="05-lab-1"] table{border-collapse:collapse;width:100%;font:500 .84rem var(--f-display)}
+[id="05-lab-1"] td{border-bottom:1px solid var(--line);padding:4px 6px}
+[id="05-lab-1"] td:last-child{font-family:var(--f-mono);text-align:right}
+[id="05-lab-1"] .af05a-h{display:flex;align-items:flex-end;gap:2px;height:70px}
+[id="05-lab-1"] .af05a-h i{flex:1;background:var(--c-enl);border-radius:2px 2px 0 0;min-height:1px}
+[id="05-lab-1"] .af05a-e{display:flex;justify-content:space-between;font:500 .72rem var(--f-mono);color:var(--muted)}
+[id="05-lab-1"] .af05a-c{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 .86rem var(--f-display)}
+[id="05-lab-1"] .af05a-b{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:8px}
+</style>
+<div class="btns"><button type="button" class="primary" id="af05a-s">Avanzar una semana</button><button type="button" id="af05a-rs">Empezar de nuevo</button></div>
+<p class="hint" id="af05a-w" aria-live="polite"></p>
+<table><tbody id="af05a-t"></tbody></table>
+<div><div class="af05a-h" id="af05a-h" role="img" aria-label="Compras de la clienta por hora del día"></div><div class="af05a-e"><span>0 h</span><span>12 h</span><span>23 h</span></div></div>
+<div class="btns"><button type="button" id="af05a-bb" disabled>Meter una compra de la banda</button></div>
+<div class="af05a-b" id="af05a-bx" hidden></div>
+<div class="readout texto" id="af05a-r" aria-live="polite"></div></div></section>
+<section><h2>Ventanas de tiempo: la última hora, el último día, los últimos noventa días</h2><div class="analogia"><b>Imagínalo así</b><p>Cuando preguntas «¿ha estado llegando tarde?», la respuesta cambia según mires la última semana o el último año. El portero mira las dos: lo de hoy, para lo urgente; lo de meses, para lo habitual.</p></div><div class="prose"><p>La misma variable significa cosas distintas según la <b>ventana</b> (<i>window</i>) en que se calcule:</p><div class="tbl"><table><thead><tr><th>Ventana</th><th>Ejemplo</th><th>Qué caza</th></tr></thead><tbody><tr><td>Última hora</td><td>compras en la última hora</td><td>pruebas de tarjeta, uso apresurado de una tarjeta robada</td></tr><tr><td>Último día</td><td>monto gastado en 24 horas</td><td>vaciado de la línea</td></tr><tr><td>Últimos 90 días</td><td>monto medio, horas y países</td><td>lo que es normal para ella</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 250" role="img" aria-label="Tres ventanas que terminan en la operación de ahora: la última hora, el último día y los últimos 90 días; las cortas detectan lo que pasa ahora y la larga describe lo normal.">
+<defs><marker id="af05-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af05-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af05-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af05-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af05-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af05-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af05-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af05-2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<path d="M20 190 L580 190" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af05-2-g)"/>
+<path d="M40 186 L40 194" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="40" y="212" text-anchor="middle" class="t t-m" style="font-size:12px">hace 90 días</text>
+<path d="M310 186 L310 194" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="310" y="212" text-anchor="middle" class="t t-m" style="font-size:12px">hace 30 días</text>
+<path d="M470 186 L470 194" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="470" y="212" text-anchor="middle" class="t t-m" style="font-size:12px">ayer</text>
+<path d="M560 186 L560 194" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="560" y="212" text-anchor="middle" class="t t-m" style="font-size:12px">ahora</text>
+<path d="M40 50 L560 50" style="fill:none;stroke:var(--c-enl);stroke-width:10"/>
+<text x="40" y="38" text-anchor="start" class="t t-b" style="font-size:12.5px">Últimos 90 días: lo normal de ella</text>
+<path d="M430 100 L560 100" style="fill:none;stroke:var(--c-tra);stroke-width:10"/>
+<text x="420" y="104" text-anchor="end" class="t t-b" style="font-size:12.5px">Último día: monto en 24 h</text>
+<path d="M535 150 L560 150" style="fill:none;stroke:var(--warm);stroke-width:10"/>
+<text x="420" y="154" text-anchor="end" class="t t-b" style="font-size:12.5px">Última hora: pruebas</text>
+<circle cx="560" cy="190" r="9" class="c-red"/>
+<text x="560" y="238" text-anchor="middle" class="t" style="font-size:12px">operación</text>
+</svg></div><figcaption><b>Tres ventanas sobre la misma historia.</b> La línea es el tiempo; las tres ventanas terminan en la operación de ahora. Las cortas reaccionan rápido y olvidan pronto; la larga cambia despacio.</figcaption></figure><div class="prose"><p>Las ventanas cortas detectan lo que pasa ahora; las largas definen la normalidad. Se guardan por separado, porque cambian a ritmos distintos.</p></div></section>
+<section><h2>Perfiles de la clienta, del comercio, del dispositivo y de la cuenta destino</h2><div class="analogia"><b>Imagínalo así</b><p>En el barrio no solo se conoce a la gente: también se sabe qué tienda cierra temprano, qué moto pasa de noche y a qué casa se le dejan paquetes que nadie recoge.</p></div><div class="prose"><p>Centinela mantiene perfiles de cuatro cosas, y cruzarlos dice más que cada uno por separado:</p><div class="tbl"><table><thead><tr><th>Perfil de</th><th>Variables de ejemplo</th><th>Lo raro</th></tr></thead><tbody><tr><td><b>Clienta</b></td><td>monto medio, horas, países, comercios</td><td>una compra que no se le parece</td></tr><tr><td><b>Comercio</b></td><td>monto típico, reclamos en 30 días, porcentaje de rechazos</td><td>un comercio con reclamos recientes</td></tr><tr><td><b>Dispositivo</b></td><td>cuántas cuentas lo han usado, desde cuándo se conoce</td><td>un teléfono que aparece en muchas cuentas</td></tr><tr><td><b>Cuenta destino</b></td><td>antigüedad, cuántos le han enviado, cuánto sale y en cuánto tiempo</td><td>una cuenta nueva que recibe de muchos y vacía de inmediato</td></tr></tbody></table></div><p>El cuarto es el que sirve contra las <b>cuentas mula</b> (<i>money mule accounts</i>, cuentas prestadas o alquiladas para recibir y sacar dinero robado; capítulo <a href="12-pagos-inmediatos-y-mulas.html">12</a>) y el tercero contra la <b>toma de cuenta</b> (<i>account takeover</i>, que un extraño entre en la cuenta de la clienta como si fuera ella; capítulo <a href="11-toma-de-cuenta.html">11</a>). Cómo se ven las relaciones entre ellos como una red está en <a href="https://aaramirez.github.io/aprendizaje-estadistico/13-grafos-contra-el-fraude.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 13</a>.</p></div><figure class="fig fig-comparacion" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 310" role="img" aria-label="La compra del libro consulta cuatro perfiles: la clienta (monto, hora, país), el comercio (reclamos y rechazos), el dispositivo (cuántas cuentas lo usan) y la cuenta destino (antigüedad y velocidad de salida); el motor junta las respuestas.">
+<defs><marker id="af05-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af05-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af05-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af05-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af05-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af05-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af05-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af05-3-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="215" y="120" width="170" height="60" rx="8" class="c-apl"/>
+<text x="300.0" y="146.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">La compra</text>
+<text x="300.0" y="162.8" text-anchor="middle" class="t" style="font-size:12.5px">23,98 en Madrid</text>
+<rect x="10" y="20" width="200" height="56" rx="8" class="c-enl"/>
+<text x="110.0" y="44.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">Clienta</text>
+<text x="110.0" y="60.8" text-anchor="middle" class="t" style="font-size:12.5px">monto, hora, país</text>
+<path d="M215 130 L110 76" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af05-3-g)"/>
+<rect x="390" y="20" width="200" height="56" rx="8" class="c-tra"/>
+<text x="490.0" y="44.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">Comercio</text>
+<text x="490.0" y="60.8" text-anchor="middle" class="t" style="font-size:12.5px">reclamos, rechazos</text>
+<path d="M385 130 L490 76" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af05-3-g)"/>
+<rect x="10" y="214" width="200" height="56" rx="8" class="c-red"/>
+<text x="110.0" y="238.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">Dispositivo</text>
+<text x="110.0" y="254.8" text-anchor="middle" class="t" style="font-size:12.5px">¿cuántas cuentas?</text>
+<path d="M215 170 L110 214" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af05-3-g)"/>
+<rect x="390" y="214" width="200" height="56" rx="8" class="c-fis"/>
+<text x="490.0" y="238.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">Cuenta destino</text>
+<text x="490.0" y="254.8" text-anchor="middle" class="t" style="font-size:12.5px">antigüedad, salidas</text>
+<path d="M385 170 L490 214" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af05-3-g)"/>
+<text x="300" y="296" text-anchor="middle" class="t t-m" style="font-size:12px">La cuenta destino solo aplica a transferencias</text>
+</svg></div><figcaption><b>Cuatro perfiles para una compra.</b> La compra del libro consulta los cuatro: cada uno responde desde su lado. Ninguno decide solo; el motor junta las respuestas.</figcaption></figure></section>
+<section><h2>Calcular en flujo: actualizar el perfil con cada evento sin releer toda la historia</h2><div class="analogia"><b>Imagínalo así</b><p>Para saber tu saldo, el banco no suma todos tus movimientos desde que abriste la cuenta: tiene un saldo y le aplica el último. El perfil hace igual con sus números.</p></div><div class="prose"><p>El perfil se <b>actualiza en flujo</b> (<i>streaming</i>): cada evento entra por la <b>cola de eventos</b> (<i>event queue</i>, la fila donde se anotan las operaciones para procesarlas en orden), un proceso lee el perfil guardado, lo ajusta con ese evento y lo vuelve a guardar. No se relee la historia.</p><p>Para el monto medio se usa un <b>promedio móvil exponencial</b> (<b>EWMA</b>, <i>exponentially weighted moving average</i>): la media nueva es una mezcla de la compra nueva y de la media anterior.</p><div class="math-display">m_{\text{nueva}} = \alpha\,x + (1-\alpha)\,m_{\text{anterior}}</div><p>Aquí <span class="math">x</span> es el monto de la compra, <span class="math">m</span> la media guardada y <span class="math">\alpha</span> el peso de lo nuevo. Centinela usa <span class="math">\alpha = 0{,}05</span> para los montos de la clienta: la memoria efectiva es de unas <span class="math">2/\alpha - 1 = 39</span> compras, casi un mes de Patricia. Lo viejo pesa cada vez menos, sin tener que borrar nada. La dispersión (cuánto suelen variar los montos) se lleva del mismo modo, con la <b>varianza</b> (<i>variance</i>, el promedio de las distancias a la media al cuadrado) <span class="math">v</span>:</p><div class="math-display">v_{\text{nueva}} = (1-\alpha)\,\bigl(v_{\text{anterior}} + \alpha\,(x-m_{\text{anterior}})^2\bigr)</div><p>Con dos números por variable, la media y la varianza, el motor sabe qué es habitual y cuánto suele moverse. La raíz de la varianza es la <b>desviación típica</b> (<i>standard deviation</i>, cuánto se suele alejar un monto de la media) <span class="math">s=\sqrt{v}</span>.</p></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 600 400" role="img" aria-label="Actualización en flujo del perfil: la compra entra por la cola de eventos, el proceso de flujo lee el perfil, calcula la media y los contadores nuevos, los guarda en el almacén de variables y la siguiente autorización los lee.">
+<defs><marker id="af05-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af05-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af05-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af05-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af05-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af05-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af05-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af05-4-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="6.0" y="8" width="138.0" height="44" rx="8" class="c-tra"/>
+<text x="75.0" y="26.3" text-anchor="middle" class="t t-b" style="font-size:12px">Cola de</text>
+<text x="75.0" y="42.3" text-anchor="middle" class="t" style="font-size:12px">eventos</text>
+<rect x="156.0" y="8" width="138.0" height="44" rx="8" class="c-enl"/>
+<text x="225.0" y="26.3" text-anchor="middle" class="t t-b" style="font-size:12px">Proceso</text>
+<text x="225.0" y="42.3" text-anchor="middle" class="t" style="font-size:12px">de flujo</text>
+<rect x="306.0" y="8" width="138.0" height="44" rx="8" class="c-red"/>
+<text x="375.0" y="26.3" text-anchor="middle" class="t t-b" style="font-size:12px">Almacén de</text>
+<text x="375.0" y="42.3" text-anchor="middle" class="t" style="font-size:12px">variables</text>
+<rect x="456.0" y="8" width="138.0" height="44" rx="8" class="c-apl"/>
+<text x="525.0" y="26.3" text-anchor="middle" class="t t-b" style="font-size:12px">Motor en la</text>
+<text x="525.0" y="42.3" text-anchor="middle" class="t" style="font-size:12px">autorización</text>
+<line x1="75.0" y1="52" x2="75.0" y2="388" class="vida"/>
+<line x1="225.0" y1="52" x2="225.0" y2="388" class="vida"/>
+<line x1="375.0" y1="52" x2="375.0" y2="388" class="vida"/>
+<line x1="525.0" y1="52" x2="525.0" y2="388" class="vida"/>
+<path d="M79.0 86 L221.0 86" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af05-4-tra)"/>
+<text x="150.0" y="78" text-anchor="middle" class="t" style="font-size:11.5px">① evento: compra</text>
+<path d="M229.0 132 L371.0 132" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af05-4-enl)"/>
+<text x="300.0" y="124" text-anchor="middle" class="t" style="font-size:11.5px">② leer perfil</text>
+<path d="M371.0 178 L229.0 178" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af05-4-g)"/>
+<text x="300.0" y="170" text-anchor="middle" class="t" style="font-size:11.5px">media, varianza</text>
+<path d="M225.0 212 h28 v16 h-24" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af05-4-enl)"/>
+<text x="259.0" y="224" text-anchor="start" class="t" style="font-size:11.5px">③ calcular</text>
+<path d="M229.0 270 L371.0 270" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af05-4-enl)"/>
+<text x="300.0" y="262" text-anchor="middle" class="t" style="font-size:11.5px">④ guardar</text>
+<path d="M521.0 316 L379.0 316" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af05-4-apl)"/>
+<text x="450.0" y="308" text-anchor="middle" class="t" style="font-size:11.5px">⑤ leer (siguiente compra)</text>
+<path d="M379.0 362 L521.0 362" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af05-4-g)"/>
+<text x="450.0" y="354" text-anchor="middle" class="t" style="font-size:11.5px">variables al día</text>
+</svg></div><figcaption><b>Actualizar sin releer.</b> ① la operación entra por la cola de eventos; ② el proceso de flujo lee el perfil; ③ calcula la media y los contadores nuevos; ④ los guarda en el almacén; ⑤ la siguiente autorización los lee. La cola permite que esto ocurra sin demorar la respuesta a la compra.</figcaption></figure><div class="prose"><p>Así se hace con un motor de flujo como Apache Flink o con un programa propio sobre Kafka (dos ejemplos del mercado). Hay que cuidar que la variable con la que se entrenó un modelo sea la misma que se calcula en vivo, algo que resuelven los <b>almacenes de variables</b> como Feast; el detalle está en <a href="https://aaramirez.github.io/mlops/04-feature-stores.html" target="_blank" rel="noopener">IA en producción, cap. 4</a>.</p></div></section>
+<section><h2>La clienta nueva sin historia y la que se va de viaje</h2><div class="analogia"><b>Imagínalo así</b><p>El portero nuevo no sabe nada de la familia que se mudó ayer. Al principio se guía por lo que hacen los demás del edificio; con las semanas, aprende los horarios de cada uno.</p></div><div class="prose"><p>Una <b>clienta nueva</b> no tiene perfil: se llama <b>arranque en frío</b> (<i>cold start</i>). Se usa lo que se sabe de clientas parecidas (su tipo de cuenta, su región) como punto de partida y se le da peso a lo propio según crece la historia. Mientras tanto el motor es más prudente: retos, límites más bajos y vigilancia.</p><p>El <b>viaje</b> es el caso contrario: hay historia, pero de repente deja de servir. Patricia avisó el 5 de abril, y el aviso cambia tres cosas del perfil del 8 al 22:</p><ol class="steps"><li><span><b>España</b> se trata como país habitual.</span></li><li><span>La hora se mira en la hora local de allá, no en la del banco: 11:40 en Madrid es una hora normal aunque en el banco sean las 05:40.</span></li><li><span>Al terminar el viaje, el permiso <b>caduca solo</b>.</span></li></ol><p>El aviso no apaga el motor. Un fraude en otro país, o una compra enorme, sigue siendo raro. Y si la clienta no avisa, el motor no la debe castigar sin más: en una compra en línea puede <b>retar</b> (pedirle que confirme en la app) en lugar de rechazar; con chip no se reta y solo se rechaza desde 900 puntos (capítulo <a href="07-la-decision.html">7</a>).</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La clienta de viaje: avísale al motor o no</h3></div><p class="hint">Ocho compras entre el 8 y el 23 de abril, algunas de Patricia y otras no. Elige si el banco recibió el aviso y pulsa «Evaluar»: ¿qué compras marca como raras cada versión? Antes de pulsar, anota tu apuesta.</p><style>
+[id="05-lab-2"] ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+[id="05-lab-2"] li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:grid;gap:2px;font:500 .86rem var(--f-display)}
+[id="05-lab-2"] li.af05b-bien{border-color:var(--good)}
+[id="05-lab-2"] li.af05b-mal{border-color:var(--warm)}
+[id="05-lab-2"] li small{color:var(--muted)}
+</style>
+<div class="opciones"><label>El banco, ¿recibió el aviso de viaje a España (8 al 22-4)?
+<select id="af05b-a"><option value="no">No avisó</option><option value="si">Sí avisó</option></select></label></div>
+<p class="hint">Regla de juguete: solo cuenta señales (ninguna: «sin señales»; una: «para mirar»; dos o más: «muy rara»). No es la decisión real: Centinela puntúa y aplica su matriz, y una compra con chip no se reta.</p>
+<ul id="af05b-l"></ul>
+<div class="btns"><button type="button" class="primary" id="af05b-go">Evaluar</button></div>
+<div class="readout texto" id="af05b-r" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El perfil de Patricia, con dos números por variable</h3></div><p>En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af05_perfil.py</code>. Los datos son simulados.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># El perfil de Patricia en 90 días y tres compras del viaje a Madrid. Simulado.</span>
+<span class="ln">import math</span>
+<span class="ln">import random</span>
+<span class="ln">from collections import Counter</span>
+<span class="ln">from datetime import datetime, timedelta</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln">ALFA = 0.05                                   # peso de la compra nueva</span>
+<span class="ln">INICIO = datetime(2028, 1, 12)                # le llega la 0181</span>
+<span class="ln">FIN = datetime(2028, 4, 10)                   # primera compra en Madrid</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def historia():</span>
+<span class="ln">    n = 114                                   # unas 38 compras al mes</span>
+<span class="ln">    montos = [random.lognormvariate(3.3, 0.65) for _ in range(n)]</span>
+<span class="ln">    factor = 34.50 * n / sum(montos)</span>
+<span class="ln">    compras = []</span>
+<span class="ln">    for i, m in enumerate(montos):</span>
+<span class="ln">        dia = INICIO + timedelta(days=random.randrange((FIN - INICIO).days))</span>
+<span class="ln">        hora = random.choices(range(8, 22), weights=[3, 4, 5, 6, 9, 8, 6, 5, 6, 9, 10, 8, 5, 3])[0]</span>
+<span class="ln">        cuando = dia.replace(hour=hora, minute=random.randrange(60))</span>
+<span class="ln">        pais = "ZZ" if i % 13 else "ext"      # 1 de cada 13 compras, en comercios de fuera</span>
+<span class="ln">        compras.append((cuando, round(m * factor, 2), pais))</span>
+<span class="ln">    return sorted(compras)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def perfil_en_flujo(compras):</span>
+<span class="ln">    """Actualiza media, varianza, horas y países con cada compra, sin releer nada."""</span>
+<span class="ln">    media, var, horas, paises = compras[0][1], 0.0, Counter(), Counter()</span>
+<span class="ln">    for cuando, monto, pais in compras:</span>
+<span class="ln">        d = monto - media</span>
+<span class="ln">        media += ALFA * d</span>
+<span class="ln">        var = (1 - ALFA) * (var + ALFA * d * d)</span>
+<span class="ln">        horas[cuando.hour] += 1</span>
+<span class="ln">        paises[pais] += 1</span>
+<span class="ln">    return media, var, horas, paises</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">compras = historia()</span>
+<span class="ln">media, var, horas, paises = perfil_en_flujo(compras)</span>
+<span class="ln">total = len(compras)</span>
+<span class="ln">print(f"{total} compras · media simple {sum(c[1] for c in compras) / total:.2f}")</span>
+<span class="ln">print(f"media móvil exponencial (alfa={ALFA}) {media:.2f} · desviación típica {math.sqrt(var):.2f}")</span>
+<span class="ln">print(f"en el país {paises['ZZ'] / total:.0%} · entre las 08:00 y las 21:59 "</span>
+<span class="ln">      f"{sum(horas.values()) and sum(v for h, v in horas.items() if 8 &lt;= h &lt;= 21) / total:.0%}")</span>
+<span class="ln">ultimos30 = [c for c in compras if c[0] &gt;= FIN - timedelta(days=30)]</span>
+<span class="ln">print(f"en los últimos 30 días: {len(ultimos30)} compras por {sum(c[1] for c in ultimos30):.2f}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def evaluar(nombre, monto, hora_local_alli, hora_del_banco, pais, aviso):</span>
+<span class="ln">    z = (monto - media) / math.sqrt(var)</span>
+<span class="ln">    cubre = aviso and pais == "ES"            # el aviso fue para España</span>
+<span class="ln">    pais_conocido = pais in paises or cubre</span>
+<span class="ln">    hora = hora_local_alli if cubre else hora_del_banco</span>
+<span class="ln">    senales = []</span>
+<span class="ln">    if z &gt; 3:</span>
+<span class="ln">        senales.append(f"monto muy alto (z={z:.1f}, {monto / media:.1f} veces la media)")</span>
+<span class="ln">    if not pais_conocido:</span>
+<span class="ln">        senales.append("país nunca visto")</span>
+<span class="ln">    if not 8 &lt;= hora &lt;= 21:</span>
+<span class="ln">        senales.append(f"hora rara ({hora:02d}h)")</span>
+<span class="ln">    print(f"  {nombre:34} z={z:5.1f}  señales: {', '.join(senales) or 'ninguna'}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for aviso in (False, True):</span>
+<span class="ln">    print(f"\n{'Con' if aviso else 'Sin'} aviso de viaje:")</span>
+<span class="ln">    evaluar("Librería en Madrid, 23,98", 23.98, 11, 5, "ES", aviso)</span>
+<span class="ln">    evaluar("Cena en Madrid, 46,20", 46.20, 21, 15, "ES", aviso)</span>
+<span class="ln">    evaluar("Inventada: 410,00 en otro país", 410.00, 4, 22, "XX", aviso)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 69 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af05_perfil.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara la media simple con la media móvil: ¿por qué no coinciden?</span></li><li><span>Cambia <code>ALFA</code> por 0,3 y mira cuánto cambia la media.</span></li><li><span>Cambia en la compra inventada el monto de 410,00 a 60,00.</span></li></ol><p><b>Qué observar:</b> salen 114 compras con media simple <b>34,50</b> y media móvil <b>32,20</b>, porque la móvil pesa más las últimas semanas; desviación típica <b>17,85</b>; <b>92 %</b> en el país. Sin aviso, la librería de Madrid dispara dos señales (país nunca visto y hora rara, las 05h) y la cena, una; con aviso, ninguna. La compra inventada de 410,00 sigue saliendo con <code>z=21,2</code>, unas 13 veces la media, avisara o no: el aviso explica el país, no el monto.</p></div></section>
+<section><h2>Desviación del perfil: cuánto se aleja esta operación de lo normal de ella</h2><div class="analogia"><b>Imagínalo así</b><p>Que alguien mida dos metros llama la atención en un salón de clases y no en un equipo de baloncesto. Lo raro es la distancia al grupo al que pertenece, medida en lo que ese grupo suele variar.</p></div><div class="prose"><p>Para que la distancia sea comparable, se mide en desviaciones típicas. Es la <b>puntuación z</b> (<i>z-score</i>):</p><div class="math-display">z = \frac{x - m}{s}</div><p>Con la media móvil 32,20 y la desviación 17,85 de la práctica, la librería de 23,98 da <span class="math">z = -0{,}5</span> (normal) y una compra de 410,00 da <span class="math">z = 21</span>. No es lo único: también cuentan el <b>cociente</b> (cuántas veces la media: 410,00 es 13 veces), si el país o el comercio son <b>nuevos</b> (sí o no) y cuántas compras hubo hace poco. El motor combina muchas de estas desviaciones; el modelo del capítulo <a href="06-modelos-y-puntuacion.html">6</a> las pesa.</p><p>Los montos tienen una forma muy inclinada (muchos pequeños y pocos grandes), así que en la práctica se suele calcular el <span class="math">z</span> sobre el logaritmo del monto, que la suaviza. Y hay que poner un piso a la desviación: con solo dos compras iguales, <span class="math">s=0</span> y <span class="math">z</span> se dispara sin sentido.</p></div><figure class="fig fig-comparacion" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 600 300" role="img" aria-label="Curva del comportamiento habitual de Patricia en montos, centrada en 32 con desviación 18; la compra de 23,98 cae en el centro y la de 410 queda a 21 desviaciones, muy fuera.">
+<defs><marker id="af05-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af05-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af05-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af05-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af05-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af05-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af05-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af05-5-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<path d="M40.0 187.8 L47.2 180.9 L54.4 173.2 L61.6 164.5 L68.8 155.1 L76.0 145.1 L83.2 134.5 L90.4 123.7 L97.6 112.9 L104.8 102.3 L112.0 92.3 L119.2 83.2 L126.4 75.3 L133.6 68.8 L140.8 64.0 L148.0 61.0 L155.2 60.0 L162.4 61.0 L169.6 63.9 L176.8 68.7 L184.0 75.2 L191.2 83.1 L198.4 92.2 L205.6 102.2 L212.8 112.8 L220.0 123.6 L227.2 134.4 L234.4 145.0 L241.6 155.0 L248.8 164.4 L256.0 173.1 L263.2 180.9 L270.4 187.8 L277.6 193.8 L284.8 198.9 L292.0 203.3 L299.2 206.9 L306.4 209.9 L313.6 212.3 L320.8 214.2 L328.0 215.7 L335.2 216.8 L342.4 217.7 L349.6 218.3 L356.8 218.8 L364.0 219.2 L371.2 219.4 L378.4 219.6 L385.6 219.7 L392.8 219.8" style="fill:none;stroke:var(--c-enl);stroke-width:2.5"/>
+<path d="M30 220 L590 220" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af05-5-g)"/>
+<text x="40.0" y="238" text-anchor="middle" class="t t-m" style="font-size:11.5px">0</text>
+<text x="155.2" y="238" text-anchor="middle" class="t t-m" style="font-size:11.5px">32</text>
+<text x="284.8" y="238" text-anchor="middle" class="t t-m" style="font-size:11.5px">68</text>
+<text x="385.6" y="238" text-anchor="middle" class="t t-m" style="font-size:11.5px">96</text>
+<path d="M126.328 220 L126.328 75" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5"/>
+<text x="112.328" y="64" text-anchor="end" class="t t-b" style="font-size:12px">libro 23,98</text>
+<text x="112.328" y="80" text-anchor="end" class="t" style="font-size:12px">z = −0,5</text>
+<line x1="420" y1="212" x2="440" y2="228" class="ln"/><line x1="430" y1="212" x2="450" y2="228" class="ln"/>
+<path d="M520 220 L520 110" style="fill:none;stroke:var(--warm);stroke-width:3"/>
+<text x="520" y="96" text-anchor="middle" class="t t-b" style="font-size:12.5px">410,00</text>
+<text x="520" y="80" text-anchor="middle" class="t" style="font-size:12px">z = 21</text>
+<text x="130" y="270" text-anchor="middle" class="t t-m" style="font-size:12px">media 32,20</text>
+<text x="360" y="270" text-anchor="middle" class="t t-m" style="font-size:12px">el eje se corta antes de 410</text>
+</svg></div><figcaption><b>Lejos de lo normal.</b> La curva es el comportamiento habitual de Patricia (simplificado) y las marcas son dos operaciones. La librería cae en el centro; la de 410,00, muy fuera. La distancia se cuenta en desviaciones típicas.</figcaption></figure><div class="prose"><p>Otros caminos para «lo raro» son aprender la forma normal de los datos sin etiquetas, como el <b>agrupamiento</b> (<i>clustering</i>, juntar operaciones parecidas para ver cuáles no caen en ningún grupo) o los <b>autocodificadores</b> (<i>autoencoders</i>, redes que aprenden a copiar lo normal y copian mal lo raro): <a href="https://aaramirez.github.io/aprendizaje-estadistico/09-no-supervisado.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 9</a> y <a href="https://aaramirez.github.io/aprendizaje-profundo/08-representaciones-y-generacion.html" target="_blank" rel="noopener">Aprendizaje profundo, cap. 8</a>.</p></div><div class="ml"><b>En la práctica</b><p>El perfil se vuelve viejo y se contamina. Si la banda compra varias veces con una tarjeta y el perfil aprende de esas compras, al cabo de un rato las ve como normales. Por eso muchos sistemas no actualizan la media con operaciones retadas y no confirmadas, y la corrigen cuando llega la etiqueta de fraude.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de pagos de la región notó que las tarjetas de viajeras frecuentes se bloqueaban en cada salida. Su motor comparaba la hora del comercio extranjero con las horas habituales en la zona del banco, sin convertirla. Bastó calcular la hora local de cada compra antes de compararla para bajar esos bloqueos.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Lo sospechoso no es absoluto: es la distancia entre esta operación y lo que esa clienta suele hacer.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el perfil guarda números y no todas las compras?</summary><p>Porque hay que responder en milisegundos y actualizar sin releer la historia.</p></details><details><summary>¿Qué hace el peso <span class="math">\alpha</span> en el promedio móvil exponencial?</summary><p>Decide cuánto pesa la compra nueva; con <span class="math">\alpha</span> pequeña la memoria es larga, con <span class="math">\alpha</span> grande, corta.</p></details><details><summary>¿Por qué un monto de 410,00 es raro para Patricia y quizá no para otra clienta?</summary><p>Porque su media es 32,20 con desviación 17,85; otra con montos habituales de cientos tendría un <span class="math">z</span> bajo.</p></details><details><summary>¿Qué cambia el aviso de viaje y qué no?</summary><p>Cambia el país y la hora habitual durante unas fechas; no cambia que un monto enorme sea raro.</p></details><details><summary>¿Qué es el arranque en frío?</summary><p>La situación de una clienta o comercio sin historia: se usan clientas parecidas y más prudencia.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el algoritmo de Welford y por qué es más estable que sumar cuadrados?<small>Pista: busca «Welford online variance».</small></li><li>¿Cómo sabe un filtro de Bloom si un comercio ya se vio sin guardar la lista completa?<small>Pista: busca «Bloom filter».</small></li><li>¿Qué es la «fuga de información del futuro» al calcular variables para entrenar un modelo?<small>Pista: busca «point in time correct feature join».</small></li><li>¿Qué pide la protección de datos personales sobre los perfiles automatizados?<small>Pista: busca «RGPD decisiones automatizadas perfilado».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm" target="_blank" rel="noopener">NIST: cartas de control EWMA (inglés) <small>manual de estadística</small></a><a class="vid" href="https://fanf2.user.srcf.net/hermes/doc/antiforgery/stats.pdf" target="_blank" rel="noopener">Tony Finch: cálculo incremental de media y varianza ponderadas (inglés, PDF) <small>nota técnica</small></a><a class="vid" href="https://fraud-detection-handbook.github.io/fraud-detection-handbook/Chapter_3_GettingStarted/BaselineFeatureTransformation.html" target="_blank" rel="noopener">Manual de detección de fraude: transformaciones de variables (inglés) <small>libro abierto</small></a><a class="vid" href="https://docs.feast.dev/" target="_blank" rel="noopener">Feast: almacén de variables de código abierto (inglés) <small>documentación</small></a><a class="vid" href="https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/" target="_blank" rel="noopener">Apache Flink: ventanas sobre flujos (inglés) <small>documentación</small></a><a class="vid" href="https://aaramirez.github.io/proteccion-de-datos/temario.html" target="_blank" rel="noopener">Protección de datos <small>el curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let s=44;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};
+  const HP=[8,9,10,11,12,13,14,16,17,18,19,20,19,18,12,12];
+  const compras=[];
+  for(let d=0;d<28;d++){const n=1+(rnd()<0.3?1:0)+(rnd()<0.1?1:0);for(let i=0;i<n;i++){const r=rnd();compras.push({d:d,m:Math.round(Math.exp(3.2+1.1*(rnd()-0.5)+0.6*(rnd()-0.5))*100),h:HP[Math.floor(rnd()*HP.length)],p:r<0.92?'su país':'comercio del exterior',c:['Supermercados La Plaza','Farmacia del barrio','Cafetería','Cine en Casa','Hogar Ejemplo','Tienda de ropa'][Math.floor(rnd()*6)]});}}
+  const esc=3450*compras.length/compras.reduce((a,x)=>a+x.m,0);compras.forEach(x=>x.m=Math.round(x.m*esc));
+  const f=c=>(c/100).toFixed(2).replace('.',',');
+  const BANDA=[{t:'410,00 a las 03:40, comercio de otro país, desde un teléfono nunca visto',m:41000,h:3,p:'país nuevo',c:'tienda desconocida',e:true},
+    {t:'1,99 a las 14:00, comercio de su país que nunca usó, desde un teléfono nunca visto',m:199,h:14,p:'su país',c:'tienda desconocida',e:true}];
+  let sem=0,k=0;
+  function perfil(){
+    const L=compras.filter(x=>x.d<sem*7);let m=L.length?L[0].m:0,v=0;const h=Array(24).fill(0),com=new Set(),pa=new Set();
+    L.forEach(x=>{const d=x.m-m;m+=0.05*d;v=0.95*(v+0.05*d*d);h[x.h]++;com.add(x.c);pa.add(x.p);});
+    return {n:L.length,m:m,sd:Math.sqrt(v),h:h,com:com,pa:pa,ult:L.filter(x=>x.d>=sem*7-7).length};
+  }
+  function draw(){
+    const p=perfil();
+    $('#af05a-w').textContent=sem?('Semana '+sem+' de 4: '+p.n+' compras acumuladas.'):'Sin historia todavía. Pulsa «Avanzar una semana».';
+    const hs=p.h.map((x,i)=>x?i:null).filter(x=>x!==null);
+    $('#af05a-t').innerHTML=[['Compras acumuladas',p.n],['Compras en la última semana',sem?p.ult:0],['Monto medio (móvil, α = 0,05)',p.n?f(p.m):'—'],['Desviación típica',p.n>1?f(p.sd):'—'],['Horas en que compra',hs.length?hs[0]+':00 a '+hs[hs.length-1]+':59':'—'],['Comercios vistos',p.com.size],['Países vistos',[...p.pa].join(', ')||'—']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');
+    const mx=Math.max(1,...p.h);
+    $('#af05a-h').innerHTML=p.h.map(x=>'<i style="height:'+(x/mx*100)+'%"></i>').join('');
+    $('#af05a-s').disabled=sem>=4;$('#af05a-bb').disabled=sem<4;
+  }
+  const limpia=()=>{$('#af05a-bx').hidden=true;$('#af05a-r').innerHTML='<span>Forma el perfil con las 4 semanas y después mete una compra de la banda.</span>';};
+  $('#af05a-s').addEventListener('click',()=>{sem=Math.min(4,sem+1);draw();});
+  $('#af05a-rs').addEventListener('click',()=>{sem=0;k=0;limpia();draw();});
+  $('#af05a-bb').addEventListener('click',()=>{
+    const b=BANDA[k%BANDA.length];k++;const bx=$('#af05a-bx');bx.hidden=false;
+    bx.innerHTML='<b>Llega: '+b.t+'</b><div class="af05a-c">'+['monto','hora','país','comercio','equipo'].map(x=>'<label><input type="checkbox" value="'+x+'"> '+x+'</label>').join('')+'</div><div class="btns"><button type="button" class="primary" id="af05a-ok">Comprobar</button></div>';
+    $('#af05a-r').innerHTML='<span>Marca las variables que crees que se disparan.</span>';
+    $('#af05a-ok').addEventListener('click',()=>{
+      const p=perfil(),z=(b.m-p.m)/p.sd;
+      const real={monto:z>3,hora:p.h[b.h]===0,'país':!p.pa.has(b.p),comercio:!p.com.has(b.c),equipo:b.e};
+      const det={monto:'z = '+z.toFixed(1).replace('.',','),hora:'compras a las '+b.h+':00 en su historia: '+p.h[b.h],'país':b.p,comercio:b.c,equipo:'teléfono nunca visto'};
+      const marc=[...bx.querySelectorAll('input:checked')].map(i=>i.value);
+      const ac=Object.keys(real).filter(x=>real[x]===marc.includes(x)).length;
+      $('#af05a-r').innerHTML='<span class="'+(ac===5?'ok':'warn')+'">Acertaste '+ac+' de 5.</span>'+Object.keys(real).map(x=>'<span>'+x+': '+(real[x]?'<b>se dispara</b>':'normal')+' ('+det[x]+')</span>').join('');
+    });
+  });
+  limpia();draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // hb: hora del banco; hl: hora del lugar; p: país; f: fecha de abril
+  const C=[
+    {t:'8-4 · cafetería del aeropuerto, su país, 12,50 (chip)',f:8,m:12.5,hb:7,hl:7,p:'ZZ',ba:false},
+    {t:'10-4 · librería en Madrid, 23,98 (chip)',f:10,m:23.98,hb:5,hl:11,p:'ES',ba:false},
+    {t:'11-4 · cena en Madrid, 46,20 (chip)',f:11,m:46.2,hb:15,hl:21,p:'ES',ba:false},
+    {t:'13-4 · compra en línea de 410,00 en un comercio de otro país, teléfono nuevo',f:13,m:410,hb:22,hl:22,p:'XX',ba:true},
+    {t:'14-4 · supermercado en Madrid, 33,00 (chip)',f:14,m:33,hb:13,hl:19,p:'ES',ba:false},
+    {t:'16-4 · compra en línea de 1,99 en otro país, teléfono nuevo',f:16,m:1.99,hb:4,hl:4,p:'XX',ba:true},
+    {t:'18-4 · excursión a Lisboa, 18,00 (chip)',f:18,m:18,hb:8,hl:13,p:'PT',ba:false},
+    {t:'23-4 · aeropuerto de Madrid (vuelo atrasado), 15,00 (chip)',f:23,m:15,hb:6,hl:12,p:'ES',ba:false}];
+  function evaluar(c,aviso){
+    const cubierto=aviso&&c.f>=8&&c.f<=22&&c.p==='ES';
+    const enViaje=aviso&&c.f>=8&&c.f<=22;
+    const s=[];
+    if(c.p!=='ZZ'&&!cubierto)s.push('país nuevo');
+    const h=enViaje?c.hl:c.hb;
+    if(h<8||h>21)s.push('hora rara ('+h+' h)');
+    if((c.m-32.20)/17.85>3)s.push('monto muy alto');
+    return {s:s,d:s.length===0?'sin señales':s.length===1?'para mirar':'muy rara'};
+  }
+  const lista=()=>{$('#af05b-l').innerHTML=C.map(c=>'<li><span>'+c.t+'</span></li>').join('');$('#af05b-r').innerHTML='<span>Elige y pulsa «Evaluar».</span>';};
+  $('#af05b-go').addEventListener('click',()=>{
+    const av=$('#af05b-a').value==='si';let marcadas=0,hon=0,fr=0,esc=0;
+    $('#af05b-l').innerHTML=C.map(c=>{const r=evaluar(c,av),bien=c.ba?r.s.length>0:r.s.length===0;
+      if(!c.ba&&r.s.length)hon++;if(c.ba&&r.s.length)fr++;if(c.ba&&!r.s.length)esc++;if(r.s.length)marcadas++;
+      return '<li class="'+(bien?'af05b-bien':'af05b-mal')+'"><span>'+c.t+'</span><span><b>'+r.d+'</b>'+(r.s.length?' por '+r.s.join(', '):'')+'</span><small>Era '+(c.ba?'de la banda':'de Patricia')+'.</small></li>';}).join('');
+    $('#af05b-r').innerHTML='<span class="big">'+(av?'Con':'Sin')+' aviso: marca '+marcadas+' compras; '+hon+' eran de Patricia.</span><span>De la banda, marca '+fr+' de 2 y no ve '+esc+'.</span><span>Cambia la opción y vuelve a evaluar para comparar.</span>';
+  });
+  $('#af05b-a').addEventListener('change',lista);
+  lista();
+})();
+</script>
+</body>
+</html>

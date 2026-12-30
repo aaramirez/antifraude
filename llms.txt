@@ -9,3 +9,27 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/antifraude/temario.md)
+
+## Parte 1 · El adversario
+
+- [01. El guardia que decide](https://aaramirez.github.io/antifraude/01-el-guardia-que-decide.md)
+- [02. Tipos de fraude](https://aaramirez.github.io/antifraude/02-tipos-de-fraude.md)
+
+## Parte 2 · Cómo decide el motor
+
+- [03. El flujo en tiempo real](https://aaramirez.github.io/antifraude/03-el-flujo-en-tiempo-real.md)
+- [04. Reglas](https://aaramirez.github.io/antifraude/04-reglas.md)
+- [05. Perfiles de comportamiento](https://aaramirez.github.io/antifraude/05-perfiles-de-comportamiento.md)
+- [06. Modelos y puntuación](https://aaramirez.github.io/antifraude/06-modelos-y-puntuacion.md)
+- [07. La decisión](https://aaramirez.github.io/antifraude/07-la-decision.md)
+
+## Parte 3 · El costo de equivocarse
+
+- [08. Falsos positivos](https://aaramirez.github.io/antifraude/08-falsos-positivos.md)
+- [09. Casos y analistas](https://aaramirez.github.io/antifraude/09-casos-y-analistas.md)
+- [10. Ajustar sin romper](https://aaramirez.github.io/antifraude/10-ajustar-sin-romper.md)
+
+## Parte 4 · Fraude en los canales digitales
+
+- [11. Toma de cuenta](https://aaramirez.github.io/antifraude/11-toma-de-cuenta.md)
+- [12. Pagos inmediatos y mulas](https://aaramirez.github.io/antifraude/12-pagos-inmediatos-y-mulas.md)

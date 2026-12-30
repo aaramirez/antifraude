@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toma de cuenta · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="toma-de-cuenta">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 12</span><h1>Toma de cuenta: dispositivo, sesión y comportamiento</h1><p class="lede">Jueves 5 de octubre de 2028, 01:26. Alguien entra a la app de Banco Ejemplo con la clave correcta de Patricia y el código correcto del mensaje de texto. Todo lo que se pide para entrar, lo tiene. Este capítulo muestra lo que igual lo delata.</p><p class="descargas"><a href="11-toma-de-cuenta.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Miércoles 4 de octubre de 2028, 18:40. En una tienda de <b>Móvil Ejemplo</b>, el operador celular del país, alguien presenta un documento falso y pide un duplicado de la <b>SIM</b> (<i>Subscriber Identity Module</i>, el chip que identifica la línea del teléfono) de <b>Patricia Rojas</b>. Son <b>los Halcones</b>, la banda que compra datos filtrados, prueba tarjetas y toma cuentas. El empleado hace el trámite.</p><p>A las <b>01:12</b> del jueves, Móvil Ejemplo activa la SIM nueva. A las <b>01:20</b>, el teléfono de Patricia, que duerme, pierde la señal. A las <b>01:26</b>, desde otro país, un programa abre la app de Banco Ejemplo con su usuario, su clave (robada en un correo falso) y, cuando el banco envía el código por <b>SMS</b> (<i>Short Message Service</i>, mensaje de texto), ese código llega a la SIM que los ladrones tienen en la mano.</p><p>La pregunta de este capítulo es la del portero: si la llave es la correcta, ¿qué más queda por mirar? La respuesta de Centinela llegó en 68 milisegundos. El dinero perdido fue <b>0</b>.</p></div><figure class="fig fig-flujo" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 440 470" role="img" aria-label="La cadena de una toma de cuenta con duplicado de SIM: robar la clave, duplicar la SIM, entrar a la app, enrolar otro teléfono y vaciar la cuenta, con el lugar donde puede cortarse cada paso.">
+<defs><marker id="af11-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af11-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af11-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af11-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af11-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af11-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af11-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="30" width="210" height="56" rx="8" class="c-red"/>
+<text x="115" y="55" text-anchor="middle" class="t t-b" style="font-size:12px">① Conseguir la clave</text>
+<text x="115" y="70" text-anchor="middle" class="t" style="font-size:12px">correo falso</text>
+<rect x="240" y="30" width="190" height="56" rx="8" class="c-enl"/>
+<text x="335" y="62" text-anchor="middle" class="t" style="font-size:11.5px">avisos y llaves de acceso</text>
+<path d="M238 58 L222 58" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af11-1-enl)"/>
+<path d="M115 88 L115 116" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-1-g)"/>
+<rect x="10" y="118" width="210" height="56" rx="8" class="c-red"/>
+<text x="115" y="143" text-anchor="middle" class="t t-b" style="font-size:12px">② Duplicar la SIM</text>
+<text x="115" y="158" text-anchor="middle" class="t" style="font-size:12px">documento falso en una tienda</text>
+<rect x="240" y="118" width="190" height="56" rx="8" class="c-enl"/>
+<text x="335" y="150" text-anchor="middle" class="t" style="font-size:11.5px">controles del operador</text>
+<path d="M238 146 L222 146" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af11-1-enl)"/>
+<path d="M115 176 L115 204" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-1-g)"/>
+<rect x="10" y="206" width="210" height="56" rx="8" class="c-red"/>
+<text x="115" y="231" text-anchor="middle" class="t t-b" style="font-size:12px">③ Entrar a la app</text>
+<text x="115" y="246" text-anchor="middle" class="t" style="font-size:12px">clave + código por SMS</text>
+<rect x="240" y="206" width="190" height="56" rx="8" class="c-enl"/>
+<text x="335" y="238" text-anchor="middle" class="t" style="font-size:11.5px">aviso de SIM, dispositivo</text>
+<path d="M238 234 L222 234" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af11-1-enl)"/>
+<path d="M115 264 L115 292" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-1-g)"/>
+<rect x="10" y="294" width="210" height="56" rx="8" class="c-apl"/>
+<text x="115" y="319" text-anchor="middle" class="t t-b" style="font-size:12px">④ Enrolar su teléfono</text>
+<text x="115" y="334" text-anchor="middle" class="t" style="font-size:12px">para quedarse</text>
+<rect x="240" y="294" width="190" height="56" rx="8" class="c-enl"/>
+<text x="335" y="326" text-anchor="middle" class="t" style="font-size:11.5px">prueba de vida y teléfono viejo</text>
+<path d="M238 322 L222 322" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af11-1-enl)"/>
+<path d="M115 352 L115 380" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-1-g)"/>
+<rect x="10" y="382" width="210" height="56" rx="8" class="c-apl"/>
+<text x="115" y="407" text-anchor="middle" class="t t-b" style="font-size:12px">⑤ Vaciar la cuenta</text>
+<text x="115" y="422" text-anchor="middle" class="t" style="font-size:12px">pagos inmediatos</text>
+<rect x="240" y="382" width="190" height="56" rx="8" class="c-enl"/>
+<text x="335" y="414" text-anchor="middle" class="t" style="font-size:11.5px">topes, pausa, beneficiario</text>
+<path d="M238 410 L222 410" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af11-1-enl)"/>
+<text x="115" y="18" text-anchor="middle" class="t t-b" style="font-size:12px">lo que hace la banda</text>
+<text x="335" y="18" text-anchor="middle" class="t t-b" style="font-size:12px">dónde se puede cortar</text>
+</svg></div><figcaption><b>La cadena de la toma de cuenta.</b> A la izquierda, lo que hace la banda, de arriba abajo; a la derecha, lo que puede cortar cada paso. Como en todo fraude, no hace falta ganar en los cinco: basta cortar uno.</figcaption></figure></section>
+<section><h2>La analogía de la llave copiada: entra con la llave correcta, pero camina distinto</h2><div class="analogia"><b>Imagínalo así</b><p>Tienes un vecino que llega todos los días a las siete, saluda, sube despacio y siempre toca el botón dos veces. Una madrugada llega alguien con su misma llave, corriendo, sin saludar, y abre como si tuviera prisa. La llave es la correcta. Tú igual sabes que algo pasa, porque lo que reconoces no es la llave: es la manera de usarla.</p></div><div class="prose"><p>La <b>toma de cuenta</b> (<b>ATO</b>, <i>account takeover</i>) es el fraude en que un extraño entra a la cuenta de otra persona con sus credenciales, cambia lo que puede y saca dinero. Se distingue de la estafa con pago autorizado (<a href="12-pagos-inmediatos-y-mulas.html">cap. 12</a>), donde es la propia clienta la que actúa, engañada.</p><p>El punto de partida es incómodo: en el canal digital, <b>la credencial no prueba quién eres</b>. La clave se roba con un correo falso y el código por SMS sigue al número, no a la persona. La guía de identidad digital de <b>NIST</b> (<i>National Institute of Standards and Technology</i>, instituto de normas de Estados Unidos), la <b>SP</b> (<i>Special Publication</i>, publicación especial) <b>800-63B-4</b>, trata el envío de códigos por la red telefónica como un método <b>restringido</b> y pide mirar señales como el cambio de SIM antes de usarlo. Los factores de la app y las llaves de acceso están en <a href="https://aaramirez.github.io/banca-digital/04-autenticacion-fuerte.html" target="_blank" rel="noopener">Banca digital, cap. 4</a>.</p><p>¿Y por qué entraron los Halcones si Patricia usa llaves de acceso desde 2027? Porque el banco dejó el camino de clave más SMS como respaldo, para quien pierde sus aparatos. El atacante elige la puerta más débil. Por eso el respaldo nunca pasa en silencio: cada uso avisa a la clienta, espera y se mira con lupa.</p></div></section>
+<section><h2>Huella del dispositivo: qué la forma y cómo se intenta falsificar</h2><div class="prose"><p>La <b>huella del dispositivo</b> (<i>device fingerprint</i>) es el conjunto de rasgos que dejan ver un teléfono o un navegador al conectarse. Ninguno identifica solo; juntos casi siempre distinguen un equipo de otro. Se arma con cinco familias:</p></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 440 330" role="img" aria-label="La huella del dispositivo se forma con grupos de señales: el aparato, el programa, la red, la ubicación y la integridad. El banco compara la combinación con las que ya conoce de la clienta.">
+<defs><marker id="af11-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af11-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af11-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af11-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af11-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af11-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af11-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="10" width="180" height="52" rx="8" class="c-fis"/>
+<text x="100" y="33" text-anchor="middle" class="t t-b" style="font-size:12px">Aparato</text>
+<text x="100" y="48" text-anchor="middle" class="t" style="font-size:12px">modelo, pantalla, sensores</text>
+<path d="M192 36 L244 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-2-g)"/>
+<rect x="10" y="72" width="180" height="52" rx="8" class="c-tra"/>
+<text x="100" y="95" text-anchor="middle" class="t t-b" style="font-size:12px">Programa</text>
+<text x="100" y="110" text-anchor="middle" class="t" style="font-size:12px">sistema, app, idioma</text>
+<path d="M192 98 L244 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-2-g)"/>
+<rect x="10" y="134" width="180" height="52" rx="8" class="c-red"/>
+<text x="100" y="157" text-anchor="middle" class="t t-b" style="font-size:12px">Red</text>
+<text x="100" y="172" text-anchor="middle" class="t" style="font-size:12px">operador, dirección, tipo</text>
+<path d="M192 160 L244 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-2-g)"/>
+<rect x="10" y="196" width="180" height="52" rx="8" class="c-apl"/>
+<text x="100" y="219" text-anchor="middle" class="t t-b" style="font-size:12px">Lugar y hora</text>
+<text x="100" y="234" text-anchor="middle" class="t" style="font-size:12px">país, zona horaria</text>
+<path d="M192 222 L244 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-2-g)"/>
+<rect x="10" y="258" width="180" height="52" rx="8" class="c-enl"/>
+<text x="100" y="281" text-anchor="middle" class="t t-b" style="font-size:12px">Integridad</text>
+<text x="100" y="296" text-anchor="middle" class="t" style="font-size:12px">desbloqueo, emulador, firma</text>
+<path d="M192 284 L244 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-2-g)"/>
+<rect x="246" y="120" width="184" height="92" rx="8" class="caja"/>
+<text x="338" y="147" text-anchor="middle" class="t t-b" style="font-size:12.5px">Huella de esta</text>
+<text x="338" y="163" text-anchor="middle" class="t" style="font-size:12.5px">sesión</text>
+<text x="338" y="178" text-anchor="middle" class="t" style="font-size:12.5px">¿la he visto antes</text>
+<text x="338" y="194" text-anchor="middle" class="t" style="font-size:12.5px">en esta clienta?</text>
+<path d="M338 214 L338 254" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-2-g)"/>
+<rect x="246" y="256" width="184" height="52" rx="8" class="c-enl"/>
+<text x="338" y="279" text-anchor="middle" class="t t-b" style="font-size:12px">Igual, parecida o nueva</text>
+<text x="338" y="294" text-anchor="middle" class="t" style="font-size:12px">una variable más</text>
+</svg></div><figcaption><b>Cinco familias de señales, una huella.</b> El aparato, el programa, la red, el lugar con la hora y la integridad del equipo se combinan en una huella que se compara con las que la clienta ya usó. El resultado no es «sí» o «no», sino igual, parecida o nueva.</figcaption></figure><div class="prose"><p>Hay dos clases de huella. La de la <b>app</b> es fuerte: al vincular el teléfono, la app crea una llave criptográfica en el chip seguro y firma con ella (<a href="https://aaramirez.github.io/banca-digital/05-dispositivo-y-sesion.html" target="_blank" rel="noopener">Banca digital, cap. 5</a>). Esa firma no se copia a otro aparato. La de la <b>web</b> es débil: el navegador cuenta lo que quiere, y un programa puede hacerle decir lo que sea.</p><p>Por eso el falsificador no intenta copiar la firma de la app; intenta <b>mentir en lo demás</b>: cambia el <b>agente de usuario</b> (<i>user agent</i>, el texto con que el navegador dice qué es), la zona horaria, el idioma. Una mentira parcial deja contradicciones, por ejemplo «soy un teléfono» con la tarjeta gráfica de una computadora. Las contradicciones son una señal tan buena como la novedad.</p><p>Del lado de la app, el sistema operativo ayuda. <b>Play Integrity API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones; Android) devuelve un dictamen sobre si el aparato es genuino, si la app es la que se publicó y, si se activa, si hay otras apps capaces de ver o controlar la pantalla; <b>App Attest</b> (Apple) hace algo parecido para iOS. Ninguno es infalible: son una señal más.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Falsifica tu propio navegador y busca la contradicción</h3></div><p>Vas a hacer que tu navegador se presente como un teléfono y a comparar qué cambia y qué no. Todo ocurre en tu equipo; no modifica ninguna configuración ni envía nada.</p><ol class="steps"><li><span>Abre esta página en Chrome o Edge de escritorio y las herramientas de desarrollador con F12 (en macOS, Cmd + Opción + I). Ve a <b>Consola</b> (<i>Console</i>). Si Chrome pide escribir <code>allow pasting</code>, escríbelo.</span></li><li><span>Pega y ejecuta esta línea; guarda el resultado:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">({agente: navigator.userAgent, plataforma: navigator.platform, pantalla: screen.width + "x" + screen.height, tactil: navigator.maxTouchPoints, nucleos: navigator.hardwareConcurrency, grafica: (()=&gt;{const g=document.createElement("canvas").getContext("webgl"); const e=g&amp;&amp;g.getExtension("WEBGL_debug_renderer_info"); return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):"no disponible"})()})</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Activa la barra de dispositivo (icono de teléfono y tableta, o Ctrl + Mayús + M; en macOS, Cmd + Mayús + M) y elige un teléfono, por ejemplo un Pixel. Recarga la página.</span></li><li><span>Ejecuta de nuevo la misma línea y compara campo por campo.</span></li></ol><p><b>Qué observar:</b> el agente de usuario, el tamaño de pantalla y los puntos táctiles cambian y dicen «teléfono». En cambio, el número de núcleos y la tarjeta gráfica suelen ser los de tu computadora, y en Windows la plataforma puede seguir diciendo <code>Win32</code>. Los valores exactos dependen de tu navegador y equipo. Cuando dos campos se contradicen, el motor tiene una razón más para desconfiar. La huella de un navegador real, con datos de sus visitantes, se puede ver en <a href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener">Cover Your Tracks</a>, que <a href="https://aaramirez.github.io/aprendizaje-estadistico/14-biometria-conductual-y-dispositivo.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 14</a> usa en su práctica.</p></div></section>
+<section><h2>Señales de la sesión: ubicación, red, emuladores, accesos remotos y robots</h2><div class="prose"><p>Una <b>sesión</b> (<i>session</i>) es el tiempo que va desde que alguien entra hasta que sale. Centinela la evalúa al entrar y en cada acción sensible, con un presupuesto de <b>100 ms</b> para inicios de sesión y cambios de datos.</p><div class="tbl"><table><thead><tr><th>Señal</th><th>Qué mira</th><th>Cuándo pesa</th></tr></thead><tbody><tr><td>Ubicación</td><td>país y ciudad por la dirección de red o el permiso del teléfono</td><td>cambio brusco: en una hora, al otro lado del mundo</td></tr><tr><td>Red</td><td>hogar, operador móvil, oficina, <b>centro de datos</b> o <b>VPN</b> (<i>Virtual Private Network</i>, túnel cifrado que oculta el origen)</td><td>una red de centro de datos para una persona que nunca la usa</td></tr><tr><td><b>Emulador</b> (<i>emulator</i>)</td><td>un teléfono simulado en una computadora</td><td>casi nunca es la clienta</td></tr><tr><td><b>Acceso remoto</b> (<i>remote access</i>)</td><td>una herramienta que deja manejar el teléfono desde lejos</td><td>activa mientras se hace un pago</td></tr><tr><td><b>Robot</b> (<i>bot</i>)</td><td>un programa que rellena formularios</td><td>tiempos idénticos, clics sin recorrido, campos completados en milisegundos</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 440 300" role="img" aria-label="Tres formas de manejar un teléfono que no es el de la clienta: un emulador en una computadora, un acceso remoto sobre el teléfono auténtico y un programa que rellena formularios; cada una deja su rastro.">
+<defs><marker id="af11-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af11-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af11-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af11-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af11-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af11-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af11-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="8" width="190" height="80" rx="8" class="c-red"/>
+<text x="105" y="45" text-anchor="middle" class="t t-b" style="font-size:12.5px">Emulador</text>
+<text x="105" y="60" text-anchor="middle" class="t" style="font-size:12.5px">teléfono simulado en un PC</text>
+<path d="M202 48 L234 48" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-3-g)"/>
+<rect x="236" y="8" width="194" height="80" rx="8" class="caja"/>
+<text x="333" y="45" text-anchor="middle" class="t" style="font-size:11.5px">sin sensores que se muevan</text>
+<text x="333" y="59" text-anchor="middle" class="t" style="font-size:11.5px">modelos genéricos</text>
+<rect x="10" y="104" width="190" height="80" rx="8" class="c-apl"/>
+<text x="105" y="141" text-anchor="middle" class="t t-b" style="font-size:12.5px">Acceso remoto</text>
+<text x="105" y="156" text-anchor="middle" class="t" style="font-size:12.5px">teléfono auténtico, otra mano</text>
+<path d="M202 144 L234 144" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-3-g)"/>
+<rect x="236" y="104" width="194" height="80" rx="8" class="caja"/>
+<text x="333" y="141" text-anchor="middle" class="t" style="font-size:11.5px">app de control activa</text>
+<text x="333" y="155" text-anchor="middle" class="t" style="font-size:11.5px">toques sin dedo</text>
+<rect x="10" y="200" width="190" height="80" rx="8" class="c-tra"/>
+<text x="105" y="237" text-anchor="middle" class="t t-b" style="font-size:12.5px">Robot</text>
+<text x="105" y="252" text-anchor="middle" class="t" style="font-size:12.5px">programa que rellena</text>
+<path d="M202 240 L234 240" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-3-g)"/>
+<rect x="236" y="200" width="194" height="80" rx="8" class="caja"/>
+<text x="333" y="237" text-anchor="middle" class="t" style="font-size:11.5px">teclas a intervalos iguales</text>
+<text x="333" y="251" text-anchor="middle" class="t" style="font-size:11.5px">formulario en milisegundos</text>
+</svg></div><figcaption><b>Tres maneras de que no sea ella.</b> Un emulador, un teléfono auténtico manejado desde lejos y un robot. Cada uno deja rastro: sensores que no se mueven, una app de control abierta, ritmos demasiado parejos.</figcaption></figure><div class="prose"><p>Ninguna señal basta sola: hay clientas que usan una VPN por costumbre, y un viaje cambia el país (lo viste con el viaje de Patricia en el <a href="05-perfiles-de-comportamiento.html">cap. 5</a>). El motor suma señales, compara con el perfil y añade reglas duras para lo que no admite discusión.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Huella del dispositivo</h3></div><p class="hint">Cambia una cosa a la vez del inicio de sesión habitual de Patricia (teléfono, forma de entrar, red, país, tecleo y línea) y mira cuánto sube la puntuación y en qué banda cae. Después combina las que usaría la banda.</p><style>
+[id="11-lab-1"] .af11a-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+[id="11-lab-1"] label{display:grid;gap:4px;font:600 .84rem var(--f-display)}
+[id="11-lab-1"] .af11a-sc{font:700 2.2rem var(--f-mono);line-height:1}
+[id="11-lab-1"] .af11a-m{height:16px;border-radius:8px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+[id="11-lab-1"] .af11a-m i{display:block;height:100%}
+[id="11-lab-1"] .af11a-p{display:grid;grid-template-columns:minmax(0,1fr) 70px 46px;gap:8px;align-items:center;font:500 .82rem var(--f-display)}
+[id="11-lab-1"] .af11a-p i{display:block;height:8px;border-radius:4px;background:var(--accent)}
+[id="11-lab-1"] .af11a-p b{font-family:var(--f-mono);text-align:right}
+[id="11-lab-1"] .af11a-l{display:grid;gap:4px}
+</style>
+<p class="hint">Un inicio de sesión de Patricia. Parte de la sesión habitual y cambia una cosa a la vez. Los pesos son inventados para aprender.</p>
+<div class="af11a-f">
+<label>Teléfono<select id="af11a-e"><option value="0">El de siempre</option><option value="120">Uno nuevo del mismo modelo</option><option value="150">Uno de otro modelo</option><option value="300">Un emulador en una computadora</option></select></label>
+<label>Cómo entra<select id="af11a-n"><option value="0">La app del banco</option><option value="40">La web en su navegador</option><option value="100">Un navegador que dice ser otro</option></select></label>
+<label>Red<select id="af11a-r"><option value="0">El wifi de casa</option><option value="20">Datos de su operador</option><option value="50">Red de una oficina</option><option value="100">Un centro de datos o una VPN</option></select></label>
+<label>País<select id="af11a-c"><option value="0">ZZ, el suyo</option><option value="60">Un país vecino</option><option value="130">Otro continente</option></select></label>
+<label>Cómo teclea<select id="af11a-t2"><option value="0">Como ella</option><option value="150">Como un robot</option></select></label>
+<label>Línea telefónica<select id="af11a-s"><option value="0">Sin cambios</option><option value="248">SIM cambiada en las últimas 24 horas</option></select></label>
+</div>
+<div class="af11a-sc" id="af11a-sc" aria-live="polite">40</div>
+<div class="af11a-m" aria-hidden="true"><i id="af11a-bar"></i></div>
+<div class="readout texto" id="af11a-t" aria-live="polite"></div>
+<div class="af11a-l" id="af11a-l"></div>
+<div class="btns"><button type="button" id="af11a-h">Volver a la sesión habitual</button></div></div><div class="prose"><p>Prueba estas preguntas: ¿qué cambio, por sí solo, sube más? ¿Puede una clienta honesta caer en la banda de bloqueo con dos cambios normales?</p></div></section>
+<section><h2>Biometría conductual: cómo escribe, toca y mueve el teléfono la clienta</h2><div class="analogia"><b>Imagínalo así</b><p>Reconoces la letra de tu madre antes de leer la nota. No por las palabras, sino por cómo se traza cada una.</p></div><div class="prose"><p>La <b>biometría conductual</b> (<i>behavioral biometrics</i>) mide <b>cómo</b> hace algo una persona: cuánto mantiene apretada cada tecla, cuánto tarda entre una y la siguiente, cómo desliza el dedo, cómo sostiene el teléfono. Se compara contra la propia historia de la persona, no contra una lista de culpables. El cálculo, con las tasas de falsa aceptación y falso rechazo, está en <a href="https://aaramirez.github.io/aprendizaje-estadistico/14-biometria-conductual-y-dispositivo.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 14</a>; aquí importa el papel que juega en el motor: <b>no decide sola</b>, aporta una variable más, y sirve sobre todo para dos cosas, distinguir a otra persona y distinguir a un programa.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Es ella?</h3></div><p class="hint">Cuatro muestras de la misma clave escrita tres veces. Una es de Patricia, una de otra persona y dos de programas distintos. Marca quién escribió cada una y comprueba: mira la distancia al perfil y la variación entre repeticiones.</p><style>
+[id="11-lab-2"] .af11b-c{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px}
+[id="11-lab-2"] .af11b-c h4{margin:0;font:700 .9rem var(--f-display)}
+[id="11-lab-2"] svg{width:100%;height:auto;display:block}
+[id="11-lab-2"] .af11b-k{fill:var(--c-red)}
+[id="11-lab-2"] .af11b-p .af11b-k{fill:var(--muted)}
+[id="11-lab-2"] .af11b-v{font:500 .82rem var(--f-display)}
+[id="11-lab-2"] .af11b-g{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+</style>
+<p class="hint">Cada muestra es la misma clave de ocho teclas escrita tres veces (una fila por vez). Cada barra es una tecla: su largo, el tiempo que se mantuvo apretada; el hueco, lo que tardó en pasar a la siguiente. Todo es simulado.</p>
+<div class="af11b-c af11b-p"><h4>Perfil de Patricia (promedio de 90 días)</h4><div id="af11b-perfil"></div></div>
+<div class="af11b-g" id="af11b-g"></div>
+<div class="btns"><button type="button" class="primary" id="af11b-go">Comprobar mis respuestas</button></div>
+<div class="readout texto" id="af11b-r" aria-live="polite"><span>Elige quién escribió cada muestra y comprueba.</span></div></div><div class="prose"><p>Con esas señales entra a jugar el dato del comportamiento de la madrugada: las teclas de la banda no se escriben, se envían; el formulario se completa en menos de medio segundo y sin variar. Para un programa, los tiempos parejos son su huella.</p></div></section>
+<section><h2>Duplicado de chip (SIM swap) y cambio de datos de contacto: los eventos que avisan antes del robo</h2><div class="prose"><p>El <b>duplicado de SIM</b> (<b>SIM swap</b>) consiste en pasar el número a un chip que controla el ladrón, engañando o sobornando a alguien de la operadora o usando un documento falso. El <b>FBI</b> (<i>Federal Bureau of Investigation</i>) publicó en febrero de 2022, en su aviso del <b>IC3</b> (<i>Internet Crime Complaint Center</i>, centro de denuncias de delitos por internet), que en 2021 recibió 1 611 denuncias de este tipo con pérdidas de más de 68 millones de dólares.</p><p>Lo valioso para el motor es que <b>avisa antes del robo</b>. Móvil Ejemplo informa a Banco Ejemplo cuando cambia la SIM de una clienta, por una interfaz que el banco consulta o recibe como evento. Lo mismo vale para otros cambios que preceden al robo:</p><ul><li>cambiar el correo o el teléfono de contacto,</li><li>agregar un beneficiario justo después de una entrada desde un equipo nuevo,</li><li>restablecer la clave.</li></ul><p>Ninguno es fraude por sí mismo, pero cada uno le sube el precio a lo que venga después. Centinela guarda una <b>marca temporal</b> en la cuenta («SIM cambiada hace menos de 24 horas») que las reglas y el modelo pueden mirar.</p></div><figure class="fig fig-flujo" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 440 424" role="img" aria-label="Secuencia de la noche del 5 de octubre: Móvil Ejemplo avisa el cambio de SIM, la banda intenta entrar desde un emulador, Centinela lee sus almacenes, puntúa 968, bloquea y avisa.">
+<defs><marker id="af11-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af11-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af11-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af11-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af11-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af11-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af11-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="5.0" y="8" width="100" height="46" rx="8" class="c-apl"/>
+<text x="55" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banda</text>
+<line x1="55" y1="54" x2="55" y2="416" class="vida"/>
+<rect x="115.0" y="8" width="100" height="46" rx="8" class="c-fis"/>
+<text x="165" y="28" text-anchor="middle" class="t t-b" style="font-size:11.5px">App y su</text>
+<text x="165" y="42" text-anchor="middle" class="t" style="font-size:11.5px">servidor</text>
+<line x1="165" y1="54" x2="165" y2="416" class="vida"/>
+<rect x="225.0" y="8" width="100" height="46" rx="8" class="c-red"/>
+<text x="275" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Centinela</text>
+<line x1="275" y1="54" x2="275" y2="416" class="vida"/>
+<rect x="335.0" y="8" width="100" height="46" rx="8" class="c-enl"/>
+<text x="385" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Móvil Ej.</text>
+<line x1="385" y1="54" x2="385" y2="416" class="vida"/>
+<text x="330" y="79" text-anchor="middle" class="t" style="font-size:11.5px">① 01:12 SIM cambiada</text>
+<path d="M381 84 L279 84" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af11-4-enl)"/>
+<text x="110" y="122" text-anchor="middle" class="t" style="font-size:11.5px">② 01:26:00 usuario y clave</text>
+<path d="M59 127 L161 127" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af11-4-apl)"/>
+<text x="110" y="165" text-anchor="middle" class="t" style="font-size:11.5px">③ pide código por SMS</text>
+<path d="M161 170 L59 170" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af11-4-fis)"/>
+<text x="110" y="208" text-anchor="middle" class="t" style="font-size:11.5px">④ 01:26:19 escribe el código</text>
+<path d="M59 213 L161 213" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af11-4-apl)"/>
+<text x="220" y="251" text-anchor="middle" class="t" style="font-size:11.5px">⑤ evento de inicio</text>
+<path d="M169 256 L271 256" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af11-4-fis)"/>
+<rect x="180" y="283" width="240" height="26" rx="8" class="c-red"/>
+<text x="300" y="300" text-anchor="middle" class="t" style="font-size:11.5px">⑥ 68 ms de 100: puntuación 968</text>
+<text x="220" y="337" text-anchor="middle" class="t" style="font-size:11.5px">⑦ bloquear sesión y alta</text>
+<path d="M271 342 L169 342" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af11-4-red)"/>
+<rect x="8" y="369" width="242" height="26" rx="8" class="caja"/>
+<text x="129" y="386" text-anchor="middle" class="t" style="font-size:11.5px">⑧ aviso a Patricia y caso 01:27</text>
+</svg></div><figcaption><b>La noche del 5 de octubre.</b> Móvil Ejemplo avisa ① antes de que empiece el ataque. La banda entra ② y escribe el código ④ que le llegó a su SIM. La app envía el evento ⑤, Centinela puntúa ⑥, bloquea ⑦ y avisa ⑧.</figcaption></figure><div class="prose"><p>El evento que recibe Centinela se parece a este (formato simplificado, identificadores ficticios):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "evento": "sesion.iniciada", "hora": "2028-10-05T01:26:19-04:00",</span>
+<span class="ln">  "cliente": "C-PR-0001", "canal": "app", "factores": ["clave", "sms"],</span>
+<span class="ln">  "dispositivo": {"tipo": "emulador_android", "visto_antes": false},</span>
+<span class="ln">  "red": {"tipo": "centro_de_datos", "pais": "otro"},</span>
+<span class="ln">  "sesion": {"tecleo_variacion_ms": 1, "formulario_segundos": 0.4},</span>
+<span class="ln">  "linea": {"sim_cambiada_hace_min": 14}</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En los inicios de sesión, Centinela tiene sus propios cortes, distintos de los de tarjeta (<a href="07-la-decision.html">cap. 7</a>): <b>entra</b> por debajo de 600, <b>pide un factor más</b> de 600 a 849 y <b>bloquea la sesión</b> desde 850. La puntuación fue <b>968</b>. Sus <b>razones</b>, en lenguaje claro: SIM cambiada hace 14 minutos, emulador (que ya supone un equipo que el banco nunca había visto), país y red que no son los suyos, ritmo de robot. Centinela:</p><ol class="steps"><li><span><b>Bloquea la sesión</b> y el alta de dispositivo (enrolar el teléfono de los ladrones era el siguiente paso). Ese alta, además, exige documento, selfie con prueba de vida y aprobación desde el celular anterior, y después limita a 300 las transferencias a terceros durante 12 horas (<a href="https://aaramirez.github.io/banca-digital/05-dispositivo-y-sesion.html" target="_blank" rel="noopener">Banca digital, cap. 5</a>): la clave y el SMS no alcanzan para pasarlo.</span></li><li><span>Marca la cuenta para que <b>no se le envíen códigos por SMS</b> mientras la línea esté en duda.</span></li><li><span>Envía el aviso a la app del teléfono vinculado y al correo de Patricia.</span></li><li><span>Abre un caso de prioridad alta. El turno de noche lo ve a las <b>01:27</b>; a las <b>07:00</b> entra en la cola de la mañana de Odalys.</span></li></ol><p>La banda volvió a probar a las 01:29 y a las 01:31 y no pasó. Nota lo que <b>no</b> hizo el equipo: llamar al número de Patricia. Esa línea, en ese momento, la tenían los ladrones. Odalys confirmó por la app y por correo. Patricia vio los avisos al despertar, por el Wi-Fi de su casa, y por la tarde recuperó la línea en una tienda de Móvil Ejemplo. Dinero perdido: <b>0</b>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La noche del 5 de octubre, evento por evento</h3></div><p>En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af11_sesion.py</code>. Los pesos son inventados; un motor real los aprende de los casos.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># La noche del 5 de octubre, evento por evento.</span>
+<span class="ln">from datetime import datetime, timedelta</span>
+<span class="ln"></span>
+<span class="ln">CAMBIO_SIM = datetime(2028, 10, 5, 1, 12)        # aviso de Móvil Ejemplo</span>
+<span class="ln"></span>
+<span class="ln">PESOS = {"emulador": 300, "red_centro_de_datos": 100, "pais_nuevo": 130,</span>
+<span class="ln">         "sim_reciente": 248, "tecleo_de_robot": 150,</span>
+<span class="ln">         "dispositivo_nuevo": 150}</span>
+<span class="ln">BASE = 40</span>
+<span class="ln"></span>
+<span class="ln">habitual = {"hora": datetime(2028, 10, 4, 20, 5), "dispositivo": "conocido",</span>
+<span class="ln">            "red": "wifi_casa", "pais": "ZZ", "variacion_ms": 18}</span>
+<span class="ln">banda = {"hora": datetime(2028, 10, 5, 1, 26, 19), "dispositivo": "emulador",</span>
+<span class="ln">         "red": "centro_de_datos", "pais": "otro", "variacion_ms": 1}</span>
+<span class="ln"></span>
+<span class="ln">def señales(s):</span>
+<span class="ln">    hace = s["hora"] - CAMBIO_SIM</span>
+<span class="ln">    return {"emulador": s["dispositivo"] == "emulador",</span>
+<span class="ln">            "dispositivo_nuevo": s["dispositivo"] == "nuevo",</span>
+<span class="ln">            "red_centro_de_datos": s["red"] == "centro_de_datos",</span>
+<span class="ln">            "pais_nuevo": s["pais"] != "ZZ",</span>
+<span class="ln">            "sim_reciente": timedelta(0) &lt;= hace &lt; timedelta(hours=24),</span>
+<span class="ln">            "tecleo_de_robot": s["variacion_ms"] &lt; 3}   # demasiado parejo</span>
+<span class="ln"></span>
+<span class="ln">def puntuar(s):</span>
+<span class="ln">    activas = [n for n, v in señales(s).items() if v]</span>
+<span class="ln">    total = min(999, BASE + sum(PESOS[n] for n in activas))</span>
+<span class="ln">    accion = ("aprobar" if total &lt; 600 else</span>
+<span class="ln">              "pedir otra prueba" if total &lt; 850 else "bloquear y avisar")</span>
+<span class="ln">    # regla dura: SIM recién cambiada y teléfono desconocido no se aprueban solos</span>
+<span class="ln">    s_ = señales(s)</span>
+<span class="ln">    if s_["sim_reciente"] and s["dispositivo"] != "conocido" and total &lt; 600:</span>
+<span class="ln">        accion = "pedir otra prueba, sin SMS (regla)"</span>
+<span class="ln">    return total, accion, activas</span>
+<span class="ln"></span>
+<span class="ln">for nombre, sesion in [("Patricia, 4-10, 20:05", habitual), ("Sesión de 01:26", banda)]:</span>
+<span class="ln">    total, accion, activas = puntuar(sesion)</span>
+<span class="ln">    print(f"{nombre:24} puntos={total:3}  -&gt; {accion}")</span>
+<span class="ln">    for a in activas:</span>
+<span class="ln">        print(f"    + {PESOS[a]:3}  {a}")</span>
+<span class="ln"></span>
+<span class="ln"># Predice antes de mirar: ¿qué pasa si la banda usa un teléfono real y la red móvil?</span>
+<span class="ln">sigilosa = dict(banda, dispositivo="nuevo", red="datos_moviles", pais="ZZ", variacion_ms=25)</span>
+<span class="ln">total, accion, activas = puntuar(sigilosa)</span>
+<span class="ln">print(f"{'Banda más cuidadosa':24} puntos={total:3}  -&gt; {accion}  {activas}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 45 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python af11_sesion.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 af11_sesion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Haz tu predicción sobre la banda cuidadosa antes de correrlo.</span></li><li><span>Borra la regla dura y ejecuta de nuevo.</span></li></ol><p><b>Qué observar:</b> la sesión habitual suma 40 y la de la banda, 968. La banda cuidadosa, con un teléfono real, red móvil y ritmo humano, solo suma 438: la puntuación la dejaría pasar, y es la regla «SIM recién cambiada y teléfono desconocido» la que la detiene. Sin la regla, aprueba. Un modelo puede no haber visto casos así; la regla cubre lo evidente.</p></div></section>
+<section><h2>Malware en el teléfono y superposición de pantallas</h2><div class="prose"><p>Hay un caso en que la huella, la red y el lugar son impecables: el ladrón está <b>dentro del teléfono de la clienta</b>. El <b>malware</b> (<i>malicious software</i>, programa malicioso) bancario de Android suele entrar disfrazado de una app útil que se instala fuera de la tienda oficial. Pide el permiso de <b>accesibilidad</b> (<i>accessibility service</i>), pensado para personas con discapacidad, y con él puede leer la pantalla y tocar botones. También <b>superpone</b> (<i>overlay</i>) un formulario falso encima de la app del banco.</p></div><figure class="fig fig-esquema" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 440 250" role="img" aria-label="Superposición de pantallas: un programa malicioso dibuja un formulario falso encima de la app del banco; la clienta escribe ahí y el programa lee y actúa con el permiso de accesibilidad.">
+<defs><marker id="af11-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af11-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af11-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af11-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af11-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af11-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af11-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="12" y="40" width="130" height="170" rx="8" class="c-red"/>
+<text x="77" y="122" text-anchor="middle" class="t t-b" style="font-size:12px">App del banco</text>
+<text x="77" y="137" text-anchor="middle" class="t" style="font-size:12px">(debajo)</text>
+<rect x="34" y="70" width="130" height="120" rx="8" class="c-apl"/>
+<text x="99" y="119" text-anchor="middle" class="t t-b" style="font-size:12px">Capa falsa</text>
+<text x="99" y="134" text-anchor="middle" class="t" style="font-size:12px">«Confirme su</text>
+<text x="99" y="149" text-anchor="middle" class="t" style="font-size:12px">clave»</text>
+<text x="100" y="24" text-anchor="middle" class="t t-b" style="font-size:12px">teléfono auténtico</text>
+<path d="M166 130 L232 130" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af11-5-apl)"/>
+<text x="199" y="118" text-anchor="middle" class="t" style="font-size:11.5px">lee</text>
+<rect x="234" y="92" width="108" height="76" rx="8" class="c-fis"/>
+<text x="288" y="127" text-anchor="middle" class="t t-b" style="font-size:12px">Programa</text>
+<text x="288" y="142" text-anchor="middle" class="t" style="font-size:12px">malicioso</text>
+<path d="M344 130 L370 130" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af11-5-warm)"/>
+<rect x="372" y="92" width="60" height="76" rx="8" class="caja"/>
+<text x="402" y="134" text-anchor="middle" class="t t-b" style="font-size:12px">Banda</text>
+<text x="220" y="236" text-anchor="middle" class="t" style="font-size:11.5px">El dispositivo es el correcto: hay que mirar cómo se usa</text>
+</svg></div><figcaption><b>El enemigo dentro del aparato conocido.</b> La capa falsa se dibuja sobre la app verdadera; el programa lee lo que la clienta escribe y actúa en su nombre. El motor ve un dispositivo correcto: solo lo delata el modo de usarlo.</figcaption></figure><div class="prose"><p>Lo que el motor puede mirar: accesibilidad activa de una app desconocida, otra aplicación capaz de controlar la pantalla (una de las señales que puede entregar Play Integrity), toques sin recorrido, pantallas visitadas en un orden que ella nunca usa y un destino nuevo. Cómo se protege la app por dentro, en <a href="https://aaramirez.github.io/banca-digital/05-dispositivo-y-sesion.html" target="_blank" rel="noopener">Banca digital, cap. 5</a>.</p></div></section>
+<section><h2>Identidades falsas y sintéticas al abrir cuentas en línea</h2><div class="prose"><p>La toma de cuenta roba una cuenta que ya existe. El <b>fraude en la solicitud</b> (<i>application fraud</i>) crea una nueva. La versión más difícil es la <b>identidad sintética</b> (<i>synthetic identity</i>): un dato real (un número de documento) combinado con nombre, foto y teléfono inventados. La Reserva Federal de Estados Unidos la define como el uso de una combinación de datos personales para fabricar una persona o entidad con fines deshonestos.</p></div><figure class="fig fig-flujo" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 440 330" role="img" aria-label="Identidad sintética: un dato real, como un número de documento, se combina con un nombre, una foto y un teléfono inventados o ajenos; la cuenta nueva se porta bien un tiempo y después se usa para recibir dinero robado.">
+<defs><marker id="af11-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af11-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af11-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af11-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af11-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af11-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af11-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="8" width="100" height="50" rx="8" class="c-enl"/>
+<text x="58" y="30" text-anchor="middle" class="t t-b" style="font-size:11px">Número real</text>
+<text x="58" y="44" text-anchor="middle" class="t" style="font-size:11px">de otra persona</text>
+<path d="M58 60 L220 100" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-6-g)"/>
+<rect x="116" y="8" width="100" height="50" rx="8" class="c-apl"/>
+<text x="166" y="30" text-anchor="middle" class="t t-b" style="font-size:11px">Nombre y correo</text>
+<text x="166" y="44" text-anchor="middle" class="t" style="font-size:11px">inventados</text>
+<path d="M166 60 L220 100" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-6-g)"/>
+<rect x="224" y="8" width="100" height="50" rx="8" class="c-tra"/>
+<text x="274" y="30" text-anchor="middle" class="t t-b" style="font-size:11px">Foto</text>
+<text x="274" y="44" text-anchor="middle" class="t" style="font-size:9.8px">alterada o generada</text>
+<path d="M274 60 L220 100" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-6-g)"/>
+<rect x="332" y="8" width="100" height="50" rx="8" class="c-fis"/>
+<text x="382" y="30" text-anchor="middle" class="t t-b" style="font-size:11px">Teléfono</text>
+<text x="382" y="44" text-anchor="middle" class="t" style="font-size:11px">nuevo o prestado</text>
+<path d="M382 60 L220 100" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-6-g)"/>
+<rect x="120" y="102" width="200" height="40" rx="8" class="caja"/>
+<text x="220" y="127" text-anchor="middle" class="t t-b" style="font-size:13px">Identidad sintética</text>
+<path d="M220 144 L220 164" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-6-g)"/>
+<rect x="70" y="166" width="300" height="40" rx="8" class="c-red"/>
+<text x="220" y="190" text-anchor="middle" class="t t-b" style="font-size:12.5px">Apertura de cuenta en línea</text>
+<path d="M220 208 L220 228" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-6-g)"/>
+<rect x="70" y="230" width="300" height="40" rx="8" class="c-fis"/>
+<text x="220" y="254" text-anchor="middle" class="t" style="font-size:12px">Meses tranquilos: parece una persona</text>
+<path d="M220 272 L220 290" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af11-6-g)"/>
+<rect x="70" y="292" width="300" height="34" rx="8" class="c-apl"/>
+<text x="220" y="314" text-anchor="middle" class="t t-b" style="font-size:12.5px">Recibe y saca dinero robado</text>
+</svg></div><figcaption><b>Cómo se arma una persona que no existe.</b> Las piezas reales e inventadas se juntan, abren una cuenta en línea, se portan bien unos meses y después reciben dinero robado. Son el origen de muchas cuentas mula (<a href="12-pagos-inmediatos-y-mulas.html">cap. 12</a>).</figcaption></figure><div class="prose"><p>Cómo lo ve el motor, en el momento de la apertura, que Centinela también mira:</p><ul><li>el mismo <b>dispositivo</b> abre varias solicitudes con nombres distintos;</li><li>el teléfono o el correo se crearon hace días;</li><li>la dirección ya figura en otra solicitud rechazada;</li><li>la selfie no supera la <b>prueba de vida</b> (<i>liveness detection</i>, comprobar que hay una persona presente y no una foto).</li></ul><p>La verificación de identidad que exige el supervisor (<b>KYC</b>, <i>Know Your Customer</i>, conoce a tu cliente) no es tema de este curso: está en <a href="https://aaramirez.github.io/prevencion-de-lavado/temario.html" target="_blank" rel="noopener">Prevención de lavado y sanciones</a>; el recorrido de la apertura digital, en <a href="https://aaramirez.github.io/banca-digital/03-onboarding-digital.html" target="_blank" rel="noopener">Banca digital, cap. 3</a>.</p></div><div class="ml"><b>En la práctica</b><p>Cuando una clienta reporta que «el banco no me deja entrar desde mi teléfono nuevo», no lo arregles apagando señales. Pide la razón registrada de la decisión: casi siempre muestra qué pieza del perfil cambió y qué prueba adicional la resolvía. Y cuida los atajos del centro de contacto: quien no puede con la app, llama.</p></div><div class="prose"><p>A fondo: <a href="https://aaramirez.github.io/aprendizaje-estadistico/14-biometria-conductual-y-dispositivo.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 14 «Biometría conductual y huella del dispositivo»</a>.</p><p><b>Lo que te llevas:</b> en el canal digital la credencial ya no prueba quién eres: el dispositivo, la sesión y el comportamiento sí.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la banda pudo recibir el código por SMS?</summary><p>Porque el código viaja al número, y el número estaba en la SIM duplicada.</p></details><details><summary>¿Qué señal avisó antes de que empezara el ataque?</summary><p>El aviso de cambio de SIM que Móvil Ejemplo envía al banco.</p></details><details><summary>¿Por qué la huella de la app es más fuerte que la de la web?</summary><p>La app firma con una llave guardada en el chip seguro; el navegador solo declara datos que se pueden falsificar.</p></details><details><summary>¿Qué hizo Centinela con los códigos por SMS tras el bloqueo?</summary><p>Marcó la cuenta para no enviarlos mientras la línea estuviera en duda.</p></details><details><summary>¿Por qué no llamó el equipo al número de la clienta?</summary><p>Porque en ese momento la línea la controlaba la banda.</p></details><details><summary>¿Qué delata a un robot que copia el promedio de la clienta?</summary><p>No varía: nadie escribe igual tres veces.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la <b>atestación remota</b> (<i>remote attestation</i>) y qué garantiza el hardware de un teléfono?<small>Pista: busca «hardware backed attestation Android Keystore».</small></li><li>¿Cómo se puede saber si una dirección de red pertenece a un centro de datos?<small>Pista: busca «ASN datacenter IP intelligence».</small></li><li>¿Qué es la API de cambio de SIM que ofrecen algunas operadoras?<small>Pista: busca «CAMARA SIM swap API».</small></li><li>¿Qué pide la ley de tu país para que una operadora entregue un duplicado de SIM?</li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B-4: autenticación (inglés) <small>norma</small></a><a class="vid" href="https://www.ic3.gov/PSA/2022/PSA220208" target="_blank" rel="noopener">IC3: aviso sobre el robo de SIM (2022, inglés) <small>lectura</small></a><a class="vid" href="https://developer.android.com/google/play/integrity/verdicts" target="_blank" rel="noopener">Android: dictámenes de Play Integrity (inglés) <small>referencia</small></a><a class="vid" href="https://developer.apple.com/documentation/devicecheck" target="_blank" rel="noopener">Apple: DeviceCheck y App Attest (inglés) <small>referencia</small></a><a class="vid" href="https://fedpaymentsimprovement.org/strategic-initiatives/payments-security/synthetic-identity-payments-fraud/" target="_blank" rel="noopener">Reserva Federal: identidad sintética (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const C=[['e','Teléfono'],['n','Forma de entrar'],['r','Red'],['c','País'],['t2','Tecleo'],['s','Línea telefónica']];
+  function pinta(){
+    let s=40,h='<div class="af11a-p"><span>Base</span><i style="width:8%"></i><b>40</b></div>';
+    C.forEach(([k,n])=>{const v=+$('#af11a-'+k).value;s+=v;h+='<div class="af11a-p"><span>'+n+'</span><i style="width:'+(v/3)+'%"></i><b>+'+v+'</b></div>';});
+    const t=Math.min(999,s);
+    const sim=+$('#af11a-s').value>0,otro=+$('#af11a-e').value>0;
+    const regla=sim&&otro&&t<600;
+    const [txt,col]=regla?['Regla: pedir otra prueba, sin SMS. SIM recién cambiada y teléfono desconocido no se aprueban solos, aunque la puntuación sea baja.','var(--c-fis)']:
+      t<600?['Entra sin pedir nada más.','var(--good)']:
+      t<850?['Se le pide otra prueba: aprobar en el teléfono ya registrado'+(sim?', sin enviar SMS porque la línea está en duda.':'.'),'var(--c-fis)']:['Se bloquea la sesión y se avisa.','var(--warm)'];
+    $('#af11a-sc').textContent=t;$('#af11a-sc').style.color=col;
+    $('#af11a-bar').style.width=(t/999*100)+'%';$('#af11a-bar').style.background=col;
+    $('#af11a-t').innerHTML='<span>'+txt+'</span><span>Cortes de este laboratorio: 600 y 850.</span>';
+    $('#af11a-l').innerHTML=h;
+  }
+  C.forEach(([k])=>$('#af11a-'+k).addEventListener('change',pinta));
+  $('#af11a-h').addEventListener('click',()=>{C.forEach(([k])=>$('#af11a-'+k).selectedIndex=0);pinta();});
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const fmt=(v,d)=>{const [e,f]=v.toFixed(d).split('.');return e.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+  const H=[105,82,96,120,90,75,110,88],V=[140,95,210,80,130,190,70];
+  function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function normal(g){return Math.sqrt(-2*Math.log(1-g()))*Math.cos(2*Math.PI*g());}
+  function muestra(tipo){
+    const g=rng({patricia:21,otra:33,copia:5,fijo:8}[tipo]),out=[];
+    for(let i=0;i<3;i++){
+      let h,v;
+      if(tipo==='patricia'){h=H.map(x=>x*1.04+normal(g)*7);v=V.map(x=>x*1.08+normal(g)*18);}
+      else if(tipo==='otra'){h=[150,135,100,95,160,130,85,140].map(x=>x+normal(g)*14);v=[90,260,75,230,60,95,300].map(x=>x+normal(g)*40);}
+      else if(tipo==='copia'){h=H.slice();v=V.slice();}
+      else{h=H.map(()=>50);v=V.map(()=>60);}
+      out.push({h,v});
+    }
+    return out;
+  }
+  // ancho común: la fila más larga de todas las muestras, para que la escala sea la misma
+  const largo=r=>4+r.h.reduce((q,h,k)=>q+Math.max(4,h)+(k<7?Math.max(0,r.v[k]):0),0);
+  const ANCHO=Math.ceil(Math.max(largo({h:H,v:V}),...['patricia','otra','copia','fijo'].flatMap(t=>muestra(t).map(largo)))+4);
+  function dibuja(reps){
+    let s='<svg viewBox="0 0 '+ANCHO+' '+(reps.length*150)+'" role="img" aria-label="Tiempos de tecla de la muestra">';
+    reps.forEach((r,i)=>{let x=4;r.h.forEach((h,k)=>{s+='<rect class="af11b-k" x="'+x+'" y="'+(i*150+16)+'" width="'+Math.max(4,h)+'" height="110" rx="10"/>';x+=Math.max(4,h)+(k<7?Math.max(0,r.v[k]):0);});});
+    return s+'</svg>';
+  }
+  function dist(reps){
+    let s=0,n=0;
+    reps.forEach(r=>{r.h.forEach((h,i)=>{s+=Math.abs(h-H[i])/12;n++;});r.v.forEach((v,i)=>{s+=Math.abs(v-V[i])/30;n++;});});
+    return s/n;
+  }
+  function varia(reps){
+    let s=0,n=0;
+    for(let i=0;i<8;i++){const a=reps.map(r=>r.h[i]),m=(a[0]+a[1]+a[2])/3;s+=Math.sqrt(a.reduce((q,x)=>q+(x-m)*(x-m),0)/2);n++;}
+    return s/n;
+  }
+  const L=[['X','copia','robot'],['Y','otra','otra'],['Z','patricia','patricia'],['W','fijo','robot']];
+  const NOM={patricia:'Patricia',otra:'Otra persona',robot:'Un robot'};
+  $('#af11b-perfil').innerHTML=dibuja([{h:H,v:V}]);
+  $('#af11b-g').innerHTML=L.map(([n,t])=>'<div class="af11b-c"><h4>Muestra '+n+'</h4>'+dibuja(muestra(t))+'<label class="af11b-v">¿Quién la escribió? <select data-m="'+n+'"><option value="">Elige…</option><option value="patricia">Patricia</option><option value="otra">Otra persona</option><option value="robot">Un robot</option></select></label></div>').join('');
+  $('#af11b-go').addEventListener('click',()=>{
+    let ok=0,h='';
+    L.forEach(([n,t,q])=>{
+      const el=$('#af11b-g select[data-m="'+n+'"]').value,m=muestra(t);
+      if(el===q)ok++;
+      h+='<span>Muestra '+n+': era <b>'+NOM[q]+'</b>'+(el===q?' (acertaste)':el?' (elegiste '+NOM[el]+')':' (sin respuesta)')+'. Distancia al perfil: '+fmt(dist(m),2)+'; variación entre las tres veces: '+fmt(varia(m),1)+' ms.</span>';
+    });
+    $('#af11b-r').innerHTML='<span class="big">'+ok+' de 4 aciertos</span>'+h+'<span>Una distancia muy baja con variación cero es tan sospechosa como una distancia muy alta: nadie escribe igual tres veces.</span>';
+  });
+  $('#af11b-g').addEventListener('change',()=>{$('#af11b-r').innerHTML='<span>Elige quién escribió cada muestra y comprueba.</span>';});
+})();
+</script>
+</body>
+</html>

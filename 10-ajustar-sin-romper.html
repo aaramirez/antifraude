@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ajustar sin romper · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="ajustar-sin-romper">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>Ajustar el motor sin romperlo: pruebas, campeón y retador, gobierno</h1><p class="lede">Lunes 7 de agosto de 2028. Odalys tiene una regla que promete frenar un fraude nuevo y ganas de encenderla ya. Maritza le pide una semana. Este capítulo muestra por qué ningún cambio entra directo a decidir y cómo se comprueba, con el tráfico real, que un cambio mejora lo que había sin romper nada.</p><p class="descargas"><a href="10-ajustar-sin-romper.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes 7 de agosto de 2028, 09:00. El 12 de julio, <b>Odalys Montiel</b>, analista de fraude de Banco Ejemplo, encontró un dibujo en su cola: tarjetas <b>recién reemplazadas</b> usadas para <b>recargas de saldo de Móvil Ejemplo</b>. El dinero es poco por operación, pero se repite. Propuso una regla, la <code>R-0451</code> (<a href="09-casos-y-analistas.html">cap. 9</a>), y querría encenderla ya.</p><p><b>Maritza Colmenares</b>, gerenta de prevención de fraude y dueña de Centinela, el motor del banco, le contesta con una pregunta: «¿Cuántas clientas honestas reemplazaron su tarjeta este mes y recargaron su teléfono?». Odalys no lo sabe. Nadie lo sabe todavía. Por eso la regla no entra hoy a decidir: entra a <b>mirar</b>.</p><p>La regla propuesta dice: compra en línea, recarga de Móvil Ejemplo, tarjeta reemplazada hace menos de 7 días y monto de 10,00 o más, <b>retar</b> (pedir una confirmación en la app). Es la versión 1, de prioridad media.</p></div></section>
+<section><h2>La analogía de cambiar el motor de un avión en pleno vuelo</h2><div class="analogia"><b>Imagínalo así</b><p>Imagina que hay que cambiar un motor de un avión que no puede aterrizar, porque lleva pasajeros y el vuelo no termina nunca. No se saca el motor viejo y se pone el nuevo de golpe. Primero se prueba el nuevo en un banco de pruebas, en tierra. Después se lo cuelga al ala y se lo deja girar sin que empuje: se mide. Luego se le deja empujar un poco, con el viejo listo para hacerse cargo. Solo al final se le confía todo.</p></div><div class="prose"><p>El motor antifraude es así: no se puede apagar. Cada minuto decide sobre compras, transferencias y entradas a la app. Un cambio mal hecho tiene dos maneras de doler, y las dos son rápidas:</p><ul><li><b>Abre una puerta</b>: una condición mal escrita deja pasar un fraude que antes se frenaba, y la banda que lo descubre lo repite cientos de veces.</li><li><b>Cierra la calle</b>: una condición demasiado amplia frena a medio país. Si rechaza todas las recargas con tarjetas nuevas, miles de personas se quedan sin saldo un lunes.</li></ul><p>La solución es la misma que en el avión: <b>pasar por etapas</b>, cada una con su vuelta atrás.</p></div><figure class="fig fig-flujo" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 440 456" role="img" aria-label="Ciclo de una regla o un modelo nuevo: idea, simulación sobre el pasado, modo silencioso, parte del tráfico y producción total, con la vuelta atrás desde cada paso hacia el anterior.">
+<defs><marker id="af10-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af10-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af10-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af10-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af10-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af10-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af10-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="90" y="8" width="260" height="56" rx="8" class="c-fis"/>
+<text x="220" y="33" text-anchor="middle" class="t t-b" style="font-size:12.5px">① Idea</text>
+<text x="220" y="48" text-anchor="middle" class="t" style="font-size:12.5px">un patrón nuevo en los casos</text>
+<path d="M220 66 L220 96" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-1-g)"/>
+<rect x="90" y="98" width="260" height="56" rx="8" class="c-tra"/>
+<text x="220" y="123" text-anchor="middle" class="t t-b" style="font-size:12.5px">② Probar con el pasado</text>
+<text x="220" y="138" text-anchor="middle" class="t" style="font-size:12.5px">¿qué habría hecho el mes pasado?</text>
+<path d="M220 156 L220 186" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-1-g)"/>
+<rect x="90" y="188" width="260" height="56" rx="8" class="c-red"/>
+<text x="220" y="213" text-anchor="middle" class="t t-b" style="font-size:12.5px">③ Modo silencioso</text>
+<text x="220" y="228" text-anchor="middle" class="t" style="font-size:12.5px">puntúa lo real, no decide</text>
+<path d="M220 246 L220 276" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-1-g)"/>
+<rect x="90" y="278" width="260" height="56" rx="8" class="c-enl"/>
+<text x="220" y="303" text-anchor="middle" class="t t-b" style="font-size:12.5px">④ Una parte del tráfico</text>
+<text x="220" y="318" text-anchor="middle" class="t" style="font-size:12.5px">decide sobre unos pocos</text>
+<path d="M220 336 L220 366" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-1-g)"/>
+<rect x="90" y="368" width="260" height="56" rx="8" class="c-apl"/>
+<text x="220" y="393" text-anchor="middle" class="t t-b" style="font-size:12.5px">⑤ Todo el tráfico</text>
+<text x="220" y="408" text-anchor="middle" class="t" style="font-size:12.5px">y sigue vigilada</text>
+<path d="M352 216 L398 216 L398 126 L354 126" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af10-1-warm)"/>
+<text x="424" y="176" text-anchor="middle" class="t" style="font-size:11px">atrás</text>
+<path d="M352 306 L398 306 L398 216 L354 216" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af10-1-warm)"/>
+<text x="424" y="266" text-anchor="middle" class="t" style="font-size:11px">atrás</text>
+<path d="M88 396 L44 396 L44 216 L86 216" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af10-1-warm)"/>
+<text transform="rotate(-90 34 306)" x="34" y="306" text-anchor="middle" class="t" style="font-size:11px">interruptor</text>
+</svg></div><figcaption><b>El camino de un cambio.</b> De arriba hacia abajo: la idea, la prueba con el pasado, el modo silencioso, una parte del tráfico y todo el tráfico. Las flechas anaranjadas vuelven atrás: un cambio que no convence regresa a la etapa anterior, y en producción hay un interruptor que quita el cambio en minutos.</figcaption></figure><div class="prose"><p>No todos los cambios recorren las cinco etapas. Agregar un número a una lista de tarjetas reportadas puede ir en minutos; cambiar el modelo que puntúa todas las compras sin tarjeta presente, no.</p></div></section>
+<section><h2>Probar con el pasado: simulación retrospectiva y sus trampas</h2><div class="prose"><p>La primera prueba es barata: tomar las operaciones de un mes que ya pasó, aplicarles la regla nueva y mirar qué habría hecho. Se llama <b>simulación retrospectiva</b> (<i>backtest</i>, prueba contra el pasado). El capítulo <a href="04-reglas.html">4</a> la usa para una regla suelta; aquí importa dónde engaña.</p><div class="tbl"><table><thead><tr><th>Trampa</th><th>Qué pasa</th><th>Cómo se evita</th></tr></thead><tbody><tr><td><b>Mirar el futuro</b> (<i>look-ahead bias</i>, sesgo por adelantar información)</td><td>la prueba usa un dato que en el momento de la compra todavía no existía, como un reclamo que llegó después</td><td>reconstruir cada variable con su valor <b>de ese instante</b></td></tr><tr><td><b>Lo que se rechazó no dice nada</b> (<i>selection bias</i>, sesgo de selección)</td><td>las compras que el motor viejo frenó no tienen resultado: no se sabe si eran fraude</td><td>guardar aparte una pequeña muestra revisada y leer los resultados con esa duda</td></tr><tr><td><b>Etiquetas sin terminar</b></td><td>el mes pasado todavía no recibió todos los reclamos</td><td>esperar la maduración o leer el resultado como mínimo (<a href="06-modelos-y-puntuacion.html">cap. 6</a>)</td></tr><tr><td><b>El adversario se mueve</b></td><td>la banda cambia de táctica cuando nota que algo la frena</td><td>repetir la medición en el tiempo</td></tr><tr><td><b>Reglas que se pisan</b></td><td>otra regla ya frenaba casi lo mismo</td><td>medir lo <b>adicional</b>, no el total</td></tr></tbody></table></div><p>La más dañina es la primera, porque produce resultados preciosos. Un <b>almacén de variables</b> (<i>feature store</i>) que guarda la historia de cada valor con su fecha permite reconstruirlo; sin eso, la simulación es una ilusión. Esa idea, llamada <b>corrección en el punto del tiempo</b> (<i>point-in-time correctness</i>), está en <a href="https://aaramirez.github.io/mlops/04-feature-stores.html" target="_blank" rel="noopener">IA en producción, cap. 4</a>.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 440 268" role="img" aria-label="Línea de tiempo de una simulación retrospectiva: la compra ocurre, el motor decide con lo que sabe en ese momento y el reclamo llega semanas después. Una simulación que usa el dato posterior hace trampa.">
+<defs><marker id="af10-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af10-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af10-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af10-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af10-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af10-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af10-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M20 130 L424 130" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-2-g)"/>
+<circle cx="60" cy="130" r="6" class="c-red"/>
+<text x="60" y="154" text-anchor="middle" class="t t-b" style="font-size:12px">compra</text>
+<text x="60" y="170" text-anchor="middle" class="t" style="font-size:11px">3 de julio</text>
+<circle cx="190" cy="130" r="6" class="c-red"/>
+<text x="190" y="154" text-anchor="middle" class="t t-b" style="font-size:12px">decisión</text>
+<text x="190" y="170" text-anchor="middle" class="t" style="font-size:11px">en 31 ms</text>
+<circle cx="370" cy="130" r="6" class="c-red"/>
+<text x="370" y="154" text-anchor="middle" class="t t-b" style="font-size:12px">reclamo</text>
+<text x="370" y="170" text-anchor="middle" class="t" style="font-size:11px">5 semanas después</text>
+<rect x="14" y="24" width="222" height="52" rx="8" class="c-enl"/>
+<text x="125" y="47" text-anchor="middle" class="t t-b" style="font-size:12px">Lo que se sabía entonces</text>
+<text x="125" y="62" text-anchor="middle" class="t" style="font-size:12px">historia de antes del 3 de julio</text>
+<path d="M125 78 L185 118" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af10-2-enl)"/>
+<rect x="258" y="24" width="170" height="52" rx="8" class="c-apl"/>
+<text x="343" y="47" text-anchor="middle" class="t t-b" style="font-size:12px">Lo que se supo después</text>
+<text x="343" y="62" text-anchor="middle" class="t" style="font-size:12px">comercio marcado, reclamo</text>
+<path d="M345 78 L210 118" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af10-2-warm)"/>
+<text x="297" y="112" text-anchor="middle" class="t t-b" style="font-size:12px">trampa</text>
+<rect x="14" y="196" width="414" height="60" rx="8" class="caja"/>
+<text x="221" y="223" text-anchor="middle" class="t" style="font-size:12px">Una simulación honrada reconstruye cada variable</text>
+<text x="221" y="238" text-anchor="middle" class="t" style="font-size:12px">con el valor que tenía en el instante de la compra</text>
+</svg></div><figcaption><b>Lo que se sabía y lo que se supo.</b> La compra ocurre el 3 de julio y el motor decide con lo que tiene en ese instante. El reclamo llega cinco semanas después. Una simulación que usa ese reclamo, o que marca un comercio con datos posteriores, se hace trampa a sí misma.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Con trampa y sin trampa</h3></div><p>En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado. Solo biblioteca estándar.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af10_retro.py</code>. El programa inventa un mes de compras en el que cuatro comercios son usados por la banda, y prueba la regla «retar en los comercios con 3 o más reclamos» de dos maneras.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Simulación retrospectiva de una regla: con trampa y sin trampa.</span>
+<span class="ln">import random</span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln"></span>
+<span class="ln">compras = []</span>
+<span class="ln">for i in range(20000):                       # un mes de compras sin tarjeta presente</span>
+<span class="ln">    dia = random.randint(1, 30)</span>
+<span class="ln">    comercio = random.randint(1, 200)</span>
+<span class="ln">    malo = comercio &lt;= 4                      # 4 comercios usados por la banda</span>
+<span class="ln">    fraude = random.random() &lt; (0.12 if malo else 0.002)</span>
+<span class="ln">    # el reclamo llega entre 3 y 60 días después de la compra</span>
+<span class="ln">    reclamo = dia + random.randint(3, 60) if fraude else None</span>
+<span class="ln">    compras.append((dia, comercio, fraude, reclamo))</span>
+<span class="ln"></span>
+<span class="ln">def comercios_marcados(hasta_dia):</span>
+<span class="ln">    """Comercios con 3 o más reclamos ya recibidos al llegar ese día."""</span>
+<span class="ln">    cuenta = {}</span>
+<span class="ln">    for _, comercio, fraude, reclamo in compras:</span>
+<span class="ln">        if fraude and reclamo &lt; hasta_dia:</span>
+<span class="ln">            cuenta[comercio] = cuenta.get(comercio, 0) + 1</span>
+<span class="ln">    return {c for c, n in cuenta.items() if n &gt;= 3}</span>
+<span class="ln"></span>
+<span class="ln">def medir(nombre, marcados_en):</span>
+<span class="ln">    retadas = fraudes = 0</span>
+<span class="ln">    for dia, comercio, fraude, _ in compras:</span>
+<span class="ln">        if comercio in marcados_en(dia):</span>
+<span class="ln">            retadas += 1</span>
+<span class="ln">            fraudes += fraude</span>
+<span class="ln">    total = sum(c[2] for c in compras)</span>
+<span class="ln">    print(f"{nombre:34} retadas={retadas:5}  fraudes={fraudes:3} de {total}  "</span>
+<span class="ln">          f"detección={100 * fraudes / total:5.1f} %")</span>
+<span class="ln"></span>
+<span class="ln"># trampa: usar todos los reclamos, incluso los que llegaron después</span>
+<span class="ln">todo = comercios_marcados(10_000)</span>
+<span class="ln">medir("Con trampa (mira el futuro)", lambda dia: todo)</span>
+<span class="ln"># honrado: el día de cada compra, solo los reclamos ya recibidos</span>
+<span class="ln">por_dia = {d: comercios_marcados(d) for d in range(1, 31)}</span>
+<span class="ln">medir("Sin trampa (solo lo sabido)", por_dia.get)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 38 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python af10_retro.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 af10_retro.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Antes de correrlo, predice cuánto menos detecta la versión honrada.</span></li><li><span>Cambia el reclamo para que llegue entre 1 y 10 días y compara.</span></li></ol><p><b>Qué observar:</b> con trampa, la regla detiene 57 de 93 fraudes (61,3 %); sin trampa, 5 (5,4 %). La primera cifra es la que se presenta en una reunión; la segunda es la que habría pasado. Cuando los reclamos llegan pronto, la distancia se achica.</p></div></section>
+<section><h2>Modo silencioso: la regla nueva que puntúa pero todavía no decide</h2><div class="analogia"><b>Imagínalo así</b><p>El practicante de la recepción escribe en una libreta, al lado de cada visitante, qué habría hecho él. No abre ni cierra ninguna puerta. A fin de semana se compara su libreta con lo que hizo el portero y con lo que de verdad pasó.</p></div><div class="prose"><p>En <b>modo silencioso</b> (<i>silent mode</i>; en otras partes se llama <b>modo sombra</b>, <i>shadow mode</i>, como en <a href="https://aaramirez.github.io/banca/23-deteccion-de-fraude.html" target="_blank" rel="noopener">Banca, cap. 23</a>) la regla se ejecuta sobre las operaciones reales, con las variables reales y en el instante real, y <b>anota</b> lo que habría hecho. La decisión sigue siendo la de las reglas activas. Como no hay reconstrucción, desaparece la trampa de mirar el futuro.</p><p>Hace falta cuidar dos cosas. La primera es el <b>presupuesto de tiempo</b>: la regla nueva consume milisegundos aunque no decida, así que conviene calcularla por una copia del evento, fuera del camino de la respuesta. La segunda es que el registro tiene que guardar lo mismo que la decisión real, para poder compararlos operación por operación.</p></div><figure class="fig fig-flujo" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 440 388" role="img" aria-label="Secuencia del modo silencioso: llega el evento, las reglas activas deciden y la regla nueva solo anota lo que habría hecho; después el registro se compara con las etiquetas.">
+<defs><marker id="af10-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af10-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af10-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af10-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af10-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af10-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af10-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="5.0" y="8" width="100" height="46" rx="8" class="c-fis"/>
+<text x="55" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Autorización</text>
+<line x1="55" y1="54" x2="55" y2="380" class="vida"/>
+<rect x="115.0" y="8" width="100" height="46" rx="8" class="c-red"/>
+<text x="165" y="28" text-anchor="middle" class="t t-b" style="font-size:11.5px">Reglas</text>
+<text x="165" y="42" text-anchor="middle" class="t" style="font-size:11.5px">activas</text>
+<line x1="165" y1="54" x2="165" y2="380" class="vida"/>
+<rect x="225.0" y="8" width="100" height="46" rx="8" class="c-tra"/>
+<text x="275" y="28" text-anchor="middle" class="t t-b" style="font-size:11.5px">Regla en</text>
+<text x="275" y="42" text-anchor="middle" class="t" style="font-size:11.5px">silencio</text>
+<line x1="275" y1="54" x2="275" y2="380" class="vida"/>
+<rect x="335.0" y="8" width="100" height="46" rx="8" class="c-enl"/>
+<text x="385" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Registro</text>
+<line x1="385" y1="54" x2="385" y2="380" class="vida"/>
+<text x="110" y="79" text-anchor="middle" class="t" style="font-size:11.5px">① evento</text>
+<path d="M59 84 L161 84" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af10-3-fis)"/>
+<text x="165" y="119" text-anchor="middle" class="t" style="font-size:11.5px">② copia del evento</text>
+<path d="M59 124 L271 124" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af10-3-tra)"/>
+<text x="110" y="159" text-anchor="middle" class="t" style="font-size:11.5px">③ decisión</text>
+<path d="M161 164 L59 164" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af10-3-red)"/>
+<text x="275" y="199" text-anchor="middle" class="t" style="font-size:11.5px">④ decisión real</text>
+<path d="M169 204 L381 204" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af10-3-red)"/>
+<text x="330" y="239" text-anchor="middle" class="t" style="font-size:11.5px">⑤ «habría retado»</text>
+<path d="M279 244 L381 244" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af10-3-tra)"/>
+<rect x="75" y="268" width="340" height="26" rx="8" class="caja"/>
+<text x="245" y="285" text-anchor="middle" class="t" style="font-size:11.5px">⑥ semanas después: etiquetas de fraude o legítima</text>
+<rect x="75" y="308" width="340" height="26" rx="8" class="c-enl"/>
+<text x="245" y="325" text-anchor="middle" class="t" style="font-size:11.5px">⑦ comparar lo real con lo que habría pasado</text>
+</svg></div><figcaption><b>Quién decide y quién anota.</b> El evento ① llega a las reglas activas, que deciden ③ y lo registran ④; una copia ② llega a la regla en silencio, que solo anota ⑤. Semanas después llegan las etiquetas ⑥ y se compara lo real con lo que habría pasado ⑦.</figcaption></figure><div class="prose"><p>Una semana de <code>R-0451</code> en silencio (del lunes 7 al domingo 13 de agosto) ya permite discutir. Juega a ser el comité de reglas: elige cómo se escribe la condición, mira lo que se sabe el martes 15 y decide.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Modo silencioso</h3></div><p class="hint">Una semana de <code>R-0451</code> sin decidir. Cambia cuántos días cuenta como «recién reemplazada» y el monto mínimo, mira cuántas recargas habría retado, cuántas ya frenaban las reglas de hoy y cuántas quedan sin contacto, y decide antes de ver las etiquetas de 60 días después.</p><style>
+[id="10-lab-1"] .af10a-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+[id="10-lab-1"] label{display:grid;gap:4px;font:600 .84rem var(--f-display)}
+[id="10-lab-1"] .af10a-bar{display:flex;height:30px;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+[id="10-lab-1"] .af10a-bar i{display:block;height:100%}
+[id="10-lab-1"] .af10a-f1{background:var(--warm)}
+[id="10-lab-1"] .af10a-l1{background:var(--good)}
+[id="10-lab-1"] .af10a-u1{background:var(--line)}
+</style>
+<p class="hint">Semana del 7 al 13 de agosto, en silencio: R-0451 solo anota. Elige cómo se escribe la condición y mira lo que se sabe el martes 15 de agosto.</p>
+<div class="af10a-f">
+<label>Tarjeta reemplazada hace menos de<select id="af10a-d"><option value="3">3 días</option><option value="7" selected>7 días</option><option value="14">14 días</option><option value="30">30 días</option></select></label>
+<label>Recarga de Móvil Ejemplo desde<select id="af10a-m"><option value="0">cualquier monto</option><option value="10" selected>10,00</option><option value="20">20,00</option><option value="30">30,00</option></select></label>
+</div>
+<div class="af10a-bar" role="img" aria-label="Reparto de las operaciones que la regla habría retado"><i class="af10a-f1" id="af10a-bf"></i><i class="af10a-l1" id="af10a-bl"></i><i class="af10a-u1" id="af10a-bu"></i></div>
+<div class="legend"><span><i style="background:var(--warm)"></i>fraude confirmado</span><span><i style="background:var(--good)"></i>legítima</span><span><i style="background:var(--line)"></i>sin contacto</span></div>
+<div class="readout texto" id="af10a-r" aria-live="polite"></div>
+<p class="hint">Como comité de reglas, decide:</p>
+<div class="btns" id="af10a-b"><button type="button" data-v="prod">Pasa a producción</button><button type="button" data-v="mas">Otra semana en silencio</button><button type="button" data-v="no">Se descarta</button></div>
+<div class="readout texto" id="af10a-x" aria-live="polite"><span>Las etiquetas de 60 días después aparecen al decidir.</span></div></div><div class="prose"><p>El comité de reglas de Banco Ejemplo se reúne los martes. El <b>martes 15 de agosto</b> mira la versión propuesta (7 días y 10,00): en una semana habría retado <b>10</b> recargas. El equipo había confirmado <b>4 fraudes</b> y <b>5 operaciones legítimas</b>, y en <b>1</b> no logró hablar con la clienta. Las reglas de ese momento ya frenaban 1 de esos fraudes, así que <code>R-0451</code> sumaba <b>3 fraudes</b> y molestaba a <b>5</b> clientas honestas más en la semana. Acierta en menos de la mitad, como anticipó Odalys; con un reto de 0,40 (notificación que se aprueba con la huella), la molestia cuesta poco frente a lo que frena. El comité la aprueba: <b>pasa a producción ese mismo martes</b>, con acción de reto y caducidad a los 180 días (11 de febrero de 2029).</p><p>Fíjate en lo que el comité <b>no</b> sabía. La que quedó sin contacto se cerró como dudosa, no como honesta: contarla como falsa alarma habría castigado a la regla, y contarla como fraude la habría premiado. Una etiqueta dudosa se guarda como dudosa.</p></div></section>
+<section><h2>Campeón y retador: dos estrategias sobre una parte del tráfico</h2><div class="prose"><p>El modo silencioso dice qué <b>habría</b> frenado algo. No dice qué pasa cuando frena: la clienta que abandona el reto, el ladrón que prueba otra cosa, la llamada al centro de contacto. Para eso hace falta que la estrategia nueva decida de verdad, sobre una porción pequeña. Se llama <b>campeón y retador</b> (<i>champion/challenger</i>): el <b>campeón</b> es lo que hoy decide; el <b>retador</b>, lo nuevo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una panadería quiere probar otra receta de pan. No cambia toda la hornada: durante unas semanas, una de cada diez bandejas sale con la receta nueva, y cuenta cuántas se venden y cuántas vuelven. Las otras nueve siguen como siempre.</p></div><div class="prose"><p>Antes del 4 de septiembre, la segunda versión del modelo de compras sin tarjeta presente ya pasó la simulación con el pasado y corrió en silencio. En septiembre de 2028, <b>Aurora Salcedo</b>, científica de datos del equipo, pone como retador esa versión, <code>TNP-2028</code> v2, contra la v1 en producción desde el 2 de mayo (<a href="06-modelos-y-puntuacion.html">cap. 6</a>). Del lunes 4 al viernes 29 de septiembre, el <b>10 %</b> de las tarjetas pasa por el retador.</p><p>Dos detalles de tecnología:</p><ul><li><b>El reparto es por tarjeta, no por operación.</b> Se calcula una huella (<i>hash</i>) del identificador y se mira en qué tramo cae: la misma clienta siempre queda del mismo lado. Repartir operación por operación mezclaría decisiones de las dos estrategias en la misma persona.</li><li><b>Todo lo demás es igual.</b> Mismas reglas, mismos cortes de la matriz (aprobar por debajo de 640, retar de 640 a 879, rechazar desde 880), mismos datos. Si cambian dos cosas a la vez, no se sabe cuál hizo la diferencia.</li></ul></div><figure class="fig fig-arquitectura" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 440 322" role="img" aria-label="Campeón y retador: un repartidor envía el 90 % del tráfico al modelo actual y el 10 % al nuevo, ambos deciden y sus resultados se comparan con las mismas métricas.">
+<defs><marker id="af10-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af10-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af10-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af10-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af10-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af10-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af10-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="130" y="8" width="180" height="46" rx="8" class="c-fis"/>
+<text x="220" y="28" text-anchor="middle" class="t t-b" style="font-size:12px">Compras no presentes</text>
+<text x="220" y="43" text-anchor="middle" class="t" style="font-size:12px">del 4 al 29 de septiembre</text>
+<path d="M220 56 L220 80" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-4-g)"/>
+<rect x="130" y="82" width="180" height="46" rx="8" class="c-tra"/>
+<text x="220" y="102" text-anchor="middle" class="t t-b" style="font-size:12px">Reparto por tarjeta</text>
+<text x="220" y="117" text-anchor="middle" class="t" style="font-size:12px">siempre el mismo lado</text>
+<path d="M160 130 L110 168" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af10-4-red)"/>
+<path d="M280 130 L330 168" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af10-4-apl)"/>
+<text x="92" y="150" text-anchor="middle" class="t t-b" style="font-size:13px">90 %</text>
+<text x="350" y="150" text-anchor="middle" class="t t-b" style="font-size:13px">10 %</text>
+<rect x="24" y="170" width="172" height="48" rx="8" class="c-red"/>
+<text x="110" y="191" text-anchor="middle" class="t t-b" style="font-size:12.5px">Campeón</text>
+<text x="110" y="206" text-anchor="middle" class="t" style="font-size:12.5px">TNP-2028 v1 decide</text>
+<rect x="244" y="170" width="172" height="48" rx="8" class="c-apl"/>
+<text x="330" y="191" text-anchor="middle" class="t t-b" style="font-size:12.5px">Retador</text>
+<text x="330" y="206" text-anchor="middle" class="t" style="font-size:12.5px">TNP-2028 v2 decide</text>
+<path d="M110 220 L190 258" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-4-g)"/>
+<path d="M330 220 L250 258" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-4-g)"/>
+<rect x="90" y="260" width="260" height="52" rx="8" class="c-enl"/>
+<text x="220" y="283" text-anchor="middle" class="t t-b" style="font-size:12.5px">Mismas métricas</text>
+<text x="220" y="298" text-anchor="middle" class="t" style="font-size:12.5px">detección, falsas alarmas, costo</text>
+</svg></div><figcaption><b>El repartidor.</b> Cada compra cae en un lado según la tarjeta: el 90 % la decide el campeón y el 10 %, el retador. Los dos lados se miden con las mismas métricas. La vuelta atrás es bajar el reparto a 0 %.</figcaption></figure><div class="prose"><h3>¿Cuándo hay datos suficientes?</h3><p>El fraude es poco, así que el 10 % acumula pocos casos. Una diferencia de tres puntos en una semana puede ser pura suerte. La herramienta es comparar dos proporciones y mirar el <b>intervalo de confianza</b> (<i>confidence interval</i>), el rango donde razonablemente está la diferencia verdadera:</p><div class="math-display">\text{diferencia} \;\pm\; 1{,}96 \sqrt{\frac{p_c(1-p_c)}{n_c} + \frac{p_r(1-p_r)}{n_r}}</div><p>Aquí <span class="math">p_c</span> y <span class="math">p_r</span> son la proporción de fraudes detenidos por el campeón y el retador, y <span class="math">n_c</span> y <span class="math">n_r</span>, cuántos fraudes le tocaron a cada uno. Si el rango incluye el cero, todavía no se puede decir quién gana. La teoría de estas pruebas está en <a href="https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html" target="_blank" rel="noopener">Inferencia estadística, cap. 7</a> y <a href="https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html" target="_blank" rel="noopener">cap. 8</a>.</p><p>Pruébalo: avanza los días, cambia el reparto y declara un ganador cuando creas que puedes.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Campeón y retador</h3></div><p class="hint">Tres escenarios con la verdad oculta. Mueve el porcentaje de tráfico del retador y los días transcurridos, mira cómo se achica el intervalo y declara ganador cuando haya al menos 50 fraudes por lado. Atención: en alguno de los escenarios no hay ninguno.</p><style>
+[id="10-lab-2"] .af10b-s{display:grid;gap:4px;font:600 .84rem var(--f-display)}
+[id="10-lab-2"] .af10b-ch{display:grid;gap:10px}
+[id="10-lab-2"] .af10b-fila{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;font:600 .8rem var(--f-display)}
+[id="10-lab-2"] .af10b-pista{position:relative;height:26px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+[id="10-lab-2"] .af10b-ic{position:absolute;top:7px;height:10px;border-radius:4px;opacity:.45}
+[id="10-lab-2"] .af10b-pt{position:absolute;top:3px;width:4px;height:18px;margin-left:-2px;border-radius:2px}
+[id="10-lab-2"] .af10b-eje{display:flex;justify-content:space-between;margin-left:94px;font:500 .72rem var(--f-mono);color:var(--muted)}
+</style>
+<div class="ctls">
+<label class="ctl">Tráfico para el retador<output id="af10b-p-o"></output><input type="range" id="af10b-p" min="1" max="50" step="1" value="10"></label>
+<label class="ctl">Días transcurridos<output id="af10b-n-o"></output><input type="range" id="af10b-n" min="1" max="60" step="1" value="3"></label>
+</div>
+<label class="af10b-s">Escenario (el valor real del retador está oculto)<select id="af10b-e"><option value="0">Escenario 1</option><option value="1">Escenario 2</option><option value="2">Escenario 3</option></select></label>
+<div class="af10b-ch" id="af10b-ch" role="img" aria-label="Detección de cada estrategia con su intervalo de 95 por ciento"></div>
+<div class="af10b-eje"><span>50 %</span><span>67 %</span><span>83 %</span><span>100 %</span></div>
+<div class="readout texto" id="af10b-r" aria-live="polite"></div>
+<p class="hint">Cuando creas tener datos suficientes, declara:</p>
+<div class="btns" id="af10b-b"><button type="button" data-v="r">Gana el retador</button><button type="button" data-v="c">Gana el campeón</button><button type="button" data-v="no">Aún no se puede saber</button></div>
+<div class="readout texto" id="af10b-x" aria-live="polite"><span>La verdad del escenario se muestra al declarar.</span></div></div><div class="prose"><p>El resultado real de septiembre de 2028, simulado: unas 1 820 000 compras sin tarjeta presente (cerca de 2 600 intentos de fraude), de las cuales el 10 % (182 000) fueron al retador.</p><div class="tbl"><table><thead><tr><th>Medida</th><th>Campeón (v1)</th><th>Retador (v2)</th></tr></thead><tbody><tr><td>Fraudes detectados (reclamos llegados al 3-10)</td><td>1 685 de 2 340 (<b>72,0 %</b>)</td><td>206 de 260 (<b>79,2 %</b>)</td></tr><tr><td>Clientas honestas retadas o rechazadas</td><td>19,9 por cada 1 000 compras</td><td>19,4 por cada 1 000 compras</td></tr><tr><td>Fraude que se escapó por cada 100 000 compras</td><td>40,0</td><td>29,7</td></tr></tbody></table></div><p>La diferencia es de <b>7,2 puntos</b>, con un intervalo del 95 % entre 2,0 y 12,5: no incluye el cero. El <b>valor p</b> (<i>p-value</i>), la probabilidad de ver una diferencia así si no hubiera ninguna, ronda 0,013. El retador, además, no molesta más. Hay una sombra: el 3 de octubre las cifras cuentan solo los reclamos que ya llegaron. A 30 días se reclama cerca del 55 % de los fraudes (<a href="06-modelos-y-puntuacion.html">cap. 6</a>) y los que el motor detuvo se conocen antes que los que se le escaparon, así que la detección real de los dos lados será menor que la de la tabla. Como ambos se miden igual y en las mismas semanas, lo que se compara es la <b>diferencia</b>. El martes <b>3 de octubre</b>, el comité pone la v2 como campeón en todo el tráfico, deja la v1 puntuando en silencio por si hay que volver y agenda confirmar el resultado a fines de noviembre, cuando los reclamos de septiembre hayan tenido cerca de 60 días para llegar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Es real la diferencia de septiembre?</h3></div><p>En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af10_campeon.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Campeón y retador: ¿es real la diferencia de septiembre?</span>
+<span class="ln">import math</span>
+<span class="ln">import random</span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln"></span>
+<span class="ln">def comparar(d1, n1, d2, n2):</span>
+<span class="ln">    """Dos proporciones: diferencia, intervalo del 95 % y valor p."""</span>
+<span class="ln">    p1, p2 = d1 / n1, d2 / n2</span>
+<span class="ln">    dif = p2 - p1</span>
+<span class="ln">    junta = (d1 + d2) / (n1 + n2)</span>
+<span class="ln">    z = dif / math.sqrt(junta * (1 - junta) * (1 / n1 + 1 / n2))</span>
+<span class="ln">    p = math.erfc(abs(z) / math.sqrt(2))</span>
+<span class="ln">    h = 1.96 * math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)</span>
+<span class="ln">    return dif, dif - h, dif + h, p</span>
+<span class="ln"></span>
+<span class="ln">dif, bajo, alto, p = comparar(1685, 2340, 206, 260)</span>
+<span class="ln">print(f"Campeón {1685 / 2340:.1%}  Retador {206 / 260:.1%}")</span>
+<span class="ln">print(f"Diferencia {100 * dif:.1f} puntos (IC 95 %: {100 * bajo:.1f} a {100 * alto:.1f}), p = {p:.3f}")</span>
+<span class="ln"></span>
+<span class="ln">def detectados(n, tasa):</span>
+<span class="ln">    return sum(random.random() &lt; tasa for _ in range(n))</span>
+<span class="ln"></span>
+<span class="ln">N_RETADOR = 260                             # fraudes que le tocan al retador en el mes</span>
+<span class="ln"></span>
+<span class="ln">def cuantas_veces_gana(tasa_retador, n_retador, repeticiones=2000):</span>
+<span class="ln">    gana = 0</span>
+<span class="ln">    for _ in range(repeticiones):</span>
+<span class="ln">        d1 = detectados(2340, 0.72)</span>
+<span class="ln">        d2 = detectados(n_retador, tasa_retador)</span>
+<span class="ln">        d, b, _, _ = comparar(d1, 2340, d2, n_retador)</span>
+<span class="ln">        gana += b &gt; 0                    # todo el intervalo por encima de cero</span>
+<span class="ln">    return 100 * gana / repeticiones</span>
+<span class="ln"></span>
+<span class="ln">print(f"Si el retador es 7 puntos mejor, se ve en el {cuantas_veces_gana(0.79, N_RETADOR):.0f} % de los meses")</span>
+<span class="ln">print(f"Si fueran iguales, «gana» por azar en el {cuantas_veces_gana(0.72, N_RETADOR):.1f} %")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python af10_campeon.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 af10_campeon.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia <code>N_RETADOR</code> a <code>520</code> (un 20 % de tráfico) y compara. Las tres primeras líneas no cambian: describen lo que pasó.</span></li><li><span>Cambia <code>repeticiones</code> a 500 y mira cuánto se mueven los porcentajes.</span></li></ol><p><b>Qué observar:</b> la diferencia sale 7,2 puntos, con intervalo de 2,0 a 12,5 y p de 0,013. Con un 10 % de tráfico, un retador que de verdad es 7 puntos mejor se distingue en cerca de 7 de cada 10 meses, y uno igual «gana» por azar en cerca de 3 de cada 100. Con <code>N_RETADOR</code> en 520, el mejor se distingue en cerca de 94 de cada 100 meses y el igual «gana» en menos de 3; con 500 repeticiones, los porcentajes se mueven unos pocos puntos (75 % y 2,0 % con 260). Ver que hay un ganador no basta: también hay que saber cuántas veces la prueba lo habría pasado por alto.</p></div></section>
+<section><h2>El control de cambios: quién propone, quién aprueba y cómo se vuelve atrás</h2><div class="prose"><p>Un motor con muchas manos necesita reglas sobre las reglas. El <b>control de cambios</b> (<i>change management</i>) de Centinela tiene tres papeles y ninguno puede saltarse al otro:</p><div class="tbl"><table><thead><tr><th>Paso</th><th>Quién</th><th>Qué deja escrito</th></tr></thead><tbody><tr><td><b>Propone</b></td><td>la analista (Odalys) o la científica (Aurora)</td><td>qué cambia, por qué, resultado de las pruebas, cómo se revierte</td></tr><tr><td><b>Aprueba</b></td><td>la gerenta de fraude (Maritza) en el comité de los martes</td><td>decisión, fecha y condiciones</td></tr><tr><td><b>Revisa</b></td><td>riesgo operacional, un área que no es la que propone</td><td>que se haya probado, que exista la vuelta atrás y que se explique a la auditoría</td></tr></tbody></table></div><p>La <b>ficha del cambio</b> viaja con la regla. Así se ve la de <code>R-0451</code> (formato simplificado, identificadores ficticios):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "regla": "R-0451", "version": 1,</span>
+<span class="ln">  "condicion": "canal = 'en_linea' AND comercio = 'MOVIL_EJEMPLO_RECARGA' AND dias_desde_reemplazo &lt; 7 AND monto &gt;= 10.00",</span>
+<span class="ln">  "accion": "retar",</span>
+<span class="ln">  "propone": "O. Montiel", "aprueba": "M. Colmenares", "revisa": "riesgo operacional",</span>
+<span class="ln">  "silencio": "2028-08-07 a 2028-08-13",</span>
+<span class="ln">  "en_produccion": "2028-08-15", "caduca": "2029-02-11",</span>
+<span class="ln">  "vuelta_atras": "interruptor R-0451 = apagado"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La <b>vuelta atrás</b> (<i>rollback</i>) tiene una meta concreta en Banco Ejemplo: <b>menos de 5 minutos</b>. Se logra porque la regla y el modelo se activan con un <b>interruptor de función</b> (<i>feature flag</i>), un dato de configuración que el motor lee sin volver a desplegar el programa, y porque la versión anterior sigue guardada y lista. Cambiar un interruptor es rápido; redactar y desplegar una corrección, no.</p><p>Los modelos tienen su propio registro de versiones: qué datos los entrenaron, con qué código, y quién los aprobó. Eso es un <b>registro de modelos</b> (<i>model registry</i>), de <a href="https://aaramirez.github.io/mlops/06-desplegar-modelos.html" target="_blank" rel="noopener">IA en producción, cap. 6</a>. La vigilancia de que las operaciones de hoy se parezcan a las que el modelo aprendió, en <a href="https://aaramirez.github.io/mlops/07-monitoreo.html" target="_blank" rel="noopener">el capítulo de monitoreo</a>.</p></div><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 440 430" role="img" aria-label="Control de cambios: la analista o la científica proponen, la gerenta aprueba, riesgo operacional revisa, se activa con un interruptor, se vigila y, si algo va mal, se vuelve atrás en menos de cinco minutos.">
+<defs><marker id="af10-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af10-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af10-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af10-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af10-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af10-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af10-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="14.0" y="8" width="92" height="46" rx="8" class="c-fis"/>
+<text x="60" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Propone</text>
+<line x1="60" y1="72" x2="60" y2="422" class="vida"/>
+<rect x="119.0" y="8" width="92" height="46" rx="8" class="c-tra"/>
+<text x="165" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Aprueba</text>
+<line x1="165" y1="72" x2="165" y2="422" class="vida"/>
+<rect x="224.0" y="8" width="92" height="46" rx="8" class="c-red"/>
+<text x="270" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Revisa</text>
+<line x1="270" y1="72" x2="270" y2="422" class="vida"/>
+<rect x="329.0" y="8" width="92" height="46" rx="8" class="c-enl"/>
+<text x="375" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">Motor</text>
+<line x1="375" y1="54" x2="375" y2="422" class="vida"/>
+<text x="112" y="92" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">① ficha del cambio</text>
+<path d="M64 97 L161 97" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af10-5-fis)"/>
+<text x="218" y="124" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">② pide revisión</text>
+<path d="M169 129 L266 129" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af10-5-tra)"/>
+<text x="218" y="169" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">③ observaciones</text>
+<path d="M266 174 L169 174" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af10-5-red)"/>
+<text x="218" y="214" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">④ activa</text>
+<path d="M169 219 L371 219" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af10-5-enl)"/>
+<text x="218" y="259" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑤ métricas cada hora</text>
+<path d="M371 264 L64 264" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af10-5-g)"/>
+<text x="218" y="304" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑥ si va mal: interruptor</text>
+<path d="M64 309 L371 309" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af10-5-warm)"/>
+<rect x="40" y="338" width="380" height="26" rx="8" class="c-enl"/>
+<text x="230" y="355" text-anchor="middle" class="t" style="font-size:11.5px">⑦ versión anterior de vuelta en menos de 5 minutos</text>
+<text x="60" y="66" text-anchor="middle" class="t" style="font-size:10px">analista</text>
+<text x="165" y="66" text-anchor="middle" class="t" style="font-size:10px">gerenta</text>
+<text x="270" y="66" text-anchor="middle" class="t" style="font-size:10px">riesgo op.</text>
+</svg></div><figcaption><b>Un cambio con nombre y apellido.</b> ① La propuesta, ② la aprobación pide revisión, ③ vuelven las observaciones, ④ se activa la versión nueva, ⑤ se vigilan las métricas y, si algo va mal, ⑥ se apaga con el interruptor: ⑦ la versión anterior vuelve en menos de 5 minutos.</figcaption></figure><div class="caso"><b>Un caso real</b><p>Un operador de pagos de la región suele tener una regla de emergencia: durante un ataque, el equipo de turno puede activar un bloqueo estrecho sin esperar el comité, con la obligación de justificarlo y de que el comité lo confirme o lo quite en la siguiente sesión. La vía rápida existe para no romper el control cuando el fraude corre, y por eso se registra igual que la lenta.</p></div></section>
+<section><h2>Gobierno y auditoría: explicar cada decisión, revisar sesgos y guardar la evidencia</h2><div class="prose"><p>Tres meses después de una compra rechazada, una clienta reclama, y alguien pregunta: «¿por qué?». La respuesta no puede ser «porque lo dijo el modelo». El <b>registro de decisiones</b> (<i>decision log</i>) guarda, junto a cada operación, el evento que llegó, el valor de las variables <b>en ese momento</b>, las reglas que dispararon, la versión de cada regla y del modelo, la puntuación, sus razones y la acción.</p></div><figure class="fig fig-arquitectura" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 440 300" role="img" aria-label="La evidencia de una decisión: el evento, los valores de las variables, las reglas disparadas, la versión del modelo, la puntuación y la acción se guardan juntos para poder explicar la decisión meses después.">
+<defs><marker id="af10-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af10-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af10-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af10-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af10-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af10-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af10-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="14" y="10" width="190" height="48" rx="8" class="c-fis"/>
+<text x="109" y="31" text-anchor="middle" class="t t-b" style="font-size:12px">Evento</text>
+<text x="109" y="46" text-anchor="middle" class="t" style="font-size:12px">lo que llegó</text>
+<path d="M206 34 L262 150" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-6-g)"/>
+<rect x="14" y="67" width="190" height="48" rx="8" class="c-tra"/>
+<text x="109" y="88" text-anchor="middle" class="t t-b" style="font-size:12px">Variables</text>
+<text x="109" y="103" text-anchor="middle" class="t" style="font-size:12px">sus valores entonces</text>
+<path d="M206 91 L262 150" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-6-g)"/>
+<rect x="14" y="124" width="190" height="48" rx="8" class="c-red"/>
+<text x="109" y="145" text-anchor="middle" class="t t-b" style="font-size:12px">Reglas y versiones</text>
+<text x="109" y="160" text-anchor="middle" class="t" style="font-size:12px">cuáles dispararon</text>
+<path d="M206 148 L262 150" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-6-g)"/>
+<rect x="14" y="181" width="190" height="48" rx="8" class="c-apl"/>
+<text x="109" y="202" text-anchor="middle" class="t t-b" style="font-size:12px">Modelo y versión</text>
+<text x="109" y="217" text-anchor="middle" class="t" style="font-size:12px">puntuación y razones</text>
+<path d="M206 205 L262 150" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-6-g)"/>
+<rect x="14" y="238" width="190" height="48" rx="8" class="c-enl"/>
+<text x="109" y="259" text-anchor="middle" class="t t-b" style="font-size:12px">Acción</text>
+<text x="109" y="274" text-anchor="middle" class="t" style="font-size:12px">aprobar, retar, rechazar</text>
+<path d="M206 262 L262 150" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af10-6-g)"/>
+<rect x="264" y="100" width="164" height="100" rx="8" class="caja"/>
+<text x="346" y="139" text-anchor="middle" class="t t-b" style="font-size:12.5px">Registro de la</text>
+<text x="346" y="154" text-anchor="middle" class="t" style="font-size:12.5px">decisión</text>
+<text x="346" y="170" text-anchor="middle" class="t" style="font-size:12.5px">sellado con hora</text>
+</svg></div><figcaption><b>La evidencia de una decisión.</b> Cinco piezas se guardan juntas y con su hora. Con ellas se puede repetir el cálculo meses después, aunque las reglas y el modelo ya hayan cambiado.</figcaption></figure><div class="prose"><p>Guardar la evidencia choca con otra obligación: los datos personales se guardan solo lo necesario, con acceso limitado y por un plazo definido (<a href="https://aaramirez.github.io/proteccion-de-datos/09-principios-de-la-proteccion-de-datos.html" target="_blank" rel="noopener">Protección de datos</a>). La regla práctica es anotar el plazo al diseñar el registro, no después.</p><p>Hay además preguntas de <b>sesgo</b> (<i>bias</i>): una regla que frena «pagos desde barrios con muchos reclamos» puede castigar a quienes viven allí sin haber hecho nada. Se revisa periódicamente a quién reta y rechaza el motor, por grupo de clientes, y se corrige la condición cuando la diferencia no la explica el riesgo. Cómo se mide, en <a href="https://aaramirez.github.io/ia-responsable/02-sesgo-y-equidad.html" target="_blank" rel="noopener">IA responsable, cap. 2</a>, y el gobierno de los sistemas en <a href="https://aaramirez.github.io/ia-responsable/07-gobierno.html" target="_blank" rel="noopener">el cap. 7</a>.</p><p>Como referencias públicas: el <b>RGPD</b> (Reglamento General de Protección de Datos; en inglés <b>GDPR</b>, <i>General Data Protection Regulation</i>; Reglamento (UE) 2016/679, artículo 22) da a las personas derechos frente a decisiones basadas solo en tratamiento automatizado con efectos importantes. Y el <b>reglamento europeo de inteligencia artificial</b> (Reglamento (UE) 2024/1689) trata como de alto riesgo la evaluación de solvencia de las personas, pero <b>excluye</b> los sistemas usados para detectar fraude financiero de esa categoría (anexo III). El país de Banco Ejemplo no está en la Unión, pero son los textos que más se citan.</p></div><div class="ml"><b>En la práctica</b><p>Antes de pedir «encender ya» un cambio, lleva a la reunión cuatro cosas: qué dijo la prueba con el pasado, cuánto habría molestado en silencio, a quién le toca apagarlo si falla y qué número, mirado cada hora, diría que falla. Si falta alguna, el cambio no está listo.</p></div><div class="prose"><p>La matemática a fondo del contraste de hipótesis está en los capítulos de Inferencia estadística ya enlazados, y la vigilancia de la <b>deriva</b> (<i>drift</i>, el cambio de los datos o del fraude con el tiempo) en <a href="https://aaramirez.github.io/mlops/07-monitoreo.html" target="_blank" rel="noopener">IA en producción, cap. 7</a>.</p><p><b>Lo que te llevas:</b> ningún cambio entra directo a decidir: primero se prueba con el pasado, luego en silencio y después sobre una parte del tráfico.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es la trampa de «mirar el futuro» en una simulación retrospectiva?</summary><p>Usar en la prueba un dato que no existía en el instante de la operación, como un reclamo posterior.</p></details><details><summary>¿Qué diferencia el modo silencioso de una simulación con el pasado?</summary><p>El silencio corre sobre operaciones reales y en el momento, con las variables que hay; no hay que reconstruir nada.</p></details><details><summary>¿Por qué se reparte por tarjeta y no por operación en un campeón y retador?</summary><p>Para que una misma clienta reciba siempre la misma estrategia y no se mezclen los efectos.</p></details><details><summary>En el caso, ¿qué hizo el comité con la recarga sin contacto?</summary><p>La dejó como dudosa: no la contó ni como fraude ni como falsa alarma.</p></details><details><summary>¿Por qué un intervalo que incluye el cero no permite declarar ganador?</summary><p>Porque la diferencia verdadera podría ser nula o incluso ir al revés.</p></details><details><summary>¿Qué permite volver atrás en menos de 5 minutos?</summary><p>Un interruptor de función que el motor lee y la versión anterior guardada.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un despliegue canario (<i>canary release</i>) en el desarrollo de software y en qué se parece a un campeón y retador?<small>Pista: busca «canary release».</small></li><li>¿Qué significa que una prueba estadística tenga «potencia» del 80 % y cómo se calcula el tamaño de muestra?<small>Pista: busca «statistical power sample size two proportions».</small></li><li>¿Qué problema aparece si se mira el resultado todos los días y se detiene la prueba apenas parece ganar?<small>Pista: busca «peeking problem A/B testing».</small></li><li>¿Cuánto tiempo exige tu país guardar los registros de operaciones financieras?</li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://martinfowler.com/articles/feature-toggles.html" target="_blank" rel="noopener">Martin Fowler: interruptores de función (inglés) <small>artículo</small></a><a class="vid" href="https://martinfowler.com/bliki/CanaryRelease.html" target="_blank" rel="noopener">Martin Fowler: despliegue canario (inglés) <small>artículo</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">RGPD, Reglamento (UE) 2016/679 <small>norma</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Reglamento (UE) 2024/1689 de inteligencia artificial <small>norma</small></a><a class="vid" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST: marco de gestión de riesgos de IA (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // [fraude conocido, legítima conocida, sin contacto que resultó fraude, sin contacto legítima, fraude ya frenado, legítima ya frenada]
+  const C={a:[[0,1,0,0,0,0],[0,0,0,0,0,0],[0,4,0,1,0,0],[0,9,0,3,0,0]],
+    b:[[1,1,0,0,0,0],[0,2,0,0,0,0],[0,3,0,1,0,0],[0,7,0,2,0,0]],
+    c:[[1,0,0,0,1,0],[1,1,0,1,0,0],[1,3,0,0,0,0],[0,5,0,1,0,0]],
+    d:[[1,0,0,0,0,0],[0,1,0,0,0,0],[0,2,0,1,0,0],[0,4,0,1,0,0]]};
+  function suma(){
+    const d=+$('#af10a-d').value,m=+$('#af10a-m').value;
+    const nd={3:1,7:2,14:3,30:4}[d];
+    const am={0:['a','b','c','d'],10:['b','c','d'],20:['c','d'],30:['d']}[m];
+    const s=[0,0,0,0,0,0];
+    am.forEach(k=>{for(let i=0;i<nd;i++)C[k][i].forEach((v,j)=>s[j]+=v);});
+    return {f:s[0],l:s[1],uf:s[2],ul:s[3],of:s[4],ol:s[5]};
+  }
+  const es=(v,d)=>{const [e,f]=v.toFixed(d).split('.');return e.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+  const pl=(n,uno,varios)=>n+' '+(n===1?uno:varios);
+  function pinta(){
+    const r=suma(),u=r.uf+r.ul,n=r.f+r.l+u;
+    $('#af10a-bf').style.width=(100*r.f/n)+'%';$('#af10a-bl').style.width=(100*r.l/n)+'%';$('#af10a-bu').style.width=(100*u/n)+'%';
+    $('#af10a-r').innerHTML='<span class="big">La regla habría retado '+pl(n,'recarga','recargas')+'</span>'+
+      '<span>Al 15 de agosto: '+pl(r.f,'fraude confirmado','fraudes confirmados')+', '+pl(r.l,'legítima','legítimas')+' y '+u+' sin contacto.</span>'+
+      '<span>Las reglas de hoy ya frenaban '+r.of+' de esos fraudes y '+r.ol+' de las legítimas.</span>'+
+      '<span>Nuevo con R-0451: <b>'+(r.f-r.of)+'</b> '+(r.f-r.of===1?'fraude':'fraudes')+' más y <b>'+(r.l-r.ol)+'</b> '+(r.l-r.ol===1?'cliente honesto retado':'clientes honestos retados')+' de más.</span>';
+    $('#af10a-x').innerHTML='<span>Las etiquetas de 60 días después aparecen al decidir.</span>';
+    document.querySelectorAll('#af10a-b button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  }
+  $('#af10a-b').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('#af10a-b button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    const r=suma(),f=r.f+r.uf,l=r.l+r.ul,extraF=f-r.of,extraL=l-r.ol;
+    const prec=Math.round(100*f/(f+l));
+    const ganado=extraF*25,costo=extraL*0.4;
+    const t={prod:'Entraría a decidir.',mas:'Sigue una semana más sin decidir: el fraude que hoy no frena el motor sigue pasando.',no:'El patrón queda sin regla.'}[b.dataset.v];
+    $('#af10a-x').innerHTML='<span><b>60 días después:</b> '+pl(f,'fraude','fraudes')+' y '+pl(l,'legítima','legítimas')+'; de cada 100 recargas retadas, '+prec+' eran fraude.</span>'+
+      '<span>Fraude adicional que frenaría en esa semana: cerca de '+es(ganado,2)+' (25,00 por recarga, simulado). Costo de los retos de más: '+es(costo,2)+'.</span>'+
+      '<span>'+t+'</span>';
+  });
+  ['d','m'].forEach(k=>$('#af10a-'+k).addEventListener('change',pinta));
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const fmt=(v,d)=>{const [e,f]=v.toFixed(d).split('.');return e.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+  const VERDAD=[0.79,0.72,0.75],BASE=0.72,DIA=100,MIN=50,SEM=388031;
+  function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function datos(){
+    const p=+$('#af10b-p').value/100,n=+$('#af10b-n').value,e=+$('#af10b-e').value;
+    const nr=Math.max(1,Math.round(DIA*p)),nc=DIA-nr;
+    let cT=0,cD=0,rT=0,rD=0;
+    for(let d=0;d<n;d++){
+      const g=rng(SEM+1000+e*977+d*31);
+      for(let i=0;i<nc;i++){cT++;if(g()<BASE)cD++;}
+      const h=rng(SEM+5000+e*613+d*47);
+      for(let i=0;i<nr;i++){rT++;if(h()<VERDAD[e])rD++;}
+    }
+    return {cT,cD,rT,rD,p,n,e};
+  }
+  // intervalo de Wilson para cada estrategia: no se degenera con 0 de 1 ni con 1 de 1
+  const ic=(d,t)=>{const z=1.96,q=d/t,m=1+z*z/t,c=(q+z*z/(2*t))/m,h=z*Math.sqrt(q*(1-q)/t+z*z/(4*t*t))/m;return [q,Math.max(0,c-h),Math.min(1,c+h)];};
+  // diferencia con la corrección de Agresti-Caffo: un acierto y un fallo de más en cada lado
+  const dif=r=>{const a=(r.cD+1)/(r.cT+2),b=(r.rD+1)/(r.rT+2),h=1.96*Math.sqrt(a*(1-a)/(r.cT+2)+b*(1-b)/(r.rT+2));return [r.rD/r.rT-r.cD/r.cT,b-a-h,b-a+h];};
+  const pocos=r=>Math.min(r.cT,r.rT)<MIN;
+  const x=v=>Math.max(0,Math.min(100,(v-0.5)/0.5*100));
+  function fila(n,col,a){return '<div class="af10b-fila"><span>'+n+'</span><div class="af10b-pista"><div class="af10b-ic" style="left:'+x(a[1])+'%;width:'+(x(a[2])-x(a[1]))+'%;background:'+col+'"></div><div class="af10b-pt" style="left:'+x(a[0])+'%;background:'+col+'"></div></div></div>';}
+  function pinta(){
+    const r=datos(),a=ic(r.cD,r.cT),b=ic(r.rD,r.rT);
+    $('#af10b-p-o').textContent=Math.round(r.p*100)+' %';$('#af10b-n-o').textContent=r.n;
+    $('#af10b-ch').innerHTML=fila('Campeón','var(--c-red)',a)+fila('Retador','var(--c-apl)',b);
+    const D=dif(r);
+    $('#af10b-r').innerHTML='<span>Campeón: '+r.cD+' de '+r.cT+' fraudes detenidos ('+fmt(100*a[0],1)+' %).</span>'+
+      '<span>Retador: '+r.rD+' de '+r.rT+' ('+fmt(100*b[0],1)+' %).</span>'+
+      '<span class="big">Diferencia: '+fmt(100*D[0],1)+' puntos; intervalo del 95 %: de '+fmt(100*D[1],1)+' a '+fmt(100*D[2],1)+'.</span>'+
+      (pocos(r)?'<span class="warn">Pocos casos: con menos de '+MIN+' fraudes por lado no se declara ganador.</span>':'');
+    $('#af10b-x').innerHTML='<span>La verdad del escenario se muestra al declarar.</span>';
+    document.querySelectorAll('#af10b-b button').forEach(q=>q.setAttribute('aria-pressed','false'));
+  }
+  $('#af10b-b').addEventListener('click',ev=>{
+    const q=ev.target.closest('button');if(!q)return;
+    document.querySelectorAll('#af10b-b button').forEach(z=>z.setAttribute('aria-pressed',z===q?'true':'false'));
+    const r=datos(),real=VERDAD[r.e]-BASE,D=dif(r);
+    const claro=D[1]>0||D[2]<0;
+    const v=q.dataset.v;
+    let t;
+    if(pocos(r)){
+      $('#af10b-x').innerHTML='<span>'+(v==='no'?'Bien: ':'Todavía no puedes declarar ganador: ')+'un lado tiene solo '+Math.min(r.cT,r.rT)+(Math.min(r.cT,r.rT)===1?' fraude':' fraudes')+' (mínimo '+MIN+'). Avanza los días o sube el tráfico.</span>';
+      return;
+    }
+    if(v==='no')t=claro?'El intervalo ya excluía el cero: había evidencia para decidir.':'Buena prudencia: el intervalo todavía incluye el cero.';
+    else{const bien=(v==='r'&&real>0.001)||(v==='c'&&real<-0.001);
+      t=bien?(claro?'Acertaste, y con evidencia suficiente.':'Acertaste, pero el intervalo incluía el cero: fue en parte suerte.'):(Math.abs(real)<0.001?'Falso ganador: en este escenario las dos estrategias son iguales.'+(claro?' El intervalo excluyó el cero por azar: es un falso positivo.':''):'No: la ventaja real va en otro sentido.');}
+    $('#af10b-x').innerHTML='<span><b>Verdad:</b> el campeón detiene el 72 % y el retador, el '+Math.round(100*VERDAD[r.e])+' %.</span><span>'+t+'</span>';
+  });
+  ['p','n'].forEach(k=>$('#af10b-'+k).addEventListener('input',pinta));
+  $('#af10b-e').addEventListener('change',pinta);
+  pinta();
+})();
+</script>
+</body>
+</html>

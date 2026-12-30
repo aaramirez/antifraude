@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelos y puntuación · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="modelos-y-puntuacion">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 12</span><h1>Modelos y puntuación de riesgo: del umbral fijo a la probabilidad</h1><p class="lede">Martes 2 de mayo. Aurora cambia un interruptor y, desde ese momento, cada compra en línea de Banco Ejemplo recibe un número de 0 a 999 calculado por un modelo entrenado con fraudes que tardaron meses en conocerse.</p><p class="descargas"><a href="06-modelos-y-puntuacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Martes 2 de mayo de 2028. <b>Aurora Salcedo</b>, científica de datos del equipo antifraude, pone en producción <b><code>TNP-2028</code></b>, el modelo propio de Banco Ejemplo para compras con <b>tarjeta no presente</b> (<b>CNP</b>, <i>card not present</i>). Es un <b>ensamble</b> (<i>ensemble</i>, muchos modelos pequeños que responden juntos) de <b>árboles potenciados</b> (<i>gradient boosted trees</i>: árboles de preguntas pequeños, cada uno corrigiendo el error de los anteriores) que miró las compras en línea desde enero de 2027 hasta febrero de 2028. Hasta ese día, en tarjeta no presente solo puntuaba el modelo del proveedor de Centinela. <code>TNP-2028</code> corre encima de él, y desde hoy su número es el que usa la <b>matriz de decisión</b> (<i>decision matrix</i>, la tabla que convierte la puntuación en aprobar, retar o rechazar).</p><p><b>Odalys</b> le pregunta lo que preguntaría cualquiera: «¿Por qué le da 700 a una compra?». Este capítulo contesta de dónde sale el número, qué lo sostiene y por qué el modelo de hoy conoce el fraude de ayer con retraso.</p></div></section>
+<section><h2>La analogía del médico que no mira un síntoma sino el cuadro completo</h2><div class="analogia"><b>Imagínalo así</b><p>Con fiebre sola, el médico no diagnostica nada. Fiebre, tos, un viaje reciente y una radiografía rara, juntos, cambian la respuesta. Cada dato pesa poco; la combinación pesa mucho. Y un buen médico, además, sabe decir qué le hizo pensar eso.</p></div><div class="prose"><p>Una regla mira una condición. Un <b>modelo</b> (<i>model</i>) es un programa que aprendió, a partir de millones de operaciones pasadas, cuánto pesa cada señal y cómo se combinan. Ese resumen es una <b>puntuación de riesgo</b> (<i>risk score</i>): un solo número donde había muchas pistas.</p></div></section>
+<section><h2>La puntuación: un número de 0 a 999 que resume muchas variables</h2><div class="prose"><p>Centinela puntúa de <b>0 a 999</b>; más alto, más riesgo. El número no es un porcentaje. En Banco Ejemplo, para la tarjeta no presente, la escala de <code>TNP-2028</code> está fijada así (convención simulada del curso): <b>600 puntos significan 1 fraude por cada 50 compras legítimas</b> con esas mismas características, y <b>cada 100 puntos duplican</b> esa proporción.</p><div class="tbl"><table><thead><tr><th>Puntuación</th><th>Fraude por cada legítima</th><th>Qué pasaba en enero</th></tr></thead><tbody><tr><td>400</td><td>1 por 200</td><td>aprobar</td></tr><tr><td>500</td><td>1 por 100</td><td>aprobar</td></tr><tr><td>600</td><td>1 por 50</td><td>empieza el reto</td></tr><tr><td>712</td><td>1 por 23</td><td>retar</td></tr><tr><td>850</td><td>1 por 9</td><td>empieza el rechazo</td></tr></tbody></table></div><p>La matriz de enero de 2028 para tarjeta no presente aprueba por debajo de <b>600</b>, reta de <b>600 a 849</b> y rechaza desde <b>850</b>; con la <b>tarjeta presente</b> (<i>card present</i>, la tarjeta en la mano en el terminal) y chip no se reta y se rechaza desde 900. La matriz es el capítulo <a href="07-la-decision.html">7</a>; moverla, el <a href="08-falsos-positivos.html">8</a>.</p><p>La fórmula que convierte una probabilidad <span class="math">p</span> de fraude en puntuación es:</p><div class="math-display">S = 600 + 100\,\log_2\!\left(50\,\frac{p}{1-p}\right)</div><p>recortada a 0 y 999. Una compra corriente queda muy abajo en la escala. El 412 del cargo de 89,00 de enero lo puso el modelo del proveedor, el único que había entonces para tarjeta no presente. El logaritmo hace que multiplicar el riesgo por dos sume siempre lo mismo. Las <b>tarjetas de puntuación</b> de crédito (<i>credit scorecards</i>, tablas de puntos para decidir préstamos) usan la misma idea: <a href="https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html" target="_blank" rel="noopener">Matemática del riesgo financiero, cap. 10</a>.</p></div><figure class="fig fig-comparacion" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 600 250" role="img" aria-label="Escala de 0 a 999 con la matriz de enero de 2028: aprobar hasta 599, retar de 600 a 849, rechazar desde 850; 400 puntos son 1 fraude por 200 legítimas, 500 por 100, 600 por 50, 712 por 23 y 850 por 9.">
+<defs><marker id="af06-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af06-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af06-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af06-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af06-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af06-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af06-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af06-1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="30.0" y="60" width="324.0" height="44" rx="4" class="c-enl"/>
+<text x="192.0" y="86.7" text-anchor="middle" class="t t-b" style="font-size:13px">aprobar</text>
+<rect x="354.0" y="60" width="135.00000000000006" height="44" rx="4" class="c-tra"/>
+<text x="421.5" y="86.7" text-anchor="middle" class="t t-b" style="font-size:13px">retar</text>
+<rect x="489.00000000000006" y="60" width="80.45999999999998" height="44" rx="4" class="c-red"/>
+<text x="529.23" y="86.7" text-anchor="middle" class="t t-b" style="font-size:13px">rechazar</text>
+<path d="M30.0 104 L30.0 112" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="30.0" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">0</text>
+<path d="M246.0 104 L246.0 112" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="246.0" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">400</text>
+<path d="M354.0 104 L354.0 112" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="354.0" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">600</text>
+<path d="M489.00000000000006 104 L489.00000000000006 112" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="489.00000000000006" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">850</text>
+<path d="M569.46 104 L569.46 112" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="569.46" y="128" text-anchor="middle" class="t t-b" style="font-size:12px">999</text>
+<path d="M246.0 134 L246.0 144" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5"/>
+<text x="246.0" y="156" text-anchor="middle" class="t" style="font-size:12px">1 por 200</text>
+<path d="M354.0 134 L354.0 144" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5"/>
+<text x="354.0" y="156" text-anchor="middle" class="t" style="font-size:12px">1 por 50</text>
+<path d="M414.48 134 L414.48 164" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5"/>
+<text x="414.48" y="176" text-anchor="middle" class="t" style="font-size:12px">1 por 23</text>
+<path d="M489.00000000000006 134 L489.00000000000006 144" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5"/>
+<text x="489.00000000000006" y="156" text-anchor="middle" class="t" style="font-size:12px">1 por 9</text>
+<text x="300" y="30" text-anchor="middle" class="t t-b" style="font-size:13.5px">Puntuación de riesgo</text>
+<text x="300" y="214" text-anchor="middle" class="t t-m" style="font-size:12px">Fraudes por compras legítimas en cada nivel</text>
+<text x="300" y="236" text-anchor="middle" class="t t-m" style="font-size:12px">Cada 100 puntos duplican la proporción</text>
+</svg></div><figcaption><b>La escala de la puntuación.</b> Arriba, los puntos; abajo, cuántos fraudes hay por cada compra legítima en ese nivel. Los colores son la matriz de enero de 2028. Cada 100 puntos ocupan lo mismo en la barra, pero en cada uno el riesgo se duplica.</figcaption></figure><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Puntuación por partes: mueve la compra y mira las razones</h3></div><p class="hint">Cambia monto, hora, país, dispositivo y comercio de una compra. La barra muestra cuántos puntos suma cada señal y las razones que la explican.</p><style>
+[id="06-lab-1"] .af06a-f{display:grid;grid-template-columns:minmax(0,10rem) 1fr auto;gap:8px;align-items:center;font:500 .84rem var(--f-display)}
+[id="06-lab-1"] .af06a-b{height:14px;border-radius:4px;background:var(--c-enl);min-width:0}
+[id="06-lab-1"] .af06a-b.base{background:var(--muted)}
+[id="06-lab-1"] .af06a-s{display:grid;gap:5px}
+</style>
+<div class="ctls">
+<label class="ctl">Monto<output id="af06a-m-o"></output><input type="range" id="af06a-m" min="1" max="1000" value="35"></label>
+<label class="ctl">Hora local<output id="af06a-h-o"></output><input type="range" id="af06a-h" min="0" max="23" value="13"></label>
+</div>
+<div class="opciones">
+<label>País<select id="af06a-p"><option value="0">El habitual</option><option value="1">Uno nuevo</option></select></label>
+<label>Dispositivo<select id="af06a-d"><option value="0">El teléfono de siempre</option><option value="1">Uno que no se conoce</option></select></label>
+<label>Comercio<select id="af06a-c"><option value="0">Sin reclamos recientes</option><option value="1">Con reclamos recientes</option></select></label>
+</div>
+<div class="readout texto" id="af06a-r" aria-live="polite"></div>
+<div class="af06a-s" id="af06a-s"></div>
+<p class="hint">Puntos simulados. En el modelo real, las combinaciones las aprenden los árboles; aquí, además de sumar, hay un recargo cuando país y dispositivo son nuevos a la vez.</p></div></section>
+<section><h2>Aprender de casos etiquetados: qué fue fraude y qué no</h2><div class="analogia"><b>Imagínalo así</b><p>Se aprende a reconocer billetes falsos mirando muchos billetes donde alguien ya dijo «este es falso». Sin esa respuesta escrita, no hay lección.</p></div><div class="prose"><p>El modelo aprende de ejemplos con su respuesta, la <b>etiqueta</b> (<i>label</i>): «fraude» o «legítima». Las variables de cada operación son las que se conocían <b>en ese momento</b>: los contadores del capítulo <a href="04-reglas.html">4</a> y los perfiles del capítulo <a href="05-perfiles-de-comportamiento.html">5</a>. <code>TNP-2028</code> usa unas 120 (cifra simulada).</p><p>Su entrenamiento (cifras simuladas):</p><ul><li>unos <b>29 millones</b> de compras no presentes, de enero de 2027 a febrero de 2028;</li><li>unos <b>11 000</b> fraudes confirmados entre ellas: <b>4 de cada 10 000</b>;</li><li>se usan todos los fraudes y solo una muestra de las legítimas, y luego se corrige la proporción para que la probabilidad vuelva a ser la real;</li><li>los dos últimos meses se apartan para medir el modelo en compras que no vio.</li></ul><p>Cómo funcionan los árboles potenciados de <code>TNP-2028</code> está en <a href="https://aaramirez.github.io/aprendizaje-estadistico/07-arboles-y-ensambles.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 7</a>. Un ejemplo más simple, la <b>regresión logística</b>, suma un peso por cada señal; se ve en la práctica y en <a href="https://aaramirez.github.io/mate-modelos-lineales/11-regresion-logistica-y-glm.html" target="_blank" rel="noopener">Modelos lineales, cap. 11</a>.</p><p>En los meses apartados, para compararlos, con cada modelo se marca el mismo <b>0,5 %</b> de las compras: así, <code>TNP-2028</code> atrapa el <b>62 %</b> del fraude por cantidad y el modelo del proveedor solo, el <b>44 %</b> (cifras simuladas).</p></div><figure class="fig fig-flujo" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 560 470" role="img" aria-label="Ciclo del modelo: operaciones guardadas con sus variables, etiquetas por reclamos y casos cerrados, entrenamiento, medición con meses que no vio, prueba en silencio y producción, con una línea punteada que vuelve al inicio.">
+<defs><marker id="af06-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af06-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af06-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af06-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af06-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af06-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af06-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af06-2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="130" y="8" width="300" height="52" rx="8" class="c-tra"/>
+<text x="280.0" y="30.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">① Operaciones y variables</text>
+<text x="280.0" y="46.8" text-anchor="middle" class="t" style="font-size:12.5px">como se vieron entonces</text>
+<rect x="130" y="84" width="300" height="52" rx="8" class="c-red"/>
+<text x="280.0" y="106.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">② Etiquetas</text>
+<text x="280.0" y="122.8" text-anchor="middle" class="t" style="font-size:12.5px">reclamos y casos cerrados</text>
+<path d="M280 62 L280 82" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-2-g)"/>
+<rect x="130" y="160" width="300" height="52" rx="8" class="c-enl"/>
+<text x="280.0" y="182.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">③ Entrenar</text>
+<text x="280.0" y="198.8" text-anchor="middle" class="t" style="font-size:12.5px">árboles potenciados</text>
+<path d="M280 138 L280 158" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-2-g)"/>
+<rect x="130" y="236" width="300" height="52" rx="8" class="c-fis"/>
+<text x="280.0" y="258.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">④ Medir</text>
+<text x="280.0" y="274.8" text-anchor="middle" class="t" style="font-size:12.5px">en meses que no vio</text>
+<path d="M280 214 L280 234" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-2-g)"/>
+<rect x="130" y="312" width="300" height="52" rx="8" class="caja"/>
+<text x="280.0" y="334.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">⑤ En silencio</text>
+<text x="280.0" y="350.8" text-anchor="middle" class="t" style="font-size:12.5px">puntúa sin decidir</text>
+<path d="M280 290 L280 310" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-2-g)"/>
+<rect x="130" y="388" width="300" height="52" rx="8" class="c-apl"/>
+<text x="280.0" y="410.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">⑥ En producción</text>
+<text x="280.0" y="426.8" text-anchor="middle" class="t" style="font-size:12.5px">puntúa cada compra</text>
+<path d="M280 366 L280 386" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-2-g)"/>
+<path d="M430 414 C520 414 540 34 434 34" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af06-2-g)"/>
+<text x="505" y="224" text-anchor="middle" class="t t-m" style="font-size:12px">vuelve</text>
+</svg></div><figcaption><b>Del evento al modelo en producción.</b> ① las operaciones y sus variables se guardan como se vieron; ② los reclamos y los casos cerrados ponen las etiquetas; ③ se entrena; ④ se mide con meses que no vio; ⑤ se prueba sin decidir y ⑥ entra a puntuar. La línea punteada recuerda que el ciclo vuelve a empezar.</figcaption></figure><div class="prose"><p>Antes de que su número decidiera, <code>TNP-2028</code> corrió en <b>silencio</b> (<i>shadow mode</i>: puntúa cada compra, pero la respuesta sigue saliendo del modelo del proveedor); el paso de una versión a la siguiente es el capítulo <a href="10-ajustar-sin-romper.html">10</a>.</p></div></section>
+<section><h2>El problema de las etiquetas: llegan tarde, son pocas y algunas nunca llegan</h2><div class="analogia"><b>Imagínalo así</b><p>El agricultor sabe si la cosecha salió bien meses después de sembrar. Si hoy decide qué sembrar, decide con los resultados del año pasado, no de la semana pasada.</p></div><div class="prose"><p>Una compra fraudulenta se descubre cuando la clienta mira su estado de cuenta, o semanas después. En Banco Ejemplo (simulado), de los fraudes con tarjeta no presente:</p><div class="tbl"><table><thead><tr><th>Días desde la compra</th><th>Ya reclamados</th></tr></thead><tbody><tr><td>30</td><td>55 %</td></tr><tr><td>60</td><td>85 %</td></tr><tr><td>120</td><td>97 %</td></tr></tbody></table></div><p>Por eso el modelo de <code>TNP-2028</code> se armó con fraudes de hasta febrero, con reclamos esperados hasta abril. Entrenar con los de abril a fin de ese mes sería enseñarle que casi todo lo reciente fue legítimo.</p><p>Hay dos problemas más. Las etiquetas son <b>pocas</b>: 4 fraudes por cada 10 000 operaciones. Y algunas <b>nunca llegan</b>: la clienta no nota un cargo de 1,00, y una compra <b>rechazada</b> no genera reclamo, así que el motor no sabe si tenía razón. Los rechazos se revisan con los casos (capítulo <a href="09-casos-y-analistas.html">9</a>) y con una pequeña muestra de operaciones que se dejan pasar para medir.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuánto fraude conoces el día en que entrenas</h3></div><p>En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af06_etiquetas.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Cuánto fraude conoce el banco el día en que entrena: las etiquetas tardías. Simulado.</span>
+<span class="ln">import random</span>
+<span class="ln">from datetime import date, timedelta</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln"># (días desde la compra, proporción de los fraudes ya reclamados)</span>
+<span class="ln">CURVA = [(0, 0.0), (30, 0.55), (60, 0.85), (120, 0.97), (180, 1.0)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def demora():</span>
+<span class="ln">    """Sorteo de los días que tarda en llegar el reclamo, según la curva."""</span>
+<span class="ln">    u = random.random()</span>
+<span class="ln">    for (d0, p0), (d1, p1) in zip(CURVA, CURVA[1:]):</span>
+<span class="ln">        if u &lt;= p1:</span>
+<span class="ln">            return d0 + (d1 - d0) * (u - p0) / (p1 - p0)</span>
+<span class="ln">    return 180</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ENTRENA = date(2028, 4, 30)</span>
+<span class="ln">MESES = [(2027, 11), (2027, 12), (2028, 1), (2028, 2), (2028, 3), (2028, 4)]</span>
+<span class="ln">print(f"Fraudes de cada mes que ya estaban reclamados el {ENTRENA:%d-%m-%Y}")</span>
+<span class="ln">print(f"{'mes de la compra':&lt;18}{'fraudes':&gt;9}{'conocidos':&gt;11}{'faltan':&gt;8}")</span>
+<span class="ln">for anio, mes in MESES:</span>
+<span class="ln">    primero = date(anio, mes, 1)</span>
+<span class="ln">    dias_mes = (date(anio + mes // 12, mes % 12 + 1, 1) - primero).days</span>
+<span class="ln">    total = 780</span>
+<span class="ln">    conocidos = 0</span>
+<span class="ln">    for _ in range(total):</span>
+<span class="ln">        compra = primero + timedelta(days=random.randrange(dias_mes))</span>
+<span class="ln">        if compra + timedelta(days=demora()) &lt;= ENTRENA:</span>
+<span class="ln">            conocidos += 1</span>
+<span class="ln">    print(f"{anio}-{mes:02d}{'':&lt;11}{total:&gt;9}{conocidos:&gt;8} {conocidos / total:&gt;4.0%}{total - conocidos:&gt;6}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af06_etiquetas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Antes de ejecutar, apuesta qué parte de los fraudes de abril ya se conocerá el 30 de abril.</span></li><li><span>Cambia <code>ENTRENA</code> a <code>date(2028, 6, 30)</code>.</span></li></ol><p><b>Qué observar:</b> al 30 de abril se conoce el <b>87 %</b> de los fraudes de febrero, el <b>70 %</b> de los de marzo y solo el <b>27 %</b> de los de abril. Con un entrenamiento dos meses más tarde, marzo y abril mejoran mucho, pero el modelo habrá tardado dos meses más en reaccionar. No hay salida gratis.</p></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 300" role="img" aria-label="Proporción de los fraudes de cada mes ya reclamada el 30 de abril de 2028: noviembre 99 por ciento, diciembre 98, enero 94, febrero 87, marzo 70 y abril 27.">
+<defs><marker id="af06-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af06-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af06-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af06-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af06-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af06-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af06-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af06-3-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="300" y="24" text-anchor="middle" class="t t-b" style="font-size:13.5px">Reclamado al 30-4-2028</text>
+<rect x="30" y="52.0" width="62" height="198.0" rx="4" class="c-enl"/>
+<text x="61" y="44.0" text-anchor="middle" class="t t-b" style="font-size:13px">99 %</text>
+<text x="61" y="270" text-anchor="middle" class="t" style="font-size:12px">nov-27</text>
+<rect x="122" y="54.0" width="62" height="196.0" rx="4" class="c-enl"/>
+<text x="153" y="46.0" text-anchor="middle" class="t t-b" style="font-size:13px">98 %</text>
+<text x="153" y="270" text-anchor="middle" class="t" style="font-size:12px">dic-27</text>
+<rect x="214" y="62.0" width="62" height="188.0" rx="4" class="c-enl"/>
+<text x="245" y="54.0" text-anchor="middle" class="t t-b" style="font-size:13px">94 %</text>
+<text x="245" y="270" text-anchor="middle" class="t" style="font-size:12px">ene-28</text>
+<rect x="306" y="76.0" width="62" height="174.0" rx="4" class="c-enl"/>
+<text x="337" y="68.0" text-anchor="middle" class="t t-b" style="font-size:13px">87 %</text>
+<text x="337" y="270" text-anchor="middle" class="t" style="font-size:12px">feb-28</text>
+<rect x="398" y="110.0" width="62" height="140.0" rx="4" class="c-red"/>
+<text x="429" y="102.0" text-anchor="middle" class="t t-b" style="font-size:13px">70 %</text>
+<text x="429" y="270" text-anchor="middle" class="t" style="font-size:12px">mar-28</text>
+<rect x="490" y="196.0" width="62" height="54.0" rx="4" class="c-red"/>
+<text x="521" y="188.0" text-anchor="middle" class="t t-b" style="font-size:13px">27 %</text>
+<text x="521" y="270" text-anchor="middle" class="t" style="font-size:12px">abr-28</text>
+<path d="M20 250 L580 250" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M396 282 L396 40" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5"/>
+<text x="400" y="292" text-anchor="end" class="t t-m" style="font-size:12px">TNP-2028 usa hasta febrero</text>
+</svg></div><figcaption><b>Lo que se sabe de cada mes el 30 de abril.</b> Barras: la parte de los fraudes de cada mes ya reclamada ese día, según la práctica de arriba. Abril apenas muestra un cuarto de lo que tendrá.</figcaption></figure><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Etiquetas tardías: mira llegar los reclamos</h3></div><p class="hint">Sigue semana a semana los reclamos de los fraudes de una sola semana. Después elige cuánto tiempo esperar antes de usar un fraude para entrenar, y mira qué ganas y qué pierdes.</p><style>
+[id="06-lab-2"] .af06b-h{display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:1px solid var(--line)}
+[id="06-lab-2"] .af06b-h i{flex:1;background:var(--c-enl);border-radius:2px 2px 0 0;min-height:0}
+[id="06-lab-2"] .af06b-h i.fut{background:none;border:1px dashed var(--line);border-bottom:0;height:4px}
+[id="06-lab-2"] .af06b-e{display:flex;justify-content:space-between;font:500 .72rem var(--f-mono);color:var(--muted)}
+[id="06-lab-2"] h4{margin:12px 0 4px;font:600 .76rem var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+</style>
+<h4>1 · Los fraudes de una sola semana, reclamo a reclamo</h4>
+<div class="ctls"><label class="ctl">Semanas transcurridas desde esas compras<output id="af06b-s-o"></output><input type="range" id="af06b-s" min="0" max="26" value="1"></label></div>
+<div class="af06b-h" id="af06b-h" role="img" aria-label="Reclamos que llegan cada semana"></div>
+<div class="af06b-e"><span>semana 1</span><span>semana 26</span></div>
+<div class="readout texto" id="af06b-r" aria-live="polite"></div>
+<h4>2 · ¿Cuánto esperas antes de usar un fraude para entrenar?</h4>
+<div class="ctls"><label class="ctl">Madurez mínima<output id="af06b-d-o"></output><input type="range" id="af06b-d" min="0" max="180" step="5" value="0"></label></div>
+<div class="readout texto" id="af06b-q" aria-live="polite"></div></div></section>
+<section><h2>Explicar la puntuación: las razones que ve la analista y que se le pueden decir a la clienta</h2><div class="analogia"><b>Imagínalo así</b><p>«Le negaron el crédito» no sirve de nada. «Su ingreso no alcanza para esa cuota» permite hacer algo. Una puntuación sin razones es lo primero.</p></div><div class="prose"><p>Junto al número, Centinela entrega <b>códigos de razón</b> (<i>reason codes</i>): las señales que más lo subieron. En <code>TNP-2028</code> se muestran en lenguaje claro; entre otras:</p><ul><li>dispositivo nuevo;</li><li>país nuevo;</li><li>comercio con reclamos recientes;</li><li>monto atípico para la clienta;</li><li>hora atípica.</li></ul><p>En un modelo de árboles, cuánto sumó cada variable se calcula con métodos como <b>SHAP</b> (<i>SHapley Additive exPlanations</i>, reparto del resultado entre las variables), de los que trata <a href="https://aaramirez.github.io/aprendizaje-estadistico/11-interpretabilidad.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 11</a>. La analista ve las razones completas; a la clienta se le dice lo que le sirve («esta compra salió de un equipo que no reconocemos; confírmala en tu app»), sin revelar reglas que la banda podría aprovechar. Cómo se le contesta un rechazo está en el capítulo <a href="07-la-decision.html">7</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un modelo de juguete con sus razones</h3></div><p>Entrena una regresión logística sobre compras simuladas y mira cuántos puntos suma cada señal. Con el entorno activado (como arriba), guarda como <code>af06_modelo.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un modelo de juguete: regresión logística, puntuación 0 a 999 y razones. Simulado.</span>
+<span class="ln">import math</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln">NOMBRES = ["dispositivo nuevo", "país nuevo", "comercio con reclamos recientes",</span>
+<span class="ln">           "monto atípico para la clienta", "hora atípica"]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def compra(fraude):</span>
+<span class="ln">    """Señales de una compra no presente; en el fraude aparecen más seguido."""</span>
+<span class="ln">    p = [0.62, 0.45, 0.35, 0.40, 0.30] if fraude else [0.07, 0.04, 0.02, 0.05, 0.10]</span>
+<span class="ln">    return [1 if random.random() &lt; q else 0 for q in p]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 2 000 fraudes y 1 000 000 de compras legítimas (0,2 %, más de lo real para que se vea).</span>
+<span class="ln">FRAUDES, LEGITIMAS = 2000, 1_000_000</span>
+<span class="ln">MUESTRA = 0.02                       # de las legítimas, se entrena con una de cada 50</span>
+<span class="ln">datos = [(compra(True), 1) for _ in range(FRAUDES)]</span>
+<span class="ln">datos += [(compra(False), 0) for _ in range(int(LEGITIMAS * MUESTRA))]</span>
+<span class="ln">random.shuffle(datos)</span>
+<span class="ln"></span>
+<span class="ln">pesos, sesgo = [0.0] * 5, 0.0</span>
+<span class="ln">for vuelta in range(300):            # descenso por gradiente</span>
+<span class="ln">    grad, gsesgo = [0.0] * 5, 0.0</span>
+<span class="ln">    for x, y in datos:</span>
+<span class="ln">        z = sesgo + sum(w * v for w, v in zip(pesos, x))</span>
+<span class="ln">        error = 1 / (1 + math.exp(-z)) - y</span>
+<span class="ln">        gsesgo += error</span>
+<span class="ln">        for i in range(5):</span>
+<span class="ln">            grad[i] += error * x[i]</span>
+<span class="ln">    sesgo -= 3 * gsesgo / len(datos)</span>
+<span class="ln">    pesos = [w - 3 * g / len(datos) for w, g in zip(pesos, grad)]</span>
+<span class="ln"></span>
+<span class="ln"># Se entrenó viendo demasiado fraude: hay que devolver el sesgo a la proporción real.</span>
+<span class="ln">sesgo_real = sesgo + math.log(MUESTRA)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def puntuar(x):</span>
+<span class="ln">    """600 = 1 fraude por cada 50 legítimas; cada 100 puntos duplican esa razón."""</span>
+<span class="ln">    logodds = sesgo_real + sum(w * v for w, v in zip(pesos, x))</span>
+<span class="ln">    s = 600 + 100 * math.log2(math.exp(logodds) * 50)</span>
+<span class="ln">    return max(0, min(999, round(s))), 1 / (1 + math.exp(-logodds))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Peso de cada señal (cuántos puntos suma):")</span>
+<span class="ln">for nombre, w in zip(NOMBRES, pesos):</span>
+<span class="ln">    print(f"  {nombre:34} {w:5.2f}  {100 * w / math.log(2):+5.0f}")</span>
+<span class="ln"></span>
+<span class="ln">casos = {"compra de siempre": [0, 0, 0, 0, 0],</span>
+<span class="ln">         "hora rara": [0, 0, 0, 0, 1],</span>
+<span class="ln">         "país nuevo y monto atípico": [0, 1, 0, 1, 0],</span>
+<span class="ln">         "equipo, país y comercio con reclamos": [1, 1, 1, 0, 0],</span>
+<span class="ln">         "todo junto": [1, 1, 1, 1, 1]}</span>
+<span class="ln">print()</span>
+<span class="ln">for nombre, x in casos.items():</span>
+<span class="ln">    s, p = puntuar(x)</span>
+<span class="ln">    decision = "aprobar" if s &lt; 600 else "retar" if s &lt; 850 else "rechazar"</span>
+<span class="ln">    aportes = sorted(((w * v, n) for w, n, v in zip(pesos, NOMBRES, x) if v), reverse=True)</span>
+<span class="ln">    razones = ", ".join(n for _, n in aportes[:3]) or "ninguna"</span>
+<span class="ln">    print(f"{nombre:38} {s:3d}  p={p:7.3%}  {decision:8} razones: {razones}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 61 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo (tarda unos segundos):</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af06_modelo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> una señal sola no basta para rechazar: una compra con solo la hora rara queda en <b>85</b> (la señal suma 176; la compra de siempre queda en 0). País nuevo y monto atípico juntos dan <b>698</b> (retar) y las tres señales de equipo, país y comercio llevan la compra a <b>999</b>. El <b>sesgo</b> del programa es el término de partida (<i>intercept</i>) al que se suman los pesos, no un sesgo de trato injusto; se corrige al final porque el entrenamiento vio 1 de cada 50 compras legítimas.</p><p>Si quieres probar árboles potenciados (opcional, necesita scikit-learn), instálalo y guarda como <code>af06_arboles.py</code>:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>pip install scikit-learn</code><button type="button" class="copiar">Copiar</button></div></div></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Lo mismo con árboles potenciados de scikit-learn. Es opcional: necesita scikit-learn.</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">from sklearn.ensemble import HistGradientBoostingClassifier</span>
+<span class="ln">from sklearn.metrics import average_precision_score</span>
+<span class="ln">from sklearn.model_selection import train_test_split</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def compra(fraude):</span>
+<span class="ln">    p = [0.62, 0.45, 0.35, 0.40, 0.30] if fraude else [0.07, 0.04, 0.02, 0.05, 0.10]</span>
+<span class="ln">    return [1 if random.random() &lt; q else 0 for q in p]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">X = [compra(True) for _ in range(2000)] + [compra(False) for _ in range(100_000)]</span>
+<span class="ln">y = [1] * 2000 + [0] * 100_000</span>
+<span class="ln">Xa, Xp, ya, yp = train_test_split(X, y, test_size=0.3, random_state=2028, stratify=y)</span>
+<span class="ln"></span>
+<span class="ln">modelo = HistGradientBoostingClassifier(max_iter=60, max_depth=3, random_state=2028)</span>
+<span class="ln">modelo.fit(Xa, ya)</span>
+<span class="ln">prob = modelo.predict_proba(Xp)[:, 1]</span>
+<span class="ln">print(f"compras de prueba: {len(yp)} · fraudes: {sum(yp)}")</span>
+<span class="ln">print(f"precisión media: {average_precision_score(yp, prob):.3f} (al azar sería {sum(yp) / len(yp):.3f})")</span>
+<span class="ln">casos = [[0, 0, 0, 0, 0], [0, 1, 0, 1, 0], [1, 1, 1, 0, 0]]</span>
+<span class="ln">for caso, p in zip(casos, modelo.predict_proba(casos)[:, 1]):</span>
+<span class="ln">    print(caso, f"probabilidad {p:.1%}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 27 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af06_arboles.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la <b>precisión media</b> (<i>average precision</i>, qué tan bien ordena los fraudes arriba) ronda 0,56, frente a 0,02 al azar. Es la medida habitual cuando los fraudes son muy pocos; más en <a href="https://aaramirez.github.io/aprendizaje-estadistico/temario.html" target="_blank" rel="noopener">Aprendizaje automático</a>.</p></div></section>
+<section><h2>Reglas y modelos juntos: el modelo puntúa, la regla decide y frena lo evidente</h2><div class="analogia"><b>Imagínalo así</b><p>El portero con experiencia «siente» que alguien es raro. La hoja de la puerta dice qué hacer con esa sensación: si es mucha, no entra; si es poca, pregunta. Y la hoja tiene un par de órdenes que no admiten sensaciones.</p></div><div class="prose"><p>El modelo no decide: <b>puntúa</b>. La compra pasa por el orden del capítulo <a href="04-reglas.html">4</a>: primero los hechos duros (tarjeta bloqueada, listas negras), después las excepciones (lista blanca), después las reglas de velocidad, como <code>R-0418</code>, y las demás; si ninguna responde, entran la puntuación del modelo y la matriz. Así, un fraude nuevo que el modelo todavía no conoce se frena con una regla en minutos.</p></div><figure class="fig fig-flujo" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 500 494" role="img" aria-label="Orden en una compra: hechos duros, excepciones, reglas de velocidad y demás, puntuación del modelo y matriz de decisión que aprueba, reta o rechaza. Las tres primeras capas pueden responder y detener la evaluación.">
+<defs><marker id="af06-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af06-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af06-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af06-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af06-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af06-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af06-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af06-4-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="85" y="8" width="240" height="34" rx="8" class="caja"/>
+<text x="205" y="30" text-anchor="middle" class="t t-b" style="font-size:13px">Compra en línea</text>
+<path d="M205 44 L205 64" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-4-g)"/>
+<rect x="30" y="66" width="320" height="52" rx="8" class="c-red"/>
+<text x="190" y="88" text-anchor="middle" class="t t-b" style="font-size:12.5px">1 · Hechos duros</text>
+<text x="190" y="106" text-anchor="middle" class="t" style="font-size:12.5px">bloqueada o en lista negra</text>
+<path d="M350 92 L374 92" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af06-4-w)"/>
+<text x="378" y="88" text-anchor="start" class="t t-m" style="font-size:11px">responde:</text>
+<text x="378" y="104" text-anchor="start" class="t t-b" style="font-size:11.5px">rechazar</text>
+<path d="M205 118 L205 138" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-4-g)"/>
+<rect x="30" y="140" width="320" height="52" rx="8" class="c-enl"/>
+<text x="190" y="162" text-anchor="middle" class="t t-b" style="font-size:12.5px">2 · Excepciones</text>
+<text x="190" y="180" text-anchor="middle" class="t" style="font-size:12.5px">lista blanca</text>
+<path d="M350 166 L374 166" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af06-4-w)"/>
+<text x="378" y="162" text-anchor="start" class="t t-m" style="font-size:11px">responde:</text>
+<text x="378" y="178" text-anchor="start" class="t t-b" style="font-size:11.5px">aprobar</text>
+<path d="M205 192 L205 212" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-4-g)"/>
+<rect x="30" y="214" width="320" height="52" rx="8" class="c-tra"/>
+<text x="190" y="236" text-anchor="middle" class="t t-b" style="font-size:12.5px">3 · Velocidad y demás reglas</text>
+<text x="190" y="254" text-anchor="middle" class="t" style="font-size:12.5px">R-0418 y otras</text>
+<path d="M350 240 L374 240" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af06-4-w)"/>
+<text x="378" y="236" text-anchor="start" class="t t-m" style="font-size:11px">responde:</text>
+<text x="378" y="252" text-anchor="start" class="t t-b" style="font-size:11.5px">rechazar o retar</text>
+<path d="M205 266 L205 286" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-4-g)"/>
+<rect x="30" y="288" width="320" height="52" rx="8" class="c-fis"/>
+<text x="190" y="310" text-anchor="middle" class="t t-b" style="font-size:12.5px">4 · Modelo TNP-2028</text>
+<text x="190" y="328" text-anchor="middle" class="t" style="font-size:12.5px">puntúa de 0 a 999</text>
+<path d="M205 340 L205 360" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-4-g)"/>
+<rect x="30" y="362" width="320" height="52" rx="8" class="c-apl"/>
+<text x="190" y="384" text-anchor="middle" class="t t-b" style="font-size:12.5px">5 · Matriz de decisión</text>
+<text x="190" y="402" text-anchor="middle" class="t" style="font-size:12.5px">según puntuación y canal</text>
+<path d="M205 414 L90 446" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-4-g)"/>
+<rect x="20" y="448" width="140" height="38" rx="8" class="c-enl"/>
+<text x="90" y="472" text-anchor="middle" class="t t-b" style="font-size:13px">Aprobar</text>
+<path d="M205 414 L250 446" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-4-g)"/>
+<rect x="180" y="448" width="140" height="38" rx="8" class="c-tra"/>
+<text x="250" y="472" text-anchor="middle" class="t t-b" style="font-size:13px">Retar</text>
+<path d="M205 414 L410 446" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af06-4-g)"/>
+<rect x="340" y="448" width="140" height="38" rx="8" class="c-red"/>
+<text x="410" y="472" text-anchor="middle" class="t t-b" style="font-size:13px">Rechazar</text>
+</svg></div><figcaption><b>Quién hace qué en una compra.</b> La compra baja en orden: hechos duros, excepciones, reglas de velocidad y demás. Si una de esas capas responde, se termina ahí; si no, el modelo puntúa y la matriz decide con ese número.</figcaption></figure></section>
+<section><h2>Modelos del consorcio frente a modelos propios del banco</h2><div class="analogia"><b>Imagínalo así</b><p>Un médico de consultorio ve sus pacientes; un laboratorio ve las muestras de miles de consultorios. El primero conoce tu historia, el segundo sabe qué brote está empezando.</p></div><div class="prose"><p>Un <b>consorcio</b> (<i>consortium</i>) es un grupo de entidades que juntan datos de fraude para aprender de todos.</p><div class="tbl"><table><thead><tr><th></th><th>Del consorcio o del proveedor</th><th>Propio del banco</th></tr></thead><tbody><tr><td>Ve</td><td>fraudes de muchos bancos y redes</td><td>a sus clientas, productos y canales</td></tr><tr><td>Sirve contra</td><td>una banda que ya atacó a otros</td><td>lo particular del país y del negocio</td></tr><tr><td>Se cambia</td><td>cuando el proveedor publica versión</td><td>cuando el banco quiere</td></tr></tbody></table></div><p>Banco Ejemplo usa los dos: el modelo del proveedor de Centinela y, encima, los de Aurora: desde 2022 en otros canales y, desde el 2 de mayo de 2028, <code>TNP-2028</code> en tarjeta no presente. Qué datos juntan los proveedores, y en qué condiciones, depende de cada producto y contrato; compartir señales entre bancos es del capítulo <a href="12-pagos-inmediatos-y-mulas.html">12</a>.</p></div></section>
+<section><h2>Cuando el fraude cambia: deriva y reentrenamiento</h2><div class="analogia"><b>Imagínalo así</b><p>El mapa de la ciudad del año pasado sigue sirviendo, hasta que abren una avenida. No falló de golpe: envejeció.</p></div><div class="prose"><p>El modelo aprendió un fraude; la banda cambia. Cuando la relación entre las señales y el fraude cambia, o los datos se ven distintos, hay <b>deriva</b> (<i>drift</i>). Se vigila sin esperar etiquetas: cómo se reparten las variables y las puntuaciones hoy frente al entrenamiento. Y cuando llegan las etiquetas, se compara la detección. Cuando cae, toca <b>reentrenar</b> (<i>retraining</i>, entrenar de nuevo con datos más recientes). Todo eso está en <a href="https://aaramirez.github.io/mlops/07-monitoreo.html" target="_blank" rel="noopener">IA en producción, cap. 7</a> y <a href="https://aaramirez.github.io/mlops/08-reentrenamiento.html" target="_blank" rel="noopener">cap. 8</a>.</p></div><figure class="fig fig-flujo" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 560 340" role="img" aria-label="Vigilar la deriva: comparar cada semana las puntuaciones y variables de hoy con las del entrenamiento; si se alejan, revisar el dato; cuando las etiquetas maduran, medir la detección y decidir si reentrenar.">
+<defs><marker id="af06-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af06-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af06-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af06-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af06-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af06-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af06-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af06-5-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="160" y="8" width="240" height="48" rx="8" class="c-tra"/>
+<text x="280.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">Cada semana</text>
+<text x="280.0" y="44.8" text-anchor="middle" class="t" style="font-size:12.5px">variables y puntuaciones</text>
+<rect x="160" y="84" width="240" height="48" rx="8" class="caja"/>
+<text x="280.0" y="112.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">¿Se alejan del entrenamiento?</text>
+<rect x="12" y="160" width="200" height="48" rx="8" class="c-enl"/>
+<text x="112.0" y="180.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">No</text>
+<text x="112.0" y="196.8" text-anchor="middle" class="t" style="font-size:12.5px">seguir vigilando</text>
+<rect x="348" y="160" width="200" height="48" rx="8" class="c-red"/>
+<text x="448.0" y="180.2" text-anchor="middle" class="t t-b" style="font-size:12.5px">Sí</text>
+<text x="448.0" y="196.8" text-anchor="middle" class="t" style="font-size:12.5px">revisar el dato</text>
+<rect x="348" y="236" width="200" height="48" rx="8" class="caja"/>
+<text x="448.0" y="256.3" text-anchor="middle" class="t t-b" style="font-size:12px">Con etiquetas maduras</text>
+<text x="448.0" y="272.3" text-anchor="middle" class="t" style="font-size:12px">¿detecta menos?</text>
+<rect x="160" y="290" width="160" height="42" rx="8" class="c-apl"/>
+<text x="240.0" y="315.7" text-anchor="middle" class="t t-b" style="font-size:13px">Reentrenar</text>
+<path d="M280 58 L280 82" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af06-5-tra)"/>
+<path d="M200 134 L120 158" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af06-5-enl)"/>
+<path d="M360 134 L440 158" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af06-5-w)"/>
+<path d="M448 210 L448 234" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af06-5-w)"/>
+<path d="M400 286 L322 308" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af06-5-apl)"/>
+<path d="M112 158 C90 60 100 32 158 32" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af06-5-enl)"/>
+</svg></div><figcaption><b>Deriva: vigilar sin etiquetas.</b> Cada semana se comparan las puntuaciones y variables de hoy con las del entrenamiento; si se alejan, se revisa y, cuando las etiquetas maduran, se decide si reentrenar.</figcaption></figure><div class="ml"><b>En la práctica</b><p>Una alerta de deriva no dice que el modelo falle. Puede ser una campaña de ventas, una fecha de quincena o un cambio de un campo del mensaje. Antes de reentrenar, se revisa el dato.</p></div><div class="caso"><b>Un caso real</b><p>Un banco de la región notó que la puntuación media de las compras en línea subió de golpe un fin de semana. No había ataque: un cambio en el sistema que enviaba el país del comercio lo mandaba vacío, y el modelo lo leía como «país nunca visto». Desde entonces vigilan también cuántos campos llegan vacíos.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Un modelo convierte muchas señales débiles en una sola puntuación; la regla sigue ahí para lo evidente y para decidir qué hacer con el número.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué significa que una compra tenga 700 puntos en <code>TNP-2028</code>?</summary><p>Que de compras como esa hay 1 fraude por cada 25 legítimas, aproximadamente (600 es 1 por 50 y 100 puntos duplican).</p></details><details><summary>¿Por qué no se entrena con los fraudes de la semana pasada?</summary><p>Porque casi ninguno se ha reclamado todavía: el modelo aprendería que casi todo era legítimo.</p></details><details><summary>¿Qué etiquetas no llegan nunca?</summary><p>Las de las compras rechazadas y las de fraudes que la clienta no nota.</p></details><details><summary>¿Para qué se entrega un código de razón?</summary><p>Para que la analista investigue y para explicarle algo útil a la clienta.</p></details><details><summary>¿Por qué se mantienen las reglas si hay modelo?</summary><p>Para hechos duros, para un fraude que el modelo aún no vio y para decidir qué hacer con la puntuación.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el índice de estabilidad de la población (PSI) y cómo se interpreta?<small>Pista: busca «population stability index».</small></li><li>¿Qué es una curva de calibración y cómo se comprueba?<small>Pista: busca «reliability diagram calibration curve».</small></li><li>¿Qué es la inferencia de rechazados en el crédito y se parece al problema de las compras rechazadas?<small>Pista: busca «reject inference».</small></li><li>¿Qué es un valor de Shapley y de qué juego viene?<small>Pista: busca «Shapley value cooperative game».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://fraud-detection-handbook.github.io/fraud-detection-handbook/Chapter_5_ModelValidationAndSelection/ValidationStrategies.html" target="_blank" rel="noopener">Manual de detección de fraude: validación de modelos (inglés) <small>libro abierto</small></a><a class="vid" href="https://scikit-learn.org/stable/modules/ensemble.html" target="_blank" rel="noopener">scikit-learn: ensambles (inglés) <small>documentación</small></a><a class="vid" href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html" target="_blank" rel="noopener">XGBoost: introducción a los árboles potenciados (inglés) <small>documentación</small></a><a class="vid" href="https://shap.readthedocs.io/en/latest/" target="_blank" rel="noopener">SHAP (inglés) <small>biblioteca</small></a><a class="vid" href="https://www.fico.com/en/products/fico-falcon-fraud-manager" target="_blank" rel="noopener">FICO Falcon Fraud Manager (inglés) <small>producto de ejemplo</small></a><a class="vid" href="https://aaramirez.github.io/mlops/07-monitoreo.html" target="_blank" rel="noopener">IA en producción, cap. 7: monitoreo <small>el curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  bindOut('#af06a-m',v=>v+',00');bindOut('#af06a-h',v=>v+':00');
+  const BASE=36;
+  function draw(){
+    const m=+$('#af06a-m').value,h=+$('#af06a-h').value,p=+$('#af06a-p').value,d=+$('#af06a-d').value,c=+$('#af06a-c').value;
+    const veces=m/34.5,a=[];
+    if(veces>2)a.push(['monto atípico para la clienta',Math.min(420,Math.round(120*Math.log2(veces/2)))]);
+    if(h<6)a.push(['hora atípica',150]);else if(h<8||h>21)a.push(['hora atípica',90]);
+    if(p)a.push(['país nuevo',250]);
+    if(d)a.push(['dispositivo nuevo',220]);
+    if(c)a.push(['comercio con reclamos recientes',260]);
+    if(p&&d)a.push(['país y dispositivo nuevos a la vez',100]);
+    const suma=BASE+a.reduce((t,x)=>t+x[1],0),S=Math.max(0,Math.min(999,suma));
+    const n=50*Math.pow(2,(600-S)/100);
+    const dec=S<600?['aprobar','ok']:S<850?['retar','warn']:['rechazar','warn'];
+    const razones=a.filter(x=>x[0].indexOf('a la vez')<0).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>x[0]);
+    $('#af06a-r').innerHTML='<span class="big">Puntuación '+S+' de 999: <span class="'+dec[1]+'">'+dec[0]+'</span></span>'
+      +'<span>Cerca de 1 fraude por cada '+(n>=10?Math.round(n).toLocaleString('es-ES'):n.toFixed(1).replace('.',','))+' compras legítimas como esta'+(suma>999?' (la suma pasa de 999 y se recorta)':'')+'.</span>'
+      +'<span>Razones: '+(razones.length?razones.join(' · '):'ninguna; es una compra corriente')+'.</span>';
+    const fila=(n,v,cl)=>'<div class="af06a-f"><span>'+n+'</span><div><div class="af06a-b '+cl+'" style="width:'+(Math.min(v,460)/460*100)+'%"></div></div><span>+'+v+'</span></div>';
+    $('#af06a-s').innerHTML=fila('punto de partida',BASE,'base')+a.map(x=>fila(x[0],x[1],'')).join('');
+  }
+  ['#af06a-m','#af06a-h','#af06a-p','#af06a-d','#af06a-c'].forEach(i=>{$(i).addEventListener('input',draw);$(i).addEventListener('change',draw);});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  const CURVA=[[0,0],[30,0.55],[60,0.85],[120,0.97],[180,1]];
+  const F=d=>{if(d<=0)return 0;for(let i=1;i<CURVA.length;i++){const [a,p]=CURVA[i-1],[b,q]=CURVA[i];if(d<=b)return p+(q-p)*(d-a)/(b-a);}return 1;};
+  const N=780,sem=[];let prev=0;
+  for(let w=1;w<=26;w++){const t=Math.round(N*F(7*w));sem.push(t-prev);prev=t;}
+  const mx=Math.max(...sem);
+  bindOut('#af06b-s',v=>v+(v===1?' semana':' semanas'));bindOut('#af06b-d',v=>v+' días');
+  function uno(){
+    const w=+$('#af06b-s').value;
+    $('#af06b-h').innerHTML=sem.map((n,i)=>i<w?'<i style="height:'+(n/mx*100)+'%" title="semana '+(i+1)+': '+n+'"></i>':'<i class="fut"></i>').join('');
+    const c=sem.slice(0,w).reduce((a,b)=>a+b,0);
+    $('#af06b-r').innerHTML='<span class="big">Conocidos: '+c+' de '+N+' fraudes ('+Math.round(c/N*100)+' %).</span><span>Los otros '+(N-c)+' hoy parecen compras legítimas.</span>';
+  }
+  function dos(){
+    const d=+$('#af06b-d').value,k=F(d);
+    $('#af06b-q').innerHTML='<span class="big">El fraude más reciente que usas es de hace '+d+' días.</span>'
+      +'<span>De ese fraude se conoce el '+Math.round(k*100)+' %; quedan escondidos como «legítimos» '+Math.round(N*(1-k))+' de cada '+N+'.</span>'
+      +'<span class="'+(k<0.8?'warn':'ok')+'">'+(k<0.8?'Las etiquetas están muy incompletas: el modelo aprende que mucho fraude es normal.':d>90?'Etiquetas casi completas, pero el modelo aprende de un fraude viejo.':'Etiquetas en su mayoría completas, con un fraude de hace uno a tres meses.')+'</span>';
+  }
+  $('#af06b-s').addEventListener('input',uno);$('#af06b-d').addEventListener('input',dos);
+  uno();dos();
+})();
+</script>
+</body>
+</html>

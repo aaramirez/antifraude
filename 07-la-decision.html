@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La decisión · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="la-decision">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 12</span><h1>La decisión: aprobar, retar o rechazar</h1><p class="lede">Sábado, 22:10. Patricia compra un televisor de 640,00 y Centinela le pone 712 puntos: ni tan bajo como para dejar pasar ni tan alto como para frenar. El banco le pide una prueba más.</p><p class="descargas"><a href="07-la-decision.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Sábado 20 de mayo de 2028, 22:10. <b>Patricia Rojas</b> está en su casa, con el teléfono en la mano, comprando en la tienda en línea <b>Hogar Ejemplo</b> un televisor de <b>640,00</b> con su tarjeta de crédito terminada en <b>0181</b>. <b>Centinela</b>, la plataforma antifraude de Banco Ejemplo, ve dos cosas raras: el monto es unas <b>18 veces</b> su compra promedio (34,50) y en esa tarjeta no había nada de esta categoría. Todo lo demás es normal: es su teléfono de siempre. La puntuación sale en <b>712</b>.</p><p>El <a href="06-modelos-y-puntuacion.html">capítulo anterior</a> terminó con un número de 0 a 999. Un número no hace nada por sí solo: alguien tiene que decidir qué se hace con él. Eso es este capítulo. A los pocos segundos el teléfono de Patricia vibra con una notificación. Ella apoya el dedo y a los <b>40 segundos</b> la compra está aprobada.</p></div></section>
+<section><h2>La analogía del semáforo con luz amarilla</h2><div class="analogia"><b>Imagínalo así</b><p>Un semáforo con solo verde y rojo obligaría a elegir entre pasar y frenar en seco. La luz amarilla crea un tercer momento: «todavía no decidas, mira mejor». En el banco, el amarillo es pedirle algo más a la persona: que confirme desde su app, que escriba un código, que conteste una llamada. La duda no la resuelve el motor: la resuelve una prueba.</p></div><div class="prose"><p>Los tres colores tienen nombre técnico. <b>Aprobar</b> (<i>approve</i>) deja seguir la operación. <b>Retar</b> (<i>challenge</i>, o <i>step-up</i>, subir un escalón de seguridad) pide una prueba más antes de decidir. <b>Rechazar</b> (<i>decline</i>) la detiene. Hay un cuarto camino, que no es un color: <b>revisar después</b> (<i>review</i>), que aprueba la operación y deja una alerta para que una persona la mire.</p><p>La analogía se rompe en un punto: el amarillo de la calle dura segundos para todos igual; el reto lo contesta una persona, que puede tardar, equivocarse o no estar.</p></div></section>
+<section><h2>La matriz de decisión: puntuación, monto y canal</h2><div class="prose"><p>La <b>matriz de decisión</b> (<i>decision matrix</i>) es la tabla que dice, para cada combinación de puntuación, canal y situación, qué se hace. No la escribe el modelo: la escribe el negocio. En Banco Ejemplo, la dueña es <b>Maritza Colmenares</b>, gerenta de prevención de fraude.</p><p>En mayo de 2028, la matriz para tarjeta es esta:</p><div class="tbl"><table><thead><tr><th>Canal</th><th>Aprobar</th><th>Retar</th><th>Rechazar</th></tr></thead><tbody><tr><td>Compra en línea (<b>tarjeta no presente</b>, <i>card not present</i>)</td><td>menos de 600</td><td>600 a 849</td><td>850 o más</td></tr><tr><td>Compra con chip en una tienda (<b>tarjeta presente</b>, <i>card present</i>)</td><td>menos de 900</td><td>no se reta</td><td>900 o más</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 620 232" role="img" aria-label="Matriz de decisión de Centinela en mayo de 2028. Compra en línea: aprobar con puntuación menor que 600, retar de 600 a 849 y rechazar desde 850. Compra con chip: aprobar por debajo de 900 y rechazar desde 900, sin reto. El televisor, con 712, cae en la franja de reto.">
+<defs><marker id="af07-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="20" text-anchor="start" class="t t-b" style="font-size:12px">Compra en línea (tarjeta no presente)</text>
+<rect x="20.0" y="30" width="348.3" height="40" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="194.15" y="47" text-anchor="middle" class="t t-b" style="font-size:12px">Aprobar</text>
+<text x="194.15" y="62" text-anchor="middle" class="t" style="font-size:11px">0 a 599</text>
+<rect x="368.3" y="30" width="145.2" height="40" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.2"/>
+<text x="440.9" y="47" text-anchor="middle" class="t t-b" style="font-size:12px">Retar</text>
+<text x="440.9" y="62" text-anchor="middle" class="t" style="font-size:11px">600 a 849</text>
+<rect x="513.5" y="30" width="86.5" height="40" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="556.75" y="47" text-anchor="middle" class="t t-b" style="font-size:12px">Rechazar</text>
+<text x="556.75" y="62" text-anchor="middle" class="t" style="font-size:11px">850 a 999</text>
+<path d="M433.4 96 L433.4 74" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af07-1-g)"/>
+<text x="433.4" y="110" text-anchor="middle" class="t t-b" style="font-size:12px">el televisor: 712</text>
+<text x="20" y="140" text-anchor="start" class="t t-b" style="font-size:12px">Con chip en la tienda (tarjeta presente)</text>
+<rect x="20.0" y="150" width="522.5" height="40" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="281.25" y="167" text-anchor="middle" class="t t-b" style="font-size:12px">Aprobar</text>
+<text x="281.25" y="182" text-anchor="middle" class="t" style="font-size:11px">0 a 899 · aquí no hay reto</text>
+<rect x="542.5" y="150" width="57.5" height="40" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="571.25" y="167" text-anchor="middle" class="t t-b" style="font-size:12px">Rechazar</text>
+<text x="571.25" y="182" text-anchor="middle" class="t" style="font-size:11px">900 +</text>
+<line x1="20.0" y1="196" x2="20.0" y2="202" class="ln"/>
+<text x="20.0" y="216" text-anchor="middle" class="t t-m" style="font-size:11px">0</text>
+<line x1="165.1" y1="196" x2="165.1" y2="202" class="ln"/>
+<text x="165.1" y="216" text-anchor="middle" class="t t-m" style="font-size:11px">250</text>
+<line x1="310.3" y1="196" x2="310.3" y2="202" class="ln"/>
+<text x="310.3" y="216" text-anchor="middle" class="t t-m" style="font-size:11px">500</text>
+<line x1="455.4" y1="196" x2="455.4" y2="202" class="ln"/>
+<text x="455.4" y="216" text-anchor="middle" class="t t-m" style="font-size:11px">750</text>
+<line x1="600.0" y1="196" x2="600.0" y2="202" class="ln"/>
+<text x="600.0" y="216" text-anchor="middle" class="t t-m" style="font-size:11px">999</text>
+</svg></div><figcaption><b>Los mismos puntos, dos respuestas.</b> La barra de arriba es la compra en línea y la de abajo, la compra con chip. El televisor de Patricia (712) cae en la franja amarilla de arriba; si la misma puntuación saliera de una compra con chip, se aprobaría.</figcaption></figure><div class="prose"><p>¿Por qué con el chip no se reta? Porque el chip ya es una prueba fuerte (firma cada compra, ver <a href="https://aaramirez.github.io/banca/12-tarjetas-y-redes.html" target="_blank" rel="noopener">Banca, cap. 12</a>) y en el mostrador no hay forma cómoda de pedir otra: la fila espera. Por eso el corte de rechazo sube a 900.</p><p><b>El canal</b> cambia mucho más que el número: en otros canales las tres palabras significan cosas distintas.</p><div class="tbl"><table><thead><tr><th>Canal</th><th>Lo que suele ser «retar»</th><th>Lo que suele ser «rechazar»</th></tr></thead><tbody><tr><td>Pago inmediato (PagoAhora)</td><td>aviso que explica el riesgo, confirmación y pausa</td><td>no enviar</td></tr><tr><td>Inicio de sesión</td><td>pedir un factor más</td><td>bloquear la sesión</td></tr><tr><td>Apertura de cuenta</td><td>pedir otro documento o una videollamada</td><td>no abrir</td></tr></tbody></table></div><p>No asumas que un 884 en una transferencia y un 884 en una compra llevan a la misma acción: cada canal tiene sus cortes, y los de PagoAhora y de la app los verás en los capítulos <a href="11-toma-de-cuenta.html">11</a> y <a href="12-pagos-inmediatos-y-mulas.html">12</a>.</p><p>¿Y el <b>monto</b>? En Centinela entra por dos puertas: es una de las variables que mueven la puntuación (el televisor de 640,00 pesa justo por ser grande para Patricia) y aparece en reglas duras encima de la matriz (por ejemplo, el <b>modo degradado</b>, <i>degraded mode</i>, aprueba hasta 150,00 si el motor no contesta, <a href="03-el-flujo-en-tiempo-real.html">cap. 3</a>). Algunos bancos escriben además cortes distintos por tramo de monto; en una versión <b>ilustrativa</b> (no es la de Centinela) se vería así:</p><div class="tbl"><table><thead><tr><th>Monto (ejemplo)</th><th>Retar desde</th><th>Rechazar desde</th></tr></thead><tbody><tr><td>menos de 20</td><td>750</td><td>920</td></tr><tr><td>de 20 a 300</td><td>600</td><td>850</td></tr><tr><td>más de 300</td><td>500</td><td>800</td></tr></tbody></table></div><p>La idea es la de siempre: cuanto más hay en juego, menos duda se tolera. El <a href="08-falsos-positivos.html">cap. 8</a> le pone precio a esa idea.</p><p>Antes de mirar los números, prueba a ser tú quien pone los cortes.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Semáforo: mueve los cortes y mira cuántas compras caen en cada color</h3></div><p class="hint">Son 10 000 compras simuladas. Mueve los cortes, cambia de canal y el porcentaje de retos que se abandonan. Al final puedes revelar cuáles eran de la banda.</p><style>
+[id="07-lab-1"] .af07a-bars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);padding-top:6px}
+[id="07-lab-1"] .af07a-bars i{flex:1;min-width:0;border-radius:2px 2px 0 0;display:block}
+[id="07-lab-1"] .af07a-eje{display:flex;justify-content:space-between;font:500 .72rem var(--f-mono);color:var(--muted)}
+[id="07-lab-1"] select{font:500 .9rem var(--f-display);padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);max-width:100%}
+[id="07-lab-1"] label.af07a-c{display:grid;gap:4px;font:500 .86rem var(--f-display)}
+</style>
+<label class="af07a-c">Canal<select id="af07a-ca"><option value="web">Compra en línea (se puede retar)</option><option value="chip">Con chip en la tienda (no se reta)</option></select></label>
+<div class="ctls">
+<label class="ctl">Retar desde<output id="af07a-r-o"></output><input type="range" id="af07a-r" min="0" max="1000" step="10" value="600"></label>
+<label class="ctl">Rechazar desde<output id="af07a-k-o"></output><input type="range" id="af07a-k" min="0" max="1000" step="10" value="850"></label>
+<label class="ctl">Retos que se abandonan<output id="af07a-a-o"></output><input type="range" id="af07a-a" min="0" max="30" step="1" value="6"></label>
+</div>
+<div class="af07a-bars" id="af07a-h" aria-hidden="true"></div>
+<div class="af07a-eje" aria-hidden="true"><span>0</span><span>250</span><span>500</span><span>750</span><span>999</span></div>
+<div class="legend"><span><i style="background:var(--good)"></i>aprobar</span><span><i style="background:var(--c-fis)"></i>retar</span><span><i style="background:var(--warm)"></i>rechazar</span></div>
+<p class="hint">Cada barra es un grupo de compras con puntuación parecida; la altura es cuántas hay (en escala comprimida para que se vean las pocas de la derecha).</p>
+<div class="btns"><button type="button" id="af07a-v">Revelar quién era quién</button></div>
+<div class="readout texto" id="af07a-s" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Aplica la matriz a 10 000 compras</h3></div><p>Vas a escribir la matriz como código y contar qué pasa con cada compra, incluido el televisor. En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>af07_matriz.py</code>. Solo usa la biblioteca estándar y no envía nada a la red.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># La matriz de decisión sobre 10 000 compras simuladas de Patricia y sus vecinos.</span>
+<span class="ln">import random</span>
+<span class="ln">from collections import Counter</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln"></span>
+<span class="ln"># Matriz vigente en mayo de 2028: (retar desde, rechazar desde)</span>
+<span class="ln">MATRIZ = {</span>
+<span class="ln">    "en línea": (600, 850),</span>
+<span class="ln">    "chip": (None, 900),      # con la tarjeta en la mano no se reta</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def decidir(puntos, canal):</span>
+<span class="ln">    reto, rechazo = MATRIZ[canal]</span>
+<span class="ln">    if puntos &gt;= rechazo:</span>
+<span class="ln">        return "rechazar"</span>
+<span class="ln">    if reto is not None and puntos &gt;= reto:</span>
+<span class="ln">        return "retar"</span>
+<span class="ln">    return "aprobar"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def puntuacion():</span>
+<span class="ln">    """Casi todo es tranquilo; unas pocas operaciones salen altas."""</span>
+<span class="ln">    tramo = random.choices([(0, 199), (200, 399), (400, 599), (600, 849), (850, 999)],</span>
+<span class="ln">                           weights=[520, 290, 150, 36, 4])[0]</span>
+<span class="ln">    return random.randint(*tramo)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def reto(puntos):</span>
+<span class="ln">    """Cómo termina un reto: respuesta, medio de aviso y su costo."""</span>
+<span class="ln">    medio = "app" if random.random() &lt; 0.96 else "sms"</span>
+<span class="ln">    costo = 0.02 if medio == "sms" else 0.00</span>
+<span class="ln">    if random.random() &lt; 0.06:</span>
+<span class="ln">        return "abandonado", medio, costo</span>
+<span class="ln">    return "respondido", medio, costo</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># El caso de la noche del sábado 20 de mayo</span>
+<span class="ln">print("Televisor de 640,00 en línea, puntuación 712:", decidir(712, "en línea"))</span>
+<span class="ln">print("La misma puntuación con chip en la tienda:  ", decidir(712, "chip"))</span>
+<span class="ln"></span>
+<span class="ln">cuenta = Counter()</span>
+<span class="ln">medios = Counter()</span>
+<span class="ln">costo_total = 0.0</span>
+<span class="ln">for _ in range(10_000):</span>
+<span class="ln">    canal = "en línea" if random.random() &lt; 0.40 else "chip"</span>
+<span class="ln">    puntos = puntuacion()</span>
+<span class="ln">    accion = decidir(puntos, canal)</span>
+<span class="ln">    cuenta[canal, accion] += 1</span>
+<span class="ln">    if accion == "retar":</span>
+<span class="ln">        resultado, medio, costo = reto(puntos)</span>
+<span class="ln">        cuenta["reto", resultado] += 1</span>
+<span class="ln">        medios[medio] += 1</span>
+<span class="ln">        costo_total += costo</span>
+<span class="ln"></span>
+<span class="ln">for canal in MATRIZ:</span>
+<span class="ln">    total = sum(n for (c, _), n in cuenta.items() if c == canal)</span>
+<span class="ln">    print(f"\n{canal}: {total} compras")</span>
+<span class="ln">    for accion in ("aprobar", "retar", "rechazar"):</span>
+<span class="ln">        n = cuenta[canal, accion]</span>
+<span class="ln">        print(f"  {accion:9} {n:5}  ({n / total:.1%})")</span>
+<span class="ln"></span>
+<span class="ln">retos = cuenta["reto", "respondido"] + cuenta["reto", "abandonado"]</span>
+<span class="ln">print(f"\nRetos: {retos}, abandonados: {cuenta['reto', 'abandonado']}"</span>
+<span class="ln">      f" ({cuenta['reto', 'abandonado'] / retos:.1%})")</span>
+<span class="ln">print(f"Por app: {medios['app']}, por SMS: {medios['sms']}, "</span>
+<span class="ln">      f"costo de mensajes: {costo_total:.2f}".replace(".", ","))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 68 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo y después juega con los cortes:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af07_matriz.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Baja el corte de reto en línea de 600 a 500 y vuelve a ejecutar.</span></li><li><span>Cambia la línea <code>"chip"</code> de <code>MATRIZ</code> a <code>(700, 900)</code>: ¿qué significaría retar en una tienda?</span></li></ol><p><b>Qué observar:</b> el televisor da <code>retar</code> en línea y <code>aprobar</code> con chip. De 4 013 compras en línea, 3 833 se aprueban (95,5 %), 170 se retan (4,2 %) y 10 se rechazan (0,2 %); de 5 987 con chip, 22 se rechazan (0,4 %). De los 170 retos se abandonan 8 (4,7 %: el 6 % es un promedio, y con pocos casos se desvía). Los mensajes cuestan 0,10 en total: el costo de un reto no está en el aviso, está en la venta que se cae.</p></div></section>
+<section><h2>Retar: autenticación escalonada, código por mensaje, llamada o confirmación en la app</h2><div class="prose"><p>La <b>autenticación escalonada</b> (<i>step-up authentication</i>) es pedir más pruebas solo cuando el riesgo lo justifica, en vez de pedirlas siempre. Dos formas muy comunes son un <b>código de un solo uso</b> (<b>OTP</b>, <i>one-time password</i>) que llega por <b>SMS</b> (<i>Short Message Service</i>, servicio de mensajes cortos) y una <b>aprobación en la app</b>. El mensaje viaja a la línea del celular, identificada por su <b>SIM</b> (<i>Subscriber Identity Module</i>, el chip de la línea). Los factores y por qué unos resisten el engaño mejor que otros están en <a href="https://aaramirez.github.io/banca-digital/04-autenticacion-fuerte.html" target="_blank" rel="noopener">Banca digital, cap. 4</a>, y el protocolo que lo lleva a las compras en línea, en <a href="https://aaramirez.github.io/pasarelas-de-pago/08-3-d-secure.html" target="_blank" rel="noopener">Pasarelas de pago, cap. 8</a>.</p><p>Lo que más pesa es que quien contesta sea quien debe contestar. Prueba las dos caras.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sigue un reto: contéstalo como la clienta y como la banda</h3></div><p class="hint">Elige quién está al otro lado y cómo llega el reto. Piensa qué pasará antes de enviarlo.</p><style>
+[id="07-lab-2"] .af07b-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+[id="07-lab-2"] .af07b-op label{display:grid;gap:4px;font:500 .86rem var(--f-display)}
+[id="07-lab-2"] select{font:500 .9rem var(--f-display);padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);max-width:100%}
+[id="07-lab-2"] .af07b-m{border-left:4px solid var(--line);padding:4px 10px;font:500 .88rem var(--f-display)}
+[id="07-lab-2"] .af07b-m.fis{border-color:var(--c-fis)}[id="07-lab-2"] .af07b-m.enl{border-color:var(--c-enl)}[id="07-lab-2"] .af07b-m.tra{border-color:var(--c-tra)}
+[id="07-lab-2"] .af07b-l{display:grid;gap:6px}
+</style>
+<div class="af07b-op">
+<label>¿Quién está al otro lado?<select id="af07b-q"><option value="pat">La clienta, con su teléfono</option><option value="rob">La banda: le robó el teléfono (bloqueado)</option><option value="sim">La banda: duplicó su SIM</option><option value="dat">La banda: solo tiene los datos de la tarjeta</option></select></label>
+<label>Cómo llega el reto<select id="af07b-c"><option value="sms">Código por mensaje de texto</option><option value="app">Aprobación en la app (huella o rostro)</option></select></label>
+</div>
+<p class="hint">Antes de enviar el reto, piensa qué pasará. Luego elige qué hace quien está al otro lado.</p>
+<div class="btns"><button type="button" class="primary" id="af07b-go">Enviar el reto</button></div>
+<div class="af07b-l" id="af07b-l" aria-live="polite"></div>
+<div class="btns" id="af07b-b"></div>
+<div class="readout texto" id="af07b-r" aria-live="polite"></div></div><div class="prose"><p>Estas son las formas habituales y su punto débil.</p><div class="tbl"><table><thead><tr><th>Forma de retar</th><th>Cómo funciona</th><th>Punto débil</th></tr></thead><tbody><tr><td><b>Código por mensaje</b> (OTP por SMS)</td><td>se envía un número que hay que escribir</td><td>llega a quien tenga la línea: SIM duplicada, engaño telefónico</td></tr><tr><td><b>Aprobación en la app</b> (notificación con huella o rostro)</td><td>la clienta ve monto y comercio y confirma con su propio equipo</td><td>exige app instalada y señal de datos</td></tr><tr><td><b>Llamada</b> automática o de una persona</td><td>se confirma por voz</td><td>lenta y cara; y los estafadores también llaman</td></tr><tr><td><b>Llave de acceso</b> (<i>passkey</i>)</td><td>una clave ligada al equipo y al sitio</td><td>requiere que el equipo la admita</td></tr></tbody></table></div><p>El <b>NIST</b> (<i>National Institute of Standards and Technology</i>, Instituto Nacional de Estándares y Tecnología de Estados Unidos) publica una guía de identidad digital, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">SP 800-63B</a> (<b>SP</b>, <i>Special Publication</i>, publicación especial), donde la red telefónica para enviar códigos figura como <b>autenticador restringido</b> (<i>restricted authenticator</i>) y pide mirar señales como un cambio de SIM antes de usarla. Por eso Banco Ejemplo manda primero la notificación a la app y deja el SMS como respaldo: la notificación cuesta 0,00 y el SMS, <b>0,02</b>.</p><p>El televisor siguió este camino. La compra en línea se pregunta <b>antes</b> de la autorización, con <b>3-D Secure</b> (<i>Three-Domain Secure</i>, el protocolo de <b>EMVCo</b>, la organización de las normas de las tarjetas con chip, <b>EMV</b>, iniciales de Europay, Mastercard y Visa): el <b>ACS</b> (<i>Access Control Server</i>, el servidor del emisor que autentica al comprador, operado por Procesadora Ejemplo) consulta a Centinela, este contesta retar y el ACS pide la aprobación en la app. Después llega la autorización con la prueba adjunta.</p></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 448" role="img" aria-label="Secuencia del reto del televisor: Patricia paga en Hogar Ejemplo, la tienda pide autenticar, el servidor de control de acceso del emisor pregunta a Centinela, Centinela responde 712 y retar, la app de Patricia recibe la notificación, ella aprueba con la huella en 40 segundos y la compra se autoriza.">
+<defs><marker id="af07-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af07-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af07-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af07-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<rect x="5.0" y="6" width="150.0" height="44" rx="8" class="c-fis"/>
+<text x="80.0" y="24.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Patricia</text>
+<text x="80.0" y="39.8" text-anchor="middle" class="t" style="font-size:11.5px">y su app</text>
+<line x1="80.0" y1="50" x2="80.0" y2="442" class="vida"/>
+<rect x="165.0" y="6" width="150.0" height="44" rx="8" class="c-apl"/>
+<text x="240.0" y="24.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Hogar</text>
+<text x="240.0" y="39.8" text-anchor="middle" class="t" style="font-size:11.5px">Ejemplo</text>
+<line x1="240.0" y1="50" x2="240.0" y2="442" class="vida"/>
+<rect x="325.0" y="6" width="150.0" height="44" rx="8" class="c-enl"/>
+<text x="400.0" y="24.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">ACS del</text>
+<text x="400.0" y="39.8" text-anchor="middle" class="t" style="font-size:11.5px">emisor</text>
+<line x1="400.0" y1="50" x2="400.0" y2="442" class="vida"/>
+<rect x="485.0" y="6" width="150.0" height="44" rx="8" class="c-tra"/>
+<text x="560.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">Centinela</text>
+<line x1="560.0" y1="50" x2="560.0" y2="442" class="vida"/>
+<text x="160.0" y="77" text-anchor="middle" class="t" style="font-size:11.5px">① paga 640,00</text>
+<path d="M84.0 84 L236.0 84" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af07-2-fis)"/>
+<text x="320.0" y="123" text-anchor="middle" class="t" style="font-size:11.5px">② ¿es la titular? (3-D Secure)</text>
+<path d="M244.0 130 L396.0 130" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af07-2-apl)"/>
+<text x="480.0" y="169" text-anchor="middle" class="t" style="font-size:11.5px">③ puntúa</text>
+<path d="M404.0 176 L556.0 176" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af07-2-enl)"/>
+<text x="480.0" y="215" text-anchor="middle" class="t" style="font-size:11.5px">④ 712: retar</text>
+<path d="M556.0 222 L404.0 222" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af07-2-tra)"/>
+<text x="240.0" y="261" text-anchor="middle" class="t" style="font-size:11.5px">⑤ notificación en la app</text>
+<path d="M396.0 268 L84.0 268" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af07-2-enl)"/>
+<text x="240.0" y="307" text-anchor="middle" class="t" style="font-size:11.5px">⑥ aprueba con la huella, 40 s</text>
+<path d="M84.0 314 L396.0 314" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af07-2-fis)"/>
+<text x="320.0" y="353" text-anchor="middle" class="t" style="font-size:11.5px">⑦ autenticada: se autoriza</text>
+<path d="M396.0 360 L244.0 360" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af07-2-enl)"/>
+<rect x="40" y="386" width="560" height="28" rx="6" class="caja"/>
+<text x="320.0" y="404" text-anchor="middle" class="t" style="font-size:11.5px">⑧ La autorización llega al banco con la prueba: 00, aprobada</text>
+</svg></div><figcaption><b>El reto del televisor.</b> Las columnas son los participantes y el tiempo baja. La parte ③ y ④ es lo que dura milisegundos; la ⑥, los 40 segundos que se toma Patricia. La tienda nunca ve la huella.</figcaption></figure><div class="prose"><p>No todos los pagos admiten preguntar antes. Si un comercio en línea no usa 3-D Secure, la autorización llega sola y en el mensaje de autorización <b>no hay forma de hacerle una pregunta</b> a la clienta. Entonces el banco solo puede aprobar o rechazar. En Banco Ejemplo, una compra así cuya puntuación cae en la franja de reto <b>se rechaza con <code>05</code></b>: se avisa a la clienta y ella reintenta.</p><p>Un reto termina en uno de cuatro finales, y cada uno le enseña algo al motor.</p></div><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 620 312" role="img" aria-label="Estados de un reto: enviado, y desde ahí cuatro finales posibles: aprobado, la compra sigue; la clienta dice que no fue ella, se rechaza, se bloquea la tarjeta y se abre un caso; no contesta a tiempo, no se autoriza; abandona, se pierde la venta.">
+<defs><marker id="af07-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af07-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af07-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af07-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="235" y="12" width="150" height="46" rx="8" class="c-fis"/>
+<text x="310.0" y="31.2" text-anchor="middle" class="t t-b" style="font-size:12px">Reto enviado</text>
+<text x="310.0" y="47.2" text-anchor="middle" class="t" style="font-size:12px">puntuación 600–849</text>
+<path d="M310 58 L79 118" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af07-4-enl)"/>
+<rect x="8" y="120" width="142" height="50" rx="8" class="c-enl"/>
+<text x="79.0" y="141.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Aprobado</text>
+<text x="79.0" y="156.8" text-anchor="middle" class="t" style="font-size:11.5px">huella o rostro</text>
+<path d="M79 170 L79 206" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af07-4-enl)"/>
+<rect x="8" y="208" width="142" height="52" rx="8" class="caja"/>
+<text x="79.0" y="230.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Se autoriza (00)</text>
+<text x="79.0" y="245.8" text-anchor="middle" class="t" style="font-size:11.5px">Etiqueta: legítima</text>
+<path d="M310 58 L233 118" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af07-4-apl)"/>
+<rect x="162" y="120" width="142" height="50" rx="8" class="c-apl"/>
+<text x="233.0" y="141.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">«No fui yo»</text>
+<text x="233.0" y="156.8" text-anchor="middle" class="t" style="font-size:11.5px">lo dice la clienta</text>
+<path d="M233 170 L233 206" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af07-4-apl)"/>
+<rect x="162" y="208" width="142" height="52" rx="8" class="caja"/>
+<text x="233.0" y="230.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Rechazar y bloquear</text>
+<text x="233.0" y="245.8" text-anchor="middle" class="t" style="font-size:11.5px">Abre un caso</text>
+<path d="M310 58 L387 118" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af07-4-red)"/>
+<rect x="316" y="120" width="142" height="50" rx="8" class="c-red"/>
+<text x="387.0" y="141.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Sin respuesta</text>
+<text x="387.0" y="156.8" text-anchor="middle" class="t" style="font-size:11.5px">vence el plazo</text>
+<path d="M387 170 L387 206" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af07-4-red)"/>
+<rect x="316" y="208" width="142" height="52" rx="8" class="caja"/>
+<text x="387.0" y="230.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">No se autoriza</text>
+<text x="387.0" y="245.8" text-anchor="middle" class="t" style="font-size:11.5px">Avisar de nuevo</text>
+<path d="M310 58 L541 118" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af07-4-g)"/>
+<rect x="470" y="120" width="142" height="50" rx="8" class="caja"/>
+<text x="541.0" y="141.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Abandona</text>
+<text x="541.0" y="156.8" text-anchor="middle" class="t" style="font-size:11.5px">cierra la compra</text>
+<path d="M541 170 L541 206" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af07-4-g)"/>
+<rect x="470" y="208" width="142" height="52" rx="8" class="caja"/>
+<text x="541.0" y="230.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Venta perdida</text>
+<text x="541.0" y="245.8" text-anchor="middle" class="t" style="font-size:11.5px">no se completa</text>
+<path d="M316 266 v6 H612 v-6" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<text x="464" y="286" text-anchor="middle" class="t t-b" style="font-size:11.5px">entre los dos: 6 % de los retos</text>
+<text x="310" y="306" text-anchor="middle" class="t t-m" style="font-size:11.5px">Todo reto termina en uno de estos cuatro finales, y el motor guarda cuál fue.</text>
+</svg></div><figcaption><b>Cuatro finales de un reto.</b> Desde «reto enviado» salen cuatro flechas: aprueba, niega, no contesta o abandona. Debajo de cada final está lo que hace el banco.</figcaption></figure></section>
+<section><h2>Rechazar con cuidado: el código de respuesta y lo que ve la clienta</h2><div class="prose"><p>Cuando el motor rechaza, la respuesta viaja al comercio como un <b>código de respuesta</b> (<i>response code</i>), dos dígitos del mensaje de autorización (<b>ISO 8583</b>, el idioma de las tarjetas, de la <b>ISO</b>, <i>International Organization for Standardization</i>, Organización Internacional de Normalización; campo por campo en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/06-iso-8583-a-fondo.html" target="_blank" rel="noopener">Procesadores, cap. 6</a>). Algunos que ya conoces:</p><div class="tbl"><table><thead><tr><th>Código</th><th>Significado</th></tr></thead><tbody><tr><td><code>00</code></td><td>aprobada</td></tr><tr><td><code>05</code></td><td>no aprobar (<i>do not honor</i>), sin más detalle</td></tr><tr><td><code>43</code></td><td>tarjeta robada</td></tr><tr><td><code>59</code></td><td>sospecha de fraude</td></tr><tr><td><code>61</code> / <code>65</code></td><td>límite de monto o de frecuencia</td></tr></tbody></table></div><p>La norma tiene un código <code>59</code> para «sospecha de fraude», pero Banco Ejemplo <b>no se lo manda al comercio</b>: responde <code>05</code>. Si dijera «fraude», le daría al atacante una pista para saber qué probar después, y a la clienta un rótulo injusto en la caja.</p></div><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 494" role="img" aria-label="Secuencia de un rechazo: el comercio pide cobrar, la red lleva la autorización al banco y su procesadora, Centinela responde rechazar, el banco contesta código 05 sin revelar la sospecha, la clienta recibe aviso en la app, responde que fue ella y el banco libera la compra para un nuevo intento.">
+<defs><marker id="af07-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af07-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af07-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af07-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af07-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<rect x="5.0" y="6" width="118.0" height="44" rx="8" class="c-apl"/>
+<text x="64.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">Comercio</text>
+<line x1="64.0" y1="50" x2="64.0" y2="488" class="vida"/>
+<rect x="133.0" y="6" width="118.0" height="44" rx="8" class="c-red"/>
+<text x="192.0" y="24.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Red de</text>
+<text x="192.0" y="39.8" text-anchor="middle" class="t" style="font-size:11.5px">tarjetas</text>
+<line x1="192.0" y1="50" x2="192.0" y2="488" class="vida"/>
+<rect x="261.0" y="6" width="118.0" height="44" rx="8" class="c-enl"/>
+<text x="320.0" y="24.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco y</text>
+<text x="320.0" y="39.8" text-anchor="middle" class="t" style="font-size:11.5px">procesadora</text>
+<line x1="320.0" y1="50" x2="320.0" y2="488" class="vida"/>
+<rect x="389.0" y="6" width="118.0" height="44" rx="8" class="c-tra"/>
+<text x="448.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">Centinela</text>
+<line x1="448.0" y1="50" x2="448.0" y2="488" class="vida"/>
+<rect x="517.0" y="6" width="118.0" height="44" rx="8" class="c-fis"/>
+<text x="576.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">Clienta</text>
+<line x1="576.0" y1="50" x2="576.0" y2="488" class="vida"/>
+<text x="128.0" y="77" text-anchor="middle" class="t" style="font-size:11.5px">① pide cobrar</text>
+<path d="M68.0 84 L188.0 84" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af07-3-apl)"/>
+<text x="256.0" y="123" text-anchor="middle" class="t" style="font-size:11.5px">② autorización</text>
+<path d="M196.0 130 L316.0 130" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af07-3-red)"/>
+<text x="384.0" y="169" text-anchor="middle" class="t" style="font-size:11.5px">③ ¿riesgo?</text>
+<path d="M324.0 176 L444.0 176" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af07-3-enl)"/>
+<text x="384.0" y="215" text-anchor="middle" class="t" style="font-size:11.5px">④ 905: rechazar</text>
+<path d="M444.0 222 L324.0 222" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af07-3-tra)"/>
+<text x="256.0" y="261" text-anchor="middle" class="t" style="font-size:11.5px">⑤ código 05</text>
+<path d="M316.0 268 L196.0 268" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af07-3-enl)"/>
+<text x="128.0" y="307" text-anchor="middle" class="t" style="font-size:11.5px">⑥ «rechazada»</text>
+<path d="M188.0 314 L68.0 314" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af07-3-red)"/>
+<text x="448.0" y="353" text-anchor="middle" class="t" style="font-size:11.5px">⑦ aviso: ¿fuiste tú?</text>
+<path d="M324.0 360 L572.0 360" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af07-3-enl)"/>
+<text x="448.0" y="399" text-anchor="middle" class="t" style="font-size:11.5px">⑧ «sí, fui yo»</text>
+<path d="M572.0 406 L324.0 406" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af07-3-fis)"/>
+<rect x="40" y="432" width="560" height="28" rx="6" class="caja"/>
+<text x="320.0" y="450" text-anchor="middle" class="t" style="font-size:11.5px">⑨ Se libera esa compra y la clienta vuelve a intentar</text>
+</svg></div><figcaption><b>Un rechazo de ida y vuelta.</b> El comercio solo recibe <code>05</code>. La explicación llega por otro canal: la app de la clienta, que además puede decir «sí, fui yo» y dejar pasar un reintento.</figcaption></figure><div class="prose"><p>El mensaje a la clienta importa tanto como la decisión:</p><ul><li><b>Rápido</b>: en segundos, por la app, no al día siguiente.</li><li><b>Claro y sin acusar</b>: «Frenamos una compra de 320,00 en una tienda del exterior. ¿Fuiste tú?».</li><li><b>Con salida</b>: un botón «fui yo» y otro «no fui yo», y un teléfono al que llamar.</li><li><b>Sin enlaces ni pedidos de claves</b>: un correo o mensaje con enlace es justo lo que imita un estafador (<a href="https://aaramirez.github.io/banca-digital/04-autenticacion-fuerte.html" target="_blank" rel="noopener">Banca digital, cap. 4</a>).</li></ul></div></section>
+<section><h2>Acciones después de decidir: bloquear la tarjeta, avisar, retener o abrir un caso</h2><div class="prose"><p>La respuesta de la autorización se envía en milisegundos. Lo demás se hace por la <b>vía lenta</b> (<i>asynchronous path</i>, lo que corre después sin que nadie espere), con eventos en una cola:</p><ul><li><b>Avisar</b>: notificación de la compra o del rechazo.</li><li><b>Bloquear</b>: la tarjeta, la sesión o el dispositivo, hasta que se aclare.</li><li><b>Retener</b> (<i>hold</i>): dejar un pago pendiente unos minutos u horas; en pagos inmediatos, el dinero todavía no salió.</li><li><b>Abrir un caso</b> (<i>case</i>): llevar la operación a la cola de una analista (<a href="09-casos-y-analistas.html">cap. 9</a>).</li></ul><p>No toda rareza merece una persona: abrir un caso cuesta tiempo, así que solo entran las que pueden mover dinero o delatar un patrón.</p></div><figure class="fig fig-esquema" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 620 330" role="img" aria-label="Después de decidir, Centinela puede aprobar, retar o rechazar, y además disparar acciones: avisar a la clienta, bloquear la tarjeta o la sesión, retener un pago y abrir un caso para la analista. Todas quedan registradas.">
+<defs><marker id="af07-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af07-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af07-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af07-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="220" y="10" width="180" height="46" rx="8" class="c-tra"/>
+<text x="310.0" y="29.2" text-anchor="middle" class="t t-b" style="font-size:12px">Decisión</text>
+<text x="310.0" y="45.2" text-anchor="middle" class="t" style="font-size:12px">en milisegundos</text>
+<path d="M310 56 L100 90" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af07-5-enl)"/>
+<rect x="20" y="92" width="160" height="34" rx="8" class="c-enl"/>
+<text x="100.0" y="113.2" text-anchor="middle" class="t t-b" style="font-size:12px">Aprobar</text>
+<path d="M310 56 L310 90" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af07-5-fis)"/>
+<rect x="230" y="92" width="160" height="34" rx="8" class="c-fis"/>
+<text x="310.0" y="113.2" text-anchor="middle" class="t t-b" style="font-size:12px">Retar</text>
+<path d="M310 56 L520 90" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af07-5-apl)"/>
+<rect x="440" y="92" width="160" height="34" rx="8" class="c-apl"/>
+<text x="520.0" y="113.2" text-anchor="middle" class="t t-b" style="font-size:12px">Rechazar</text>
+<text x="310" y="154" text-anchor="middle" class="t t-m" style="font-size:11.5px">Y, además, según las señales (por la vía lenta):</text>
+<rect x="8" y="168" width="145" height="68" rx="8" class="caja"/>
+<text x="80.5" y="190.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Avisar</text>
+<text x="80.5" y="206.0" text-anchor="middle" class="t" style="font-size:11.5px">mensaje en la app</text>
+<text x="80.5" y="221.5" text-anchor="middle" class="t" style="font-size:11.5px">«¿fuiste tú?»</text>
+<path d="M80 236 L80 270" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af07-5-g)"/>
+<rect x="161" y="168" width="145" height="68" rx="8" class="caja"/>
+<text x="233.5" y="190.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Bloquear</text>
+<text x="233.5" y="206.0" text-anchor="middle" class="t" style="font-size:11.5px">la tarjeta o</text>
+<text x="233.5" y="221.5" text-anchor="middle" class="t" style="font-size:11.5px">la sesión</text>
+<path d="M233 236 L233 270" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af07-5-g)"/>
+<rect x="314" y="168" width="145" height="68" rx="8" class="caja"/>
+<text x="386.5" y="190.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Retener</text>
+<text x="386.5" y="206.0" text-anchor="middle" class="t" style="font-size:11.5px">un pago unos</text>
+<text x="386.5" y="221.5" text-anchor="middle" class="t" style="font-size:11.5px">minutos u horas</text>
+<path d="M386 236 L386 270" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af07-5-g)"/>
+<rect x="467" y="168" width="145" height="68" rx="8" class="caja"/>
+<text x="539.5" y="190.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Abrir caso</text>
+<text x="539.5" y="206.0" text-anchor="middle" class="t" style="font-size:11.5px">a la cola de la</text>
+<text x="539.5" y="221.5" text-anchor="middle" class="t" style="font-size:11.5px">analista</text>
+<path d="M539 236 L539 270" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af07-5-g)"/>
+<rect x="8" y="272" width="604" height="44" rx="8" class="c-red"/>
+<text x="310.0" y="290.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Registro de la decisión</text>
+<text x="310.0" y="305.8" text-anchor="middle" class="t" style="font-size:11.5px">evento, variables, puntuación, razones, acción y versión de las reglas</text>
+</svg></div><figcaption><b>La decisión y lo que dispara.</b> Arriba, los tres colores. Abajo, las acciones de la vía lenta, que pueden combinarse. Todo termina en el registro: sin él no se puede explicar ni aprender.</figcaption></figure><div class="prose"><p>Cada decisión queda registrada con el evento, las variables que usó, la puntuación, las razones, la acción y la versión de las reglas. Es lo que se muestra cuando la clienta pregunta «¿por qué me rechazaron?» y lo que sirve para probar cambios sin adivinar (<a href="10-ajustar-sin-romper.html">cap. 10</a>).</p></div></section>
+<section><h2>Decidir distinto por segmento: la clienta de siempre, la nueva y la empresa</h2><div class="prose"><p>Dos personas con la misma puntuación no son el mismo riesgo. Un <b>segmento</b> (<i>segment</i>) es un grupo de clientes al que se le aplica una política propia.</p><div class="tbl"><table><thead><tr><th>Segmento</th><th>Qué sabe el motor</th><th>Cómo se suele decidir (ilustrativo)</th></tr></thead><tbody><tr><td>Clienta de siempre</td><td>años de historia, equipos conocidos</td><td>se le reta menos: su perfil ya explica mucho</td></tr><tr><td>Clienta nueva</td><td>casi nada</td><td>cortes más exigentes y límites bajos al principio</td></tr><tr><td>Empresa</td><td>muchos montos grandes, varios usuarios</td><td>doble aprobación y límites por rol (<a href="https://aaramirez.github.io/banca-digital/13-banca-para-empresas.html" target="_blank" rel="noopener">Banca digital, cap. 13</a>)</td></tr></tbody></table></div><p>El peligro está en el sesgo: si la política trata peor a un grupo por dónde vive o cuántos años tiene, eso es un problema de equidad y de regulación, no solo de fraude. La matriz por segmento se revisa como cualquier cambio (<a href="10-ajustar-sin-romper.html">cap. 10</a>) y lo de equidad está en el curso sobre <b>IA</b> (<i>Artificial Intelligence</i>, inteligencia artificial) <a href="https://aaramirez.github.io/ia-responsable/02-sesgo-y-equidad.html" target="_blank" rel="noopener">IA responsable</a>.</p></div></section>
+<section><h2>Cuánto cuesta cada reto: abandono, llamadas al centro de atención y comisiones</h2><div class="prose"><p>El amarillo parece gratis: no frena a nadie. No lo es.</p><ul><li><b>Abandono</b> (<i>abandonment</i>): el <b>6 %</b> de los retos no se completa. De cada 1 000, 60 ventas se caen, y algunas eran de la clienta honesta.</li><li><b>Mensajes</b>: la notificación cuesta 0,00 y el SMS de respaldo 0,02. Con miles de retos al día, el SMS también se suma.</li><li><b>Llamadas</b>: quien no entiende el reto llama a Contacto Uno, y cada llamada cuesta.</li><li><b>Comisiones y servicios</b>: el proveedor del mensaje y el del servicio de autenticación cobran.</li><li><b>Confianza</b>: una clienta retada en cada compra termina usando otra tarjeta.</li></ul><p>El <a href="08-falsos-positivos.html">cap. 8</a> junta todo en un solo precio de <b>0,40</b> por reto y lo compara con lo que cuesta un fraude y una falsa alarma.</p><p>La matemática que convierte una puntuación en una decisión (cortes, probabilidad de incumplimiento, calibración) está en <a href="https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html" target="_blank" rel="noopener">Matemática del riesgo financiero, cap. 10</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Cómo escribe los tres colores una pasarela del mercado</h3></div><p>Abre la documentación pública de Stripe Radar (un ejemplo del mercado; no necesitas cuenta), las páginas sobre <a href="https://docs.stripe.com/radar/risk-evaluation" target="_blank" rel="noopener">evaluación de riesgo</a> y sobre <a href="https://docs.stripe.com/radar/rules" target="_blank" rel="noopener">reglas</a>.</p><ol class="steps"><li><span>En la primera, busca el rango de la puntuación de riesgo y desde qué valor se considera «elevado» y «alto».</span></li><li><span>En la segunda, busca una regla que pida 3-D Secure según el nivel de riesgo y el monto.</span></li><li><span>Compara su semáforo con el de Centinela: ¿qué canal o qué dato le falta?</span></li></ol><p><b>Qué observar:</b> a diciembre de 2026 la puntuación iba de 0 a 99, con riesgo elevado desde 65 y alto desde 75; las reglas combinan nivel de riesgo y monto para pedir 3-D Secure o bloquear. La estructura es la de la matriz, con otros números: cada plataforma tiene su escala y su corte, así que un 700 de un sistema no se compara con un 70 de otro.</p></div><div class="ml"><b>En la práctica</b><p>Cuando una clienta reclama «me rechazaron», la pregunta no es «¿por qué el banco es desconfiado?», sino «¿qué decisión, con qué puntuación, qué razones y qué versión de reglas?». Con eso, atención responde en minutos y el equipo de fraude sabe si hay que ajustar algo.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Entre aprobar y rechazar hay un tercer camino: retar, que traslada la duda a una prueba más y cuesta menos que el error.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué distingue a «retar» de «revisar después»?</summary><p>Retar detiene la operación hasta que la persona pruebe quién es; revisar la deja pasar y crea una alerta para una analista.</p></details><details><summary>¿Por qué el televisor de 712 se retó y una compra con chip de 712 se habría aprobado?</summary><p>Porque con chip no se reta y el corte de rechazo es 900: la tarjeta en la mano ya es una prueba.</p></details><details><summary>¿Por qué Banco Ejemplo responde <code>05</code> y no <code>59</code>?</summary><p>Para no revelar la sospecha al comercio ni darle pistas al atacante; la explicación va por la app a la clienta.</p></details><details><summary>¿Qué gana la banda si el reto es un código por SMS y duplicó la SIM?</summary><p>Que el código le llega a ella: el SMS prueba que se tiene la línea, no que se es la clienta.</p></details><details><summary>¿Qué pasa si un comercio en línea no usa 3-D Secure y Centinela duda?</summary><p>No puede preguntar durante la autorización: si la puntuación cae en la franja de reto, rechaza con <code>05</code>, avisa y la clienta reintenta.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son el método 3DS y el flujo «sin fricción», y qué datos usan para no retar?<small>Pista: busca «EMV 3DS frictionless flow».</small></li><li>¿Cómo falsifica alguien una notificación de aprobación y qué es la «fatiga de notificaciones»?<small>Pista: busca «MFA fatigue push bombing».</small></li><li>¿Qué exige la norma de tu país sobre la autenticación de pagos en línea?<small>Pista: busca la circular del supervisor bancario sobre banca electrónica.</small></li><li>¿Por qué el SMS viaja sin cifrado de extremo a extremo?<small>Pista: busca «SS7 SMS interception».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/pasarelas-de-pago/08-3-d-secure.html" target="_blank" rel="noopener">Pasarelas de pago, cap. 8: 3-D Secure <small>el protocolo del reto en línea</small></a><a class="vid" href="https://aaramirez.github.io/banca-digital/04-autenticacion-fuerte.html" target="_blank" rel="noopener">Banca digital, cap. 4: autenticación fuerte <small>factores y sus engaños</small></a><a class="vid" href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B: autenticación y ciclo de vida de autenticadores (inglés) <small>guía oficial</small></a><a class="vid" href="https://docs.stripe.com/radar/rules" target="_blank" rel="noopener">Stripe Radar: reglas (inglés) <small>documentación de ejemplo</small></a><a class="vid" href="https://www.emvco.com/emv-technologies/3-d-secure/" target="_blank" rel="noopener">EMVCo: 3-D Secure (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,fmt}=window.Lab;
+  // muestra ilustrativa de 10 000 compras: 60 de la banda, con más fraude del que hay en la realidad
+  let s=2028;const az=()=>(s=(s*48271)%2147483647)/2147483647;
+  const hon=new Array(100).fill(0),ban=new Array(100).fill(0);
+  const pon=(arr,n,a,b,sesgo)=>{for(let i=0;i<n;i++)arr[Math.min(99,Math.floor((a+(b-a)*Math.pow(az(),sesgo))/10))]++;};
+  pon(hon,5200,0,200,1);pon(hon,2900,200,400,1);pon(hon,1500,400,600,1);pon(hon,300,600,850,2);pon(hon,40,850,1000,2);
+  pon(ban,9,0,600,0.7);pon(ban,15,600,850,1);pon(ban,36,850,1000,0.8);
+  let ver=false;
+  const rechazo={web:850,chip:900};  // cada canal guarda su corte
+  const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}).replace(/\./g,' ');
+  function pinta(cambio){
+    const web=$('#af07a-ca').value==='web';
+    $('#af07a-r').disabled=!web;
+    let r=+$('#af07a-r').value,k=+$('#af07a-k').value;
+    if(web&&r>k){ if(cambio==='r'){k=r;$('#af07a-k').value=k;} else {r=k;$('#af07a-r').value=r;} }
+    rechazo[web?'web':'chip']=k;
+    const corte=web?r:k;
+    const ab=+$('#af07a-a').value/100;
+    $('#af07a-r-o').textContent=web?String(r):'sin reto';$('#af07a-k-o').textContent=String(k);$('#af07a-a-o').textContent=$('#af07a-a').value+' %';
+    let cols='',v=0,am=0,ro=0,fv=0,fa=0,fr=0;
+    const max=Math.max(...hon.map((h,i)=>Math.sqrt(h+ban[i])));
+    for(let i=0;i<100;i++){
+      const p=i*10,n=hon[i]+ban[i];
+      let c;
+      if(p>=k){c='var(--warm)';ro+=n;fr+=ban[i];}
+      else if(p>=corte&&web){c='var(--c-fis)';am+=n;fa+=ban[i];}
+      else {c='var(--good)';v+=n;fv+=ban[i];}
+      cols+='<i style="height:'+(n?Math.max(2,100*Math.sqrt(n)/max):0)+'%;background:'+c+'"></i>';
+    }
+    $('#af07a-h').innerHTML=cols;
+    const pc=n=>fmt(n/100,1).replace('.',',')+' %';
+    let h='<span><b>Aprobar:</b> '+mil(v)+' ('+pc(v)+')</span><span><b>Retar:</b> '+mil(am)+' ('+pc(am)+')</span><span><b>Rechazar:</b> '+mil(ro)+' ('+pc(ro)+')</span>';
+    h+='<span>Retos abandonados: <b>'+mil(am*ab)+'</b> (ventas que no se completan)</span>';
+    if(ver)h+='<span class="warn">De las 60 compras de la banda: '+fv+' pasan en verde, '+fa+' se retan y '+fr+' se rechazan.</span><span>Clientas honestas: '+mil(am-fa)+' retadas y '+mil(ro-fr)+' rechazadas.</span>';
+    $('#af07a-s').innerHTML=h;
+  }
+  $('#af07a-v').addEventListener('click',()=>{ver=true;pinta();});
+  $('#af07a-r').addEventListener('input',()=>pinta('r'));
+  ['k','a'].forEach(x=>$('#af07a-'+x).addEventListener('input',()=>pinta('k')));
+  $('#af07a-ca').addEventListener('change',()=>{$('#af07a-k').value=rechazo[$('#af07a-ca').value];pinta('k');});
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const v=x=>$('#af07b-'+x).value;
+  let tl=[];
+  const m=(c,t)=>({c,t});
+  function reset(){tl=[];$('#af07b-l').innerHTML='';$('#af07b-b').innerHTML='';$('#af07b-r').innerHTML='<span>Compra de prueba: 640,00 en línea, puntuación 712. El reto todavía no salió.</span>';}
+  const pinta=()=>{$('#af07b-l').innerHTML=tl.map(s=>'<div class="af07b-m '+s.c+'">'+s.t+'</div>').join('');};
+  const boton=(a,t)=>'<button type="button" data-a="'+a+'">'+t+'</button>';
+  function enviar(){
+    reset();
+    const q=v('q'),c=v('c');
+    tl.push(m('tra','Centinela responde <b>retar</b>. El banco envía '+(c==='sms'?'un código de 6 dígitos al número de la clienta.':'una notificación a la app: «640,00 en Hogar Ejemplo, ¿fuiste tú?»')));
+    let acciones;
+    if(c==='sms'){
+      if(q==='pat'){tl.push(m('fis','Te llega el mensaje con el código a tu teléfono.'));acciones=boton('ok','Escribo el código')+boton('no','No compré nada: «no fui yo»')+boton('ido','Cierro la compra');}
+      else if(q==='rob'){tl.push(m('fis','El teléfono está bloqueado, pero la vista previa del mensaje se lee en la pantalla.'));acciones=boton('ok','Leo el código y lo escribo')+boton('ido','Me rindo');}
+      else if(q==='sim'){tl.push(m('fis','El mensaje llega a <b>tu</b> SIM duplicada: la clienta se quedó sin señal.'));acciones=boton('ok','Escribo el código')+boton('ido','Me rindo');}
+      else {tl.push(m('fis','El código va al teléfono de la clienta. Tú no lo ves.'));acciones=boton('pedir','La llamo y le pido el código haciéndome pasar por el banco')+boton('ido','Me rindo');}
+    } else {
+      if(q==='pat'){tl.push(m('fis','La notificación aparece en tu app, con monto y comercio.'));acciones=boton('ok','Apruebo con la huella')+boton('no','«No fui yo»')+boton('ido','No hago nada');}
+      else if(q==='rob'){tl.push(m('fis','El teléfono es el de la clienta, pero la app pide <b>su</b> huella o rostro.'));acciones=boton('huella','Intento aprobar')+boton('ido','Me rindo');}
+      else if(q==='sim'){tl.push(m('fis','La notificación va a la app instalada en el teléfono de la clienta, no a la línea. A tu teléfono no llega nada.'));acciones=boton('ido','Espero');}
+      else {tl.push(m('fis','La notificación la recibe la clienta en su app. Tú no ves nada.'));acciones=boton('pedir','La llamo para que la apruebe «por seguridad»')+boton('ido','Espero');}
+    }
+    pinta();$('#af07b-b').innerHTML=acciones;$('#af07b-r').innerHTML='<span class="warn">El reto está esperando. ¿Qué hace quien lo recibe?</span>';
+  }
+  function fin(a){
+    const q=v('q'),c=v('c');
+    let res,cls,por;
+    if(a==='ok'){
+      if(q==='pat'){res='Compra aprobada (00)';cls='ok';por=c==='app'?'La huella está ligada a tu teléfono: es la prueba más fuerte de las dos.':'Funciona, aunque el código por mensaje se puede interceptar o sacar con engaño.';}
+      else {res='La compra pasa: el fraude gana';cls='warn';por=q==='rob'?'Con el teléfono en la mano, el mensaje solo prueba que alguien tiene el aparato. Se evita ocultando las vistas previas, pero mejor con la app.':'Con la SIM duplicada, el código llega al ladrón. El mensaje prueba que tienes la línea, no que eres tú.';}
+    } else if(a==='no'){res='Rechazada, tarjeta bloqueada y caso abierto';cls='ok';por='La clienta avisa en un toque: es la mejor señal que puede recibir el motor, y una etiqueta inmediata.';}
+    else if(a==='huella'){res='El teléfono no reconoce la huella: no se autoriza';cls='ok';por='Robar el aparato no basta: la app exige algo que la banda no tiene.';}
+    else if(a==='pedir'){res='Depende de la clienta: puede entregar el código o aprobar';cls='warn';por='Ningún reto protege a quien es engañado para completarlo. El banco nunca pide códigos ni que apruebes nada por teléfono; el motor mira además si hay una llamada en curso (cap. 12).';}
+    else {res='Vence el plazo: no se autoriza';cls='ok';por=q==='pat'?'Si abandonas, el banco no pierde dinero, pero Hogar Ejemplo pierde la venta.':'Sin respuesta válida no hay compra. El motor puede contar el reto sin contestar como señal.';}
+    tl.push(m('enl','Resultado: <b>'+res+'</b>.'));pinta();$('#af07b-b').innerHTML='';
+    $('#af07b-r').innerHTML='<span class="'+cls+'">'+res+'.</span><span>'+por+'</span>';
+  }
+  $('#af07b-go').addEventListener('click',enviar);
+  $('#af07b-b').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fin(b.dataset.a);});
+  ['q','c'].forEach(x=>$('#af07b-'+x).addEventListener('change',reset));
+  reset();
+})();
+</script>
+</body>
+</html>

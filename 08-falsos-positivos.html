@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Falsos positivos · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="falsos-positivos">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 12</span><h1>Falsos positivos y su costo: dónde poner el umbral</h1><p class="lede">Lunes por la mañana. En el tablero de junio hay dos columnas que tiran en sentido contrario: el fraude que pasó y las clientas honestas que Centinela frenó. Maritza pide una sola cosa: ponerle precio a cada error.</p><p class="descargas"><a href="08-falsos-positivos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes 3 de julio de 2028, 09:00. <b>Maritza Colmenares</b>, gerenta de prevención de fraude, y <b>Odalys Montiel</b>, analista del turno de día, miran el tablero de junio. Centinela miró <b>2,1 millones</b> de compras sin tarjeta presente. Detuvo tres de cada cuatro intentos de fraude. También rechazó compras de gente honesta.</p><p>Odalys dice: «Podemos detener más fraude bajando el corte». Maritza responde: «¿Y cuántas clientas más vamos a molestar? Dime las dos cosas en la misma moneda». Sin un precio para cada error, la discusión no tiene fin.</p></div></section>
+<section><h2>La analogía de la alarma de la casa que suena con el gato</h2><div class="analogia"><b>Imagínalo así</b><p>Instalas una alarma muy sensible. El ladrón no pasa, pero el gato tampoco: suena tres veces por noche, los vecinos se quejan y al mes la apagas. Ahora no detecta nada. Si la haces poco sensible, el gato duerme en paz y el ladrón también entra. Ningún ajuste es perfecto; el bueno es el que menos cuesta, contando las dos molestias.</p></div><div class="prose"><p>En un motor antifraude, el «ajuste de sensibilidad» es el <b>umbral</b> (<i>threshold</i>): la puntuación a partir de la cual se actúa. Subirlo o bajarlo cambia cuántos fraudes pasan y cuántas personas honestas se frenan. No existe el umbral que haga las dos cosas en cero.</p></div></section>
+<section><h2>Los cuatro resultados: fraude detenido, fraude escapado, falsa alarma y operación sana aprobada</h2><div class="prose"><p>Toda operación cae en una de cuatro casillas, según dos preguntas: ¿era fraude? y ¿la frenó el motor?</p></div><figure class="fig fig-comparacion" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 620 250" role="img" aria-label="Los cuatro resultados de una decisión: según si la operación era fraude o honesta y si el motor la frenó o la dejó pasar: fraude detenido, fraude escapado, falsa alarma y operación sana aprobada.">
+<text x="280" y="22" text-anchor="middle" class="t t-b" style="font-size:12px">El motor la frenó</text>
+<text x="490" y="22" text-anchor="middle" class="t t-b" style="font-size:12px">El motor la dejó pasar</text>
+<text x="14" y="84" text-anchor="start" class="t t-b" style="font-size:12px">Era</text>
+<text x="14" y="100" text-anchor="start" class="t t-b" style="font-size:12px">fraude</text>
+<text x="14" y="184" text-anchor="start" class="t t-b" style="font-size:12px">Era</text>
+<text x="14" y="200" text-anchor="start" class="t t-b" style="font-size:12px">honesta</text>
+<rect x="180" y="36" width="200" height="92" rx="8" class="c-enl"/>
+<text x="280.0" y="70.2" text-anchor="middle" class="t t-b" style="font-size:12px">Fraude detenido</text>
+<text x="280.0" y="86.2" text-anchor="middle" class="t" style="font-size:12px">verdadero positivo</text>
+<text x="280.0" y="102.2" text-anchor="middle" class="t" style="font-size:12px">se salva el dinero</text>
+<rect x="390" y="36" width="200" height="92" rx="8" class="c-apl"/>
+<text x="490.0" y="70.2" text-anchor="middle" class="t t-b" style="font-size:12px">Fraude escapado</text>
+<text x="490.0" y="86.2" text-anchor="middle" class="t" style="font-size:12px">falso negativo</text>
+<text x="490.0" y="102.2" text-anchor="middle" class="t" style="font-size:12px">el banco paga la pérdida</text>
+<rect x="180" y="136" width="200" height="92" rx="8" class="c-fis"/>
+<text x="280.0" y="170.2" text-anchor="middle" class="t t-b" style="font-size:12px">Falsa alarma</text>
+<text x="280.0" y="186.2" text-anchor="middle" class="t" style="font-size:12px">falso positivo</text>
+<text x="280.0" y="202.2" text-anchor="middle" class="t" style="font-size:12px">clienta molesta, venta caída</text>
+<rect x="390" y="136" width="200" height="92" rx="8" class="caja"/>
+<text x="490.0" y="170.2" text-anchor="middle" class="t t-b" style="font-size:12px">Sana aprobada</text>
+<text x="490.0" y="186.2" text-anchor="middle" class="t" style="font-size:12px">verdadero negativo</text>
+<text x="490.0" y="202.2" text-anchor="middle" class="t" style="font-size:12px">nadie se entera</text>
+</svg></div><figcaption><b>Los cuatro resultados.</b> Arriba, lo que hizo el motor; a la izquierda, lo que era. Las dos casillas «de error» son el fraude escapado y la falsa alarma. Las otras dos son aciertos, y la mayor de todas, con diferencia, es la de la operación sana aprobada.</figcaption></figure><div class="prose"><p>Los nombres que verás en inglés y en español: <b>verdadero positivo</b> (<i>true positive</i>, fraude detenido), <b>falso negativo</b> (<i>false negative</i>, fraude que se escapa), <b>falso positivo</b> (<i>false positive</i>, honesta frenada: la <b>falsa alarma</b>) y <b>verdadero negativo</b> (<i>true negative</i>, honesta aprobada). La palabra «positivo» quiere decir «el motor dio la alarma», no que sea algo bueno.</p><p>En este capítulo, <b>frenar</b> una operación honesta es <b>rechazarla</b>; los retos se cuentan aparte.</p><p>Las puntuaciones de unas y otras se parecen: la mayoría de las honestas saca muy poco, la mayoría de los fraudes saca mucho, pero hay un tramo en el que se mezclan. El corte no puede separarlas del todo.</p></div><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 270" role="img" aria-label="Dos montañas de operaciones según su puntuación: la de las honestas, muy alta y a la izquierda, y la de los fraudes, baja y a la derecha, que se solapan. El corte vertical separa lo que se frena: lo que queda a su derecha de la montaña honesta son falsas alarmas y lo que queda a su izquierda de la montaña del fraude son fraudes que escapan.">
+<defs><marker id="af08-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af08-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M30 220 C70 220 90 40 160 40 C230 40 250 180 330 200 C390 214 430 218 590 219 L590 220 Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<path d="M230 220 C300 218 340 200 390 168 C420 148 450 124 490 130 C540 138 550 212 590 220 Z" style="fill:var(--warm-soft);fill-opacity:.8;stroke:var(--warm);stroke-width:1.6"/>
+<clipPath id="af08-2-cola"><rect x="360" y="36" width="232" height="186"/></clipPath>
+<path d="M30 220 C70 220 90 40 160 40 C230 40 250 180 330 200 C390 214 430 218 590 219 L590 220 Z" clip-path="url(#af08-2-cola)" style="fill:var(--good);stroke:var(--good);stroke-width:1.6"/>
+<line x1="30" y1="220" x2="590" y2="220" class="ln"/>
+<line x1="360" y1="36" x2="360" y2="232" class="ln" style="stroke-width:2.4"/>
+<text x="360" y="26" text-anchor="middle" class="t t-b" style="font-size:12px">corte</text>
+<text x="160" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">honestas (muchísimas)</text>
+<text x="510" y="112" text-anchor="middle" class="t t-b" style="font-size:12px">fraudes (pocos)</text>
+<text x="170" y="250" text-anchor="middle" class="t t-m" style="font-size:12px">← se aprueba</text>
+<text x="500" y="250" text-anchor="middle" class="t t-m" style="font-size:12px">se frena →</text>
+<text x="345" y="120" text-anchor="end" class="t" style="font-size:11.5px">fraude que</text>
+<text x="345" y="134" text-anchor="end" class="t" style="font-size:11.5px">se escapa</text>
+<path d="M350 140 L350 182" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af08-2-warm)"/>
+<text x="440" y="76" text-anchor="middle" class="t" style="font-size:11.5px">falsas alarmas: la cola</text>
+<text x="440" y="90" text-anchor="middle" class="t" style="font-size:11.5px">honesta a la derecha</text>
+<path d="M400 98 L374 204" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af08-2-fis)"/>
+</svg></div><figcaption><b>Dos montañas que se solapan.</b> La montaña verde son las honestas y la roja, los fraudes (dibujada más alta de lo que es: en la realidad es diminuta). Todo lo que queda a la derecha del corte se frena. La cola verde a la derecha son las falsas alarmas; la parte roja a la izquierda, el fraude que se escapa.</figcaption></figure></section>
+<section><h2>Las métricas del negocio: tasa de detección, falsos positivos por fraude y pérdida en puntos básicos</h2><div class="prose"><p>Tres cifras resumen el tablero:</p><ul><li><b>Tasa de detección</b> (<i>detection rate</i>): de cada 100 fraudes, cuántos se detienen. En junio: 3 000 intentos, se detienen 2 275: <b>75,8 %</b>.</li><li><b>Falsos positivos por fraude</b> (<i>false positive ratio</i>): cuántas honestas rechaza el motor por cada fraude que detiene. En junio: 1 580 / 2 275 = <b>0,69</b>.</li><li><b>Pérdida en puntos básicos</b> (<i>basis points</i>, <b>pb</b>, centésimas de punto porcentual: 1 pb es 0,01 %): el dinero perdido por fraude dividido por el volumen. En junio: 85 550 sobre 84,0 millones (2,1 millones de compras a 40 de promedio) = <b>10,2 pb</b>.</li></ul><p>En todo 2027, las tarjetas de Banco Ejemplo perdieron <b>2,2 pb</b> contando todo (1,392 millones sobre 6 360 millones). La compra no presente pierde mucho más que el promedio: es donde se concentra el fraude.</p><p>Ojo con las definiciones: distintos equipos llaman «falso positivo» a cosas distintas (rechazadas, retadas o alertadas). Antes de comparar dos cifras, pregunta qué cuenta cada una. Las métricas de clasificación (<b>precisión</b>, <i>precision</i>; <b>exhaustividad</b>, <i>recall</i>; curva <b>ROC</b>, <i>Receiver Operating Characteristic</i>, característica operativa del receptor) a fondo están en <a href="https://aaramirez.github.io/aprendizaje-estadistico/05-metricas.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 5</a>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como medir una panadería solo por el pan que no se quemó: puedes llegar a cero quemados no horneando nada. Cualquier métrica sola se puede «ganar» haciendo trampa; por eso se leen juntas.</p></div></section>
+<section><h2>El costo de una falsa alarma: la compra perdida, la llamada y la clienta que cambia de tarjeta</h2><div class="prose"><p>Maritza y Odalys acuerdan los precios de junio (cifras simuladas):</p><div class="tbl"><table><thead><tr><th>Error</th><th>Costo medio</th><th>Qué incluye</th></tr></thead><tbody><tr><td>Fraude no presente que se escapa</td><td><b>118,00</b></td><td>el dinero perdido tras intentar recuperarlo</td></tr><tr><td>Falsa alarma rechazada</td><td><b>9,00</b></td><td>la llamada al centro de contacto (2,00), el margen de la venta perdida y el riesgo de que la clienta deje de usar la tarjeta</td></tr><tr><td>Un reto (a quien sea)</td><td><b>0,40</b></td><td>incluye que el 6 % se abandona</td></tr></tbody></table></div><p>El segundo número es el más difícil de fijar, porque casi nada de él aparece en una factura. ¿Cuánto vale una clienta que, frenada en la caja, guarda la tarjeta y paga con la de otro banco? Nadie lo sabe con exactitud; se estima, se anota el supuesto y se revisa. Un precio aproximado y escrito es mucho mejor que no tener ninguno.</p><p>Otra suposición que hay que declarar: no todo fraude retado se detiene. En la simulación, <b>10 de cada 100</b> logran pasar (engaño, SIM duplicada).</p></div></section>
+<section><h2>El umbral óptimo: sumar pérdidas y molestias y buscar el mínimo</h2><div class="prose"><p>Con precios, la discusión se vuelve una suma:</p><blockquote><p>costo del mes = fraudes que escapan × 118,00 + honestas rechazadas × 9,00 + retos × 0,40</p></blockquote><p>Cada corte mueve los sumandos a su manera. Al subir el de reto, crece el fraude que escapa y bajan los retos. Al subir el de rechazo, bajan las falsas alarmas, pero suben los retos (lo que ya no se rechaza pasa a retarse) y un poco el fraude que logra pasar el reto. Como unos costos suben mientras otros bajan, la suma frente al corte de reto tiene forma de U, y su fondo es el que menos cuesta.</p></div><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 620 290" role="img" aria-label="Curva de costo del umbral: al subir el corte, el costo del fraude que escapa sube y el costo de molestar a clientas honestas baja. La suma de ambos tiene forma de U y su punto más bajo es el mejor corte. El dibujo es un esquema sin cifras.">
+<line x1="60" y1="240" x2="590" y2="240" class="ln"/>
+<line x1="60" y1="240" x2="60" y2="20" class="ln"/>
+<text x="325" y="270" text-anchor="middle" class="t t-m" style="font-size:12px">corte del motor: de estricto a permisivo →</text>
+<text x="24" y="130" text-anchor="middle" class="t t-m" style="font-size:12px" transform="rotate(-90 24 130)">costo del mes →</text>
+<path d="M70 228 C220 224 380 196 580 62" style="fill:none;stroke:var(--warm);stroke-width:2.4"/>
+<path d="M70 56 C130 172 240 212 580 230" style="fill:none;stroke:var(--c-fis);stroke-width:2.4"/>
+<path d="M70 44 C130 150 230 180 310 168 C400 153 490 108 580 36" style="fill:none;stroke:var(--accent);stroke-width:3"/>
+<text x="520" y="56" text-anchor="middle" class="t t-b" style="font-size:12px">suma</text>
+<text x="520" y="120" text-anchor="middle" class="t" style="font-size:11.5px">fraude que escapa</text>
+<text x="470" y="215" text-anchor="middle" class="t" style="font-size:11.5px">molestia a honestas</text>
+<line x1="296" y1="170" x2="296" y2="240" class="ln ln-d"/>
+<text x="296" y="150" text-anchor="middle" class="t t-b" style="font-size:12px">mínimo de la suma</text>
+</svg></div><figcaption><b>La curva del costo.</b> La línea roja es lo que cuesta el fraude que escapa al volverse más permisivo el corte; la amarilla, lo que cuesta la molestia; la azul gruesa, la suma. Es un esquema sin cifras: las tuyas salen del laboratorio.</figcaption></figure><div class="prose"><p>Ahora busca tú el mínimo, con los dos cortes de la matriz del <a href="07-la-decision.html">cap. 7</a> (arrancan en 600 y 850).</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Umbral con precio: mueve los cortes y busca el costo más bajo</h3></div><p class="hint">Cambia los precios si quieres. Cada vez que mueves un corte dejas un punto en la gráfica. Antes de ver la curva completa, apunta dónde crees que está el mínimo.</p><style>
+[id="08-lab-1"] .af08a-n{display:flex;flex-wrap:wrap;gap:12px}
+[id="08-lab-1"] .af08a-n label{display:grid;gap:3px;font:500 .82rem var(--f-display)}
+[id="08-lab-1"] input[type=number]{width:8rem;font:600 1rem var(--f-mono);padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="08-lab-1"] svg{width:100%;height:auto;display:block}
+[id="08-lab-1"] svg text{fill:var(--muted);font:11px var(--f-mono)}
+</style>
+<div class="af08a-n">
+<label>Fraude que se escapa<input type="number" id="af08a-p" min="0" step="1" value="118"></label>
+<label>Falsa alarma rechazada<input type="number" id="af08a-f" min="0" step="1" value="9"></label>
+<label>Reto a una clienta honesta o no<input type="number" id="af08a-q" min="0" step="0.1" value="0.4"></label>
+</div>
+<div class="ctls">
+<label class="ctl">Retar desde<output id="af08a-r-o"></output><input type="range" id="af08a-r" min="300" max="1000" step="10" value="600"></label>
+<label class="ctl">Rechazar desde<output id="af08a-k-o"></output><input type="range" id="af08a-k" min="300" max="1000" step="10" value="850"></label>
+</div>
+<div class="btns"><button type="button" id="af08a-ver" disabled>Ver la curva completa y el mínimo</button></div>
+<div id="af08a-g" aria-hidden="true"></div>
+<p class="hint" id="af08a-h">La gráfica empieza vacía: cada vez que mueves un corte, dejas un punto. La gráfica solo muestra los puntos del «rechazar desde» actual: si lo mueves, los demás se ocultan hasta que vuelvas a ese valor. Explora y busca el costo más bajo.</p>
+<div class="readout" id="af08a-s" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Busca el mínimo con un programa</h3></div><p>Vas a recalcular el mes de junio y a probar todas las parejas de cortes. En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af08_umbral.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Umbral con precio: junio de 2028, tarjeta no presente de Banco Ejemplo (simulado).</span>
+<span class="ln">OPERACIONES = 2_100_000</span>
+<span class="ln">MONTO_MEDIO = 40          # dólares por operación, para pasar a puntos básicos</span>
+<span class="ln">PASA_EL_RETO = 0.10       # de cada 100 fraudes retados, 10 logran pasar</span>
+<span class="ln"></span>
+<span class="ln"># Cuántas operaciones tienen puntuación igual o mayor que cada corte</span>
+<span class="ln">CORTES = [0, 200, 400, 520, 600, 640, 700, 780, 850, 880, 920, 1000]</span>
+<span class="ln">HONESTAS = [2_097_000, 997_000, 437_000, 221_780, 81_780, 41_780,</span>
+<span class="ln">            17_780, 5_780, 1_580, 680, 320, 0]</span>
+<span class="ln">FRAUDES = [3000, 2900, 2740, 2560, 2384, 2284, 2074, 1714, 1294, 1084, 724, 0]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def desde(tabla, corte):</span>
+<span class="ln">    """Operaciones con puntuación &gt;= corte (reparto parejo dentro de cada tramo)."""</span>
+<span class="ln">    for i in range(len(CORTES) - 1):</span>
+<span class="ln">        a, b = CORTES[i], CORTES[i + 1]</span>
+<span class="ln">        if a &lt;= corte &lt;= b:</span>
+<span class="ln">            return tabla[i] - (tabla[i] - tabla[i + 1]) * (corte - a) // (b - a)</span>
+<span class="ln">    return 0</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def medir(reto, rechazo, perdida=118.00, falsa=9.00, costo_reto=0.40):</span>
+<span class="ln">    f_rechazados = desde(FRAUDES, rechazo)</span>
+<span class="ln">    f_retados = desde(FRAUDES, reto) - f_rechazados</span>
+<span class="ln">    h_rechazadas = desde(HONESTAS, rechazo)</span>
+<span class="ln">    h_retadas = desde(HONESTAS, reto) - h_rechazadas</span>
+<span class="ln">    escapan = 3000 - desde(FRAUDES, reto) + PASA_EL_RETO * f_retados</span>
+<span class="ln">    detenidos = 3000 - escapan</span>
+<span class="ln">    costo_fraude = escapan * perdida</span>
+<span class="ln">    costo_falsas = h_rechazadas * falsa</span>
+<span class="ln">    costo_retos = (h_retadas + f_retados) * costo_reto</span>
+<span class="ln">    return {</span>
+<span class="ln">        "escapan": escapan,</span>
+<span class="ln">        "deteccion": detenidos / 3000,</span>
+<span class="ln">        "rechazadas": h_rechazadas,</span>
+<span class="ln">        "retadas": h_retadas,</span>
+<span class="ln">        "falsas_por_fraude": h_rechazadas / detenidos if detenidos else None,</span>
+<span class="ln">        "puntos_basicos": costo_fraude / (OPERACIONES * MONTO_MEDIO) * 10_000,</span>
+<span class="ln">        "costo_fraude": costo_fraude,</span>
+<span class="ln">        "costo_falsas": costo_falsas,</span>
+<span class="ln">        "costo_retos": costo_retos,</span>
+<span class="ln">        "total": costo_fraude + costo_falsas + costo_retos,</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def miles(x):</span>
+<span class="ln">    return f"{x:,.0f}".replace(",", " ")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def informe(nombre, reto, rechazo, **costos):</span>
+<span class="ln">    m = medir(reto, rechazo, **costos)</span>
+<span class="ln">    print(f"{nombre}: retar desde {reto}, rechazar desde {rechazo}")</span>
+<span class="ln">    print(f"  detección {m['deteccion']:.1%}  fraudes que escapan {miles(m['escapan'])}"</span>
+<span class="ln">          f"  ({m['puntos_basicos']:.1f} puntos básicos)")</span>
+<span class="ln">    print(f"  honestas rechazadas {miles(m['rechazadas'])} "</span>
+<span class="ln">          f"({m['falsas_por_fraude']:.2f} por fraude detenido)"</span>
+<span class="ln">          f"  retadas {miles(m['retadas'])}")</span>
+<span class="ln">    print(f"  costo: fraude {miles(m['costo_fraude'])} + falsas alarmas "</span>
+<span class="ln">          f"{miles(m['costo_falsas'])} + retos {miles(m['costo_retos'])}"</span>
+<span class="ln">          f" = {miles(m['total'])}")</span>
+<span class="ln">    return m</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def mejor(**costos):</span>
+<span class="ln">    pares = ((r, k) for r in range(300, 1001, 10) for k in range(r, 1001, 10))</span>
+<span class="ln">    return min(pares, key=lambda p: medir(*p, **costos)["total"])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">vieja = informe("Matriz vieja", 600, 850)</span>
+<span class="ln">reto, rechazo = mejor()</span>
+<span class="ln">nueva = informe("Mínimo de la búsqueda", reto, rechazo)</span>
+<span class="ln">print(f"Ahorro del mes: {miles(vieja['total'] - nueva['total'])}")</span>
+<span class="ln"></span>
+<span class="ln">for texto, costos in [("falsa alarma a 30,00", {"falsa": 30.0}),</span>
+<span class="ln">                      ("fraude medio de 300,00", {"perdida": 300.0}),</span>
+<span class="ln">                      ("reto a 2,00", {"costo_reto": 2.0})]:</span>
+<span class="ln">    r, k = mejor(**costos)</span>
+<span class="ln">    print(f"Con {texto}: el mínimo está en retar {r}, rechazar {k}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 78 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af08_umbral.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara el mínimo con el que hallaste en el laboratorio.</span></li><li><span>Cambia <code>PASA_EL_RETO</code> a 0.30 (el reto protege peor) y mira qué se mueve.</span></li></ol><p><b>Qué observar:</b> la matriz vieja detiene el 75,8 % y cuesta 132 286 al mes. El mínimo de la búsqueda está en retar desde 640 y rechazar desde 880: detiene menos (72,1 %) y cuesta <b>121 688</b>, un ahorro de 10 598. Con la falsa alarma a 30,00 el mínimo manda no rechazar nunca (rechazar desde 1 000) y retar; con el fraude a 300,00 vuelve a retar desde 600; con el reto a 2,00, desde 700. El umbral no es del modelo: es de los precios. Con <code>PASA_EL_RETO</code> en 0.30, en cambio, los cortes del mínimo no se mueven, pero la detección cae a 64,1 % y el costo sube a 150 008: un reto débil se paga.</p></div><div class="prose"><p>El mínimo, con los precios de junio, está en <b>retar desde 640 y rechazar desde 880</b>. El lunes 3-7-2028 la matriz cambia a: aprobar por debajo de <b>640</b>, retar de <b>640 a 879</b> y rechazar desde <b>880</b>.</p><div class="tbl"><table><thead><tr><th></th><th>Matriz vieja (600 / 850)</th><th>Matriz nueva (640 / 880)</th></tr></thead><tbody><tr><td>Detección</td><td>75,8 %</td><td>72,1 %</td></tr><tr><td>Fraudes que escapan</td><td>725</td><td>836</td></tr><tr><td>Pérdida</td><td>10,2 pb</td><td>11,7 pb</td></tr><tr><td>Honestas rechazadas</td><td>1 580</td><td>680</td></tr><tr><td>Rechazos falsos por fraude detenido</td><td>0,69</td><td>0,31</td></tr><tr><td>Honestas retadas</td><td>80 200</td><td>41 100</td></tr><tr><td>Fraude + falsas alarmas + retos</td><td>85 550 + 14 220 + 32 516</td><td>98 648 + 6 120 + 16 920</td></tr><tr><td><b>Costo total del mes</b></td><td><b>132 286</b></td><td><b>121 688</b></td></tr></tbody></table></div><p>Parece contradictorio: <b>se detiene menos fraude y se gana dinero</b>. Se pierden 13 098 más por fraude y se ahorran 8 100 en rechazos y 15 596 en retos. Puedes comprobarlo tramo por tramo. Entre 600 y 640 había 100 fraudes y 40 000 honestas retadas: esos retos costaban 16 040 y evitaban 90 fraudes (10 620). No valían la pena. Entre 850 y 880, pasar de rechazar a retar libera a 900 honestas (ahorro 7 740) y cuesta 2 562 en fraude y retos.</p><p>Además, en junio la puntuación ya no estaba <b>calibrada</b> (<i>calibration</i>: que cada puntaje corresponda a la frecuencia real de fraude) como al entrenar <code>TNP-2028</code>. En el <a href="06-modelos-y-puntuacion.html">cap. 6</a>, 600 puntos eran 1 fraude por cada 50 legítimas; aquí, entre 600 y 640 había 1 por cada 400, aproximadamente. Esa <b>deriva</b> (<i>drift</i>) es otra razón para subir el corte, y la versión 2 del modelo, en el <a href="10-ajustar-sin-romper.html">cap. 10</a>, se recalibra.</p><p>Fíjate en lo que no dice la tabla: el precio de 9,00 y de 118,00 son estimaciones. Si cambian, el mínimo se mueve, así que el cambio se anuncia con sus supuestos y se vuelve a calcular cada trimestre.</p></div></section>
+<section><h2>Medir por valor y no por cantidad: no es lo mismo frenar un café que un televisor</h2><div class="prose"><p>Un fraude no es igual a otro: unos son de pocos dólares y otros de cientos. Antes de seguir leyendo, haz tu apuesta.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Café o televisor: el mismo umbral, medido de dos formas</h3></div><p class="hint">Apuesta cuál de las dos medidas saldrá más alta y mueve el corte.</p><style>
+[id="08-lab-2"] .af08b-f{display:grid;grid-template-columns:minmax(0,11rem) 1fr auto;gap:8px;align-items:center;font:500 .82rem var(--f-display)}
+[id="08-lab-2"] .af08b-t{height:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+[id="08-lab-2"] .af08b-t i{display:block;height:100%}
+[id="08-lab-2"] .af08b-f b{font-family:var(--f-mono);font-weight:600}
+[id="08-lab-2"] .af08b-l{display:grid;gap:8px}
+[id="08-lab-2"] label.af08b-c{font:500 .86rem var(--f-display)}
+@media(max-width:480px){[id="08-lab-2"] .af08b-f{grid-template-columns:1fr auto}[id="08-lab-2"] .af08b-t{grid-column:1/-1;order:3}}
+</style>
+<p class="hint">Muestra ilustrativa: 100 000 compras honestas y 1 000 fraudes. Son de tres tamaños: cafés (6,00 en promedio), compras medias (90,00) y televisores (520,00). Antes de simular, apuesta: con un corte de 700, ¿qué detección saldrá más alta?</p>
+<div class="btns" id="af08b-ap"><button type="button" data-a="n">La medida por cantidad</button><button type="button" data-a="v">La medida por monto</button><button type="button" data-a="i">Saldrán iguales</button></div>
+<div class="ctls">
+<label class="ctl">Frenar desde (puntuación)<output id="af08b-t-o"></output><input type="range" id="af08b-t" min="0" max="1000" step="10" value="700"></label>
+</div>
+<label class="af08b-c"><input type="checkbox" id="af08b-tv"> Usar un corte más bajo (100 menos) solo para los televisores</label>
+<div class="af08b-l" id="af08b-v" aria-live="polite"></div>
+<div class="readout texto" id="af08b-r" aria-live="polite"><span>Apuesta primero: el resultado aparece al elegir.</span></div></div><div class="prose"><p>Un motor que detiene 20 cafés de 5,00 y deja pasar un televisor de 600,00 parece excelente si cuentas operaciones y muy malo si cuentas dinero.</p></div><figure class="fig fig-comparacion" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 620 250" role="img" aria-label="Medir por cantidad o por monto: veinte cafés de 5,00 y un televisor de 600,00. Si el motor detiene los veinte cafés y deja pasar el televisor, detiene el 95 por ciento de los fraudes por cantidad pero solo el 14 por ciento del dinero.">
+<text x="20" y="20" text-anchor="start" class="t t-b" style="font-size:12px">20 compras fraudulentas de 5,00 (100,00)</text>
+<rect x="20" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="49" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="78" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="107" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="136" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="165" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="194" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="223" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="252" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="281" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="310" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="339" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="368" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="397" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="426" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="455" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="484" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="513" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="542" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<rect x="571" y="32" width="22" height="22" rx="5" class="c-enl"/>
+<text x="20" y="92" text-anchor="start" class="t t-b" style="font-size:12px">1 televisor fraudulento de 600,00</text>
+<rect x="20" y="104" width="134" height="46" rx="8" class="c-apl"/>
+<text x="87" y="132" text-anchor="middle" class="t t-b" style="font-size:13px">600,00</text>
+<text x="170" y="132" text-anchor="start" class="t" style="font-size:12px">← este se escapa</text>
+<rect x="20" y="172" width="280" height="62" rx="8" class="c-enl"/>
+<text x="160.0" y="199.1" text-anchor="middle" class="t t-b" style="font-size:12.5px">Por cantidad</text>
+<text x="160.0" y="215.6" text-anchor="middle" class="t" style="font-size:12.5px">20 de 21 detenidos: 95 %</text>
+<rect x="320" y="172" width="280" height="62" rx="8" class="c-apl"/>
+<text x="460.0" y="199.1" text-anchor="middle" class="t t-b" style="font-size:12.5px">Por monto</text>
+<text x="460.0" y="215.6" text-anchor="middle" class="t" style="font-size:12.5px">100 de 700 detenidos: 14 %</text>
+</svg></div><figcaption><b>Cantidad contra monto.</b> Cada cuadrado pequeño es un fraude de 5,00; el rectángulo grande, uno de 600,00. La misma decisión da 95 % de detección por cantidad y 14 % por monto.</figcaption></figure><div class="prose"><p>Los fraudes pequeños suelen ser <b>pruebas de tarjeta</b> (<i>card testing</i>, ver <a href="https://aaramirez.github.io/pasarelas-de-pago/08-3-d-secure.html" target="_blank" rel="noopener">Pasarelas, cap. 8</a>): fáciles de reconocer y baratos. Los grandes se disfrazan mejor. Además, si la puntuación es aproximadamente una probabilidad, el criterio natural es el <b>valor esperado</b> (<i>expected value</i>, el promedio ponderado por la probabilidad): actuar cuando probabilidad × monto supera lo que cuesta molestar. Con 0,1 de probabilidad, 5,00 en juego son 0,50; 600,00 en juego son 60,00. Misma puntuación, decisiones distintas.</p></div></section>
+<section><h2>El tablero del motor: qué mira cada mañana el equipo de fraude</h2><div class="prose"><p>Un <b>tablero</b> (<i>dashboard</i>) es la pantalla con las cifras que se miran a diario. El de Centinela junta negocio y máquina:</p><ul><li><b>Negocio</b>: detección, rechazos falsos por fraude, pérdida en pb, retos y abandono, llamadas de clientes frenados.</li><li><b>Máquina</b>: el tiempo de respuesta en el <b>percentil 99</b> (<b>p99</b>, el tiempo que solo 1 de cada 100 operaciones supera), los errores y cuántas veces entró el modo degradado.</li><li><b>Trabajo</b>: el tamaño de la cola de alertas y cuánto tardan en cerrarse (<a href="09-casos-y-analistas.html">cap. 9</a>).</li></ul></div><figure class="fig fig-esquema" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 620 280" role="img" aria-label="Tablero de junio de 2028, tarjeta no presente, con la matriz vieja: 2,1 millones de operaciones, detección de 75,8 por ciento, 725 fraudes escapados, 10,2 puntos básicos, 1 580 rechazos falsos, 80 200 retos a clientas honestas y un costo total de 132 286.">
+<text x="20" y="24" text-anchor="start" class="t t-b" style="font-size:13px">Junio de 2028 · tarjeta no presente · matriz 600 / 850</text>
+<rect x="14" y="44" width="142" height="82" rx="8" class="caja"/>
+<text x="85" y="68" text-anchor="middle" class="t t-m" style="font-size:11.5px">Operaciones</text>
+<text x="85" y="100" text-anchor="middle" class="t t-b" style="font-size:19px">2 100 000</text>
+<rect x="164" y="44" width="142" height="82" rx="8" class="c-red"/>
+<text x="235" y="68" text-anchor="middle" class="t t-m" style="font-size:11.5px">Detección</text>
+<text x="235" y="100" text-anchor="middle" class="t t-b" style="font-size:19px">75,8 %</text>
+<rect x="314" y="44" width="142" height="82" rx="8" class="caja"/>
+<text x="385" y="68" text-anchor="middle" class="t t-m" style="font-size:11.5px">Fraudes que escapan</text>
+<text x="385" y="100" text-anchor="middle" class="t t-b" style="font-size:19px">725</text>
+<rect x="464" y="44" width="142" height="82" rx="8" class="caja"/>
+<text x="535" y="68" text-anchor="middle" class="t t-m" style="font-size:11.5px">Pérdida</text>
+<text x="535" y="100" text-anchor="middle" class="t t-b" style="font-size:19px">10,2 pb</text>
+<rect x="14" y="140" width="142" height="82" rx="8" class="caja"/>
+<text x="85" y="164" text-anchor="middle" class="t t-m" style="font-size:11.5px">Rechazos falsos</text>
+<text x="85" y="196" text-anchor="middle" class="t t-b" style="font-size:19px">1 580</text>
+<rect x="164" y="140" width="142" height="82" rx="8" class="caja"/>
+<text x="235" y="164" text-anchor="middle" class="t t-m" style="font-size:11.5px">Retos a honestas</text>
+<text x="235" y="196" text-anchor="middle" class="t t-b" style="font-size:19px">80 200</text>
+<rect x="314" y="140" width="142" height="82" rx="8" class="c-red"/>
+<text x="385" y="164" text-anchor="middle" class="t t-m" style="font-size:11.5px">Costo del mes</text>
+<text x="385" y="196" text-anchor="middle" class="t t-b" style="font-size:19px">132 286</text>
+<rect x="464" y="140" width="142" height="82" rx="8" class="caja"/>
+<text x="535" y="164" text-anchor="middle" class="t t-m" style="font-size:11.5px">Falsos por fraude</text>
+<text x="535" y="196" text-anchor="middle" class="t t-b" style="font-size:19px">0,69</text>
+<text x="310" y="254" text-anchor="middle" class="t t-m" style="font-size:11.5px">Costo = pérdida por fraude 85 550 + rechazos falsos 14 220 + retos 32 516</text>
+</svg></div><figcaption><b>El tablero de junio.</b> Son las cifras con la matriz vieja, la que estuvo vigente ese mes. Lee de izquierda a derecha y de arriba abajo, y fíjate en que el costo total es la suma de las tres pérdidas.</figcaption></figure><div class="prose"><p>Dos cuidados. Primero, el fraude de junio no está completo el 3 de julio: muchos reclamos llegan semanas después (el 55 % en 30 días, <a href="06-modelos-y-puntuacion.html">cap. 6</a>), así que la cifra de fraude que escapa del último mes siempre sube. Segundo, un promedio esconde: hay que ver el tablero por canal, por categoría de comercio y por segmento de clientes.</p><p>La matemática de fijar cortes, con la <b>discriminación</b> (<i>discrimination</i>, cuánto separa el puntaje a fraudes y honestas) y la calibración de un puntaje, está en <a href="https://aaramirez.github.io/mate-riesgo-financiero/10-scoring-y-validacion.html" target="_blank" rel="noopener">Matemática del riesgo financiero, cap. 10</a>; el compromiso entre los dos tipos de error, en <a href="https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html" target="_blank" rel="noopener">Inferencia estadística, cap. 7</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee un informe público de fraude con ojos de tablero</h3></div><p>Abre el comunicado conjunto de la Autoridad Bancaria Europea (<b>EBA</b>, <i>European Banking Authority</i>) y el Banco Central Europeo (<b>BCE</b>, <i>European Central Bank</i>) sobre fraude en pagos, <a href="https://www.eba.europa.eu/publications-and-media/press-releases/joint-eba-ecb-report-payment-fraud-strong-authentication-remains-effective-fraudsters-are-adapting" target="_blank" rel="noopener">publicado el 15 de diciembre de 2025</a> (en inglés, sin registro).</p><ol class="steps"><li><span>Busca el fraude total de 2023 y 2024 y la tasa de fraude sobre el valor de las transacciones.</span></li><li><span>Busca cuánto se perdió en tarjetas en 2024.</span></li><li><span>Busca cuántas veces mayor era el fraude en tarjeta cuando el receptor estaba fuera del Espacio Económico Europeo (<b>EEE</b>, <i>European Economic Area</i>).</span></li><li><span>Convierte la tasa en puntos básicos.</span></li></ol><p><b>Qué observar:</b> el fraude total pasó de 3 500 a 4 200 millones de euros (2023 a 2024) y la tasa siguió cerca del 0,002 % del valor, que es 0,2 pb. Las tarjetas perdieron 1 329 millones en 2024, y el fraude fue 17 veces mayor con receptores fuera de la zona donde la <b>autenticación reforzada</b> (<b>SCA</b>, <i>Strong Customer Authentication</i>) es obligatoria. No compares el 0,2 pb con los 10,2 pb de Banco Ejemplo: el europeo incluye transferencias enormes, y el nuestro es solo tarjeta no presente.</p></div><div class="caso"><b>Un caso real</b><p>Un banco mediano de la región celebraba cada trimestre su «detección récord» sin medir los rechazos falsos. Cuando los sumó, descubrió que buena parte de las llamadas de clientes al centro de atención eran por compras frenadas. Desde entonces el tablero muestra las dos columnas juntas, con el mismo tamaño de letra.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Un umbral es una decisión de negocio: se elige sumando lo que cuesta el fraude y lo que cuesta molestar, no buscando cero alarmas.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es un falso positivo?</summary><p>Una operación honesta que el motor trata como fraude: la falsa alarma.</p></details><details><summary>Un motor detiene el 100 % del fraude. ¿Es necesariamente bueno?</summary><p>No: rechazando todo se llega a 100 %. Hay que ver cuántas honestas frena.</p></details><details><summary>¿Por qué la matriz nueva cuesta menos aunque detiene menos?</summary><p>Porque ahorra más en rechazos y retos (23 696) de lo que pierde en fraude (13 098).</p></details><details><summary>¿Cuántos puntos básicos son 85 550 perdidos sobre 84 millones?</summary><p>10,2 pb.</p></details><details><summary>¿Por qué hay que decir qué cuenta una cifra de «falsos positivos»?</summary><p>Porque unos cuentan rechazos, otros retos y otros alertas: no son comparables.</p></details><details><summary>¿Por qué la pérdida de junio sube después?</summary><p>Porque los reclamos de fraude siguen llegando durante semanas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la curva ROC y qué dice el área bajo ella?<small>Pista: busca «ROC AUC explicación».</small></li><li>¿Cómo se comprueba que una puntuación sigue calibrada y por qué importa para multiplicar probabilidad por monto?<small>Pista: busca «probability calibration reliability diagram».</small></li><li>¿Cómo estima un banco el valor de una clienta que deja de usar su tarjeta?<small>Pista: busca «customer lifetime value churn banca».</small></li><li>¿Cómo se mide en 3-D Secure el abandono de un reto?<small>Pista: busca «3DS challenge abandonment rate».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.eba.europa.eu/publications-and-media/press-releases/joint-eba-ecb-report-payment-fraud-strong-authentication-remains-effective-fraudsters-are-adapting" target="_blank" rel="noopener">EBA y BCE: informe de fraude en pagos (inglés) <small>comunicado oficial</small></a><a class="vid" href="https://scikit-learn.org/stable/modules/classification_threshold.html" target="_blank" rel="noopener">scikit-learn: ajustar el umbral según los costos (inglés) <small>documentación</small></a><a class="vid" href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html" target="_blank" rel="noopener">scikit-learn: un ejemplo con costos asimétricos (inglés) <small>tutorial</small></a><a class="vid" href="https://aaramirez.github.io/banca/23-deteccion-de-fraude.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 23: detección de fraude <small>el panorama</small></a><a class="vid" href="https://aaramirez.github.io/aprendizaje-estadistico/05-metricas.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 5: métricas <small>precisión, exhaustividad y ROC</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,fmt}=window.Lab;
+  const C=[0,200,400,520,600,640,700,780,850,880,920,1000];
+  const H=[2097000,997000,437000,221780,81780,41780,17780,5780,1580,680,320,0];
+  const F=[3000,2900,2740,2560,2384,2284,2074,1714,1294,1084,724,0];
+  const desde=(t,c)=>{for(let i=0;i<C.length-1;i++)if(C[i]<=c&&c<=C[i+1])return t[i]-Math.floor((t[i]-t[i+1])*(c-C[i])/(C[i+1]-C[i]));return 0;};
+  let vistos=new Map(),completa=false,movidas=0;
+  const val=id=>Math.max(0,+$('#af08a-'+id).value||0);
+  function medir(r,k){
+    const frech=desde(F,k),fret=desde(F,r)-frech,hrech=desde(H,k),hret=desde(H,r)-hrech;
+    const escapan=3000-desde(F,r)+0.1*fret,det=3000-escapan;
+    const cf=escapan*val('p'),cfa=hrech*val('f'),cr=(hret+fret)*val('q');
+    return {escapan,det,hrech,hret,cf,cfa,cr,tot:cf+cfa+cr};
+  }
+  const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}).replace(/\./g,' ');
+  const com=(n,d)=>fmt(n,d).replace('.',',');
+  function curva(k){
+    const pts=[];for(let r=300;r<=k;r+=10)pts.push([r,medir(r,k).tot]);return pts;
+  }
+  function minimo(){let b=null;for(let r=300;r<=1000;r+=10)for(let k=r;k<=1000;k+=10){const t=medir(r,k).tot;if(!b||t<b.t-1e-9)b={r,k,t};}return b;}
+  function grafica(k){
+    const W=600,Ht=250,L=72,B=28,T=8,R=22;
+    const pts=completa?curva(k):[...vistos.values()].filter(o=>o.k===k).map(o=>[o.r,o.tot]).sort((a,b)=>a[0]-b[0]);
+    let svg='<svg viewBox="0 0 '+W+' '+Ht+'">';
+    const ys=pts.map(p=>p[1]);
+    const lo=ys.length?Math.min(...ys)*0.9:0,hi=ys.length?Math.max(...ys)*1.05||1:1;
+    const x=r=>L+(W-L-R)*(r-300)/700,y=t=>T+(Ht-T-B)*(1-(t-lo)/((hi-lo)||1));
+    svg+='<path d="M'+L+' '+T+'V'+(Ht-B)+'H'+(W-10)+'" style="fill:none;stroke:var(--line)"/>';
+    for(let r=300;r<=1000;r+=100)svg+='<text x="'+x(r)+'" y="'+(Ht-10)+'" text-anchor="middle">'+r+'</text>';
+    if(ys.length){[lo,(lo+hi)/2,hi].forEach(t=>{svg+='<text x="'+(L-6)+'" y="'+(y(t)+4)+'" text-anchor="end">'+mil(t)+'</text>';});}
+    if(completa&&pts.length>1)svg+='<polyline points="'+pts.map(p=>x(p[0])+','+y(p[1])).join(' ')+'" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>';
+    else pts.forEach(p=>{svg+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="3.5" style="fill:var(--accent)"/>';});
+    const a=+$('#af08a-r').value;
+    if(movidas){svg+='<circle cx="'+x(a)+'" cy="'+y(medir(a,k).tot)+'" r="6" style="fill:none;stroke:var(--warm);stroke-width:2.5"/>';}
+    svg+='<text x="'+(W-10)+'" y="'+(T+10)+'" text-anchor="end">costo del mes según «retar desde» (rechazar en '+k+')</text></svg>';
+    $('#af08a-g').innerHTML=svg;
+  }
+  function pinta(cambio){
+    let r=+$('#af08a-r').value,k=+$('#af08a-k').value;
+    if(r>k){if(cambio==='r'){k=r;$('#af08a-k').value=k;}else{r=k;$('#af08a-r').value=r;}}
+    $('#af08a-r-o').textContent=r;$('#af08a-k-o').textContent=k;
+    const m=medir(r,k);
+    if(cambio==='r'||cambio==='k'){movidas++;vistos.set(r+'/'+k,{r,k,tot:m.tot});}
+    $('#af08a-ver').disabled=movidas<3;
+    grafica(k);
+    let h='<span>Detección: <b>'+com(100*m.det/3000,1)+' %</b> · escapan '+mil(m.escapan)+' fraudes</span>';
+    h+='<span>Rechazos falsos: '+mil(m.hrech)+' · por fraude detenido: '+(m.det>0.5?com(m.hrech/m.det,2):'—')+(m.det>0.5?'':' (no se detiene ningún fraude)')+'</span>';
+    h+='<span>Retos a honestas: '+mil(m.hret)+'</span>';
+    h+='<span>Costo: fraude '+mil(m.cf)+' + falsas alarmas '+mil(m.cfa)+' + retos '+mil(m.cr)+'</span><span class="big">Total del mes: '+mil(m.tot)+'</span>';
+    if(completa){const b=minimo();h+='<span class="ok">Mínimo con estos precios: retar desde '+b.r+', rechazar desde '+b.k+', total '+mil(b.t)+'.</span>'+(b.r===r&&b.k===k?'<span class="ok">Estás en el mínimo.</span>':'');}
+    $('#af08a-s').innerHTML=h;
+  }
+  $('#af08a-ver').addEventListener('click',()=>{completa=true;pinta();});
+  $('#af08a-r').addEventListener('input',()=>pinta('r'));
+  $('#af08a-k').addEventListener('input',()=>pinta('k'));
+  ['p','f','q'].forEach(x=>$('#af08a-'+x).addEventListener('input',()=>{vistos.clear();pinta();}));
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$,fmt}=window.Lab;
+  const C=[0,200,400,500,600,700,800,850,900,1000];
+  // nombre, monto medio, fraudes >= corte, honestas >= corte
+  const B=[
+    {n:'Cafés',m:6,f:[500,498,490,480,470,440,370,300,210,0],h:[40000,14000,4800,2600,1300,520,190,90,40,0]},
+    {n:'Medias',m:90,f:[380,360,330,300,260,200,130,90,50,0],h:[52000,23000,8500,4700,2100,800,260,130,60,0]},
+    {n:'Televisores',m:520,f:[120,105,85,70,50,30,18,11,6,0],h:[8000,4200,1900,1200,620,240,80,40,20,0]}];
+  const desde=(t,c)=>{if(c<=0)return t[0];for(let i=0;i<C.length-1;i++)if(C[i]<=c&&c<=C[i+1])return t[i]-Math.floor((t[i]-t[i+1])*(c-C[i])/(C[i+1]-C[i]));return 0;};
+  const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}).replace(/\./g,' ');
+  const pc=x=>fmt(100*x,1).replace('.',',')+' %';
+  let apuesta='';
+  function pinta(){
+    const t=+$('#af08b-t').value;
+    $('#af08b-t-o').textContent=t;
+    if(!apuesta)return;
+    let fn=0,fv=0,dn=0,dv=0,hn=0,hv=0,ht=0,hvt=0,filas='';
+    B.forEach((b,i)=>{
+      const c=(i===2&&$('#af08b-tv').checked)?Math.max(0,t-100):t;
+      const d=desde(b.f,c),h=desde(b.h,c);
+      fn+=b.f[0];fv+=b.f[0]*b.m;dn+=d;dv+=d*b.m;hn+=b.h[0];ht+=h;hv+=b.h[0]*b.m;hvt+=h*b.m;
+      filas+='<div class="af08b-f"><span>'+b.n+': fraudes detenidos</span><div class="af08b-t"><i style="width:'+(100*d/b.f[0])+'%;background:var(--good)"></i></div><b>'+d+' de '+b.f[0]+'</b></div>';
+    });
+    const barra=(n,x,col)=>'<div class="af08b-f"><span>'+n+'</span><div class="af08b-t"><i style="width:'+(100*x)+'%;background:'+col+'"></i></div><b>'+pc(x)+'</b></div>';
+    filas+=barra('Detección por cantidad',dn/fn,'var(--c-enl)')+barra('Detección por monto',dv/fv,'var(--c-apl)');
+    $('#af08b-v').innerHTML=filas;
+    const real=Math.abs(dn/fn-dv/fv)<0.005?'i':dn/fn>dv/fv?'n':'v';
+    let msg=t===700&&!$('#af08b-tv').checked?'<span class="'+(apuesta===real?'ok':'warn')+'">'+(apuesta===real?'Acertaste.':'No coincide con tu apuesta.')+' Por cantidad se detiene '+pc(dn/fn)+' y por monto '+pc(dv/fv)+'.</span>':'';
+    msg+='<span>Honestas frenadas: '+mil(ht)+' de '+mil(hn)+' ('+pc(ht/hn)+'); en dinero: '+mil(hvt)+' de '+mil(hv)+' ('+pc(hvt/hv)+').</span>';
+    msg+='<span>Fraude que se escapa: '+mil(fn-dn)+' operaciones y '+mil(fv-dv)+' en dinero.</span>';
+    $('#af08b-r').innerHTML=msg;
+  }
+  $('#af08b-ap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;apuesta=b.dataset.a;document.querySelectorAll('#af08b-ap button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));$('#af08b-t').value=700;$('#af08b-tv').checked=false;pinta();});
+  $('#af08b-t').addEventListener('input',pinta);
+  $('#af08b-tv').addEventListener('change',pinta);
+  pinta();
+})();
+</script>
+</body>
+</html>

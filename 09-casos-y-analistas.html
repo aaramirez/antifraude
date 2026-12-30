@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casos y analistas · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="casos-y-analistas">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 12</span><h1>Casos y analistas: lo que la máquina marca y una persona decide</h1><p class="lede">Miércoles, 08:00. Odalys abre su cola: un número, la puntuación, y el reloj corriendo. Antes de las 16:00 habrá decidido 46 casos y encontrado una jugada nueva de la banda.</p><p class="descargas"><a href="09-casos-y-analistas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Miércoles 12 de julio de 2028, 08:00. <b>Odalys Montiel</b>, analista de fraude de Banco Ejemplo, se sienta, abre la consola de <b>Centinela</b> y ve una cola de alertas que dejó la noche. Cada línea tiene un número, un canal, un monto y un reloj. A las 16:00 habrá atendido <b>46 casos</b>, hablado con muchos clientes y encontrado algo que ayer nadie había visto.</p><p>Centinela no sustituye a Odalys: le dice <b>por dónde empezar</b>.</p></div></section>
+<section><h2>La analogía de la sala de urgencias: no se atiende por orden de llegada sino por gravedad</h2><div class="analogia"><b>Imagínalo así</b><p>En una sala de urgencias, el que llegó primero con un esguince espera y el que acaba de entrar con un dolor de pecho pasa de inmediato. Una enfermera hace el <b>triaje</b> (<i>triage</i>): ordena por gravedad y por lo que se pierde si se espera. La cola de fraude es igual: primero lo que se puede salvar ahora y dejará de poder salvarse en minutos.</p></div><div class="prose"><p>Un <b>caso</b> (<i>case</i>) es una operación o un conjunto de operaciones sospechosas que alguien tiene que revisar. Una <b>alerta</b> (<i>alert</i>) es el aviso que crea el motor; varias alertas de la misma clienta pueden juntarse en un caso. El programa que los guarda, ordena y sigue se llama <b>sistema de gestión de casos</b> (<i>case management system</i>).</p></div><figure class="fig fig-flujo" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 620 372" role="img" aria-label="Ciclo de vida de un caso: la alerta entra en cola, una analista la toma, investiga, contacta a la clienta y la cierra como fraude confirmado, legítima o sin contacto. La etiqueta alimenta al modelo y un caso cerrado puede reabrirse si llega un reclamo.">
+<defs><marker id="af09-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af09-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af09-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20" y="10" width="150" height="44" rx="8" class="c-tra"/>
+<text x="95.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Alerta</text>
+<text x="95.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">la crea Centinela</text>
+<rect x="235" y="10" width="150" height="44" rx="8" class="caja"/>
+<text x="310.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">En cola</text>
+<text x="310.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">con prioridad</text>
+<rect x="450" y="10" width="150" height="44" rx="8" class="caja"/>
+<text x="525.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Asignada</text>
+<text x="525.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">a una analista</text>
+<path d="M170 32 L233 32" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-1-g)"/>
+<path d="M385 32 L448 32" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-1-g)"/>
+<rect x="450" y="90" width="150" height="44" rx="8" class="c-red"/>
+<text x="525.0" y="108.2" text-anchor="middle" class="t t-b" style="font-size:12px">Investigando</text>
+<text x="525.0" y="124.2" text-anchor="middle" class="t" style="font-size:12px">ficha e historia</text>
+<path d="M525 54 L525 88" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-1-g)"/>
+<rect x="235" y="90" width="150" height="44" rx="8" class="c-fis"/>
+<text x="310.0" y="108.2" text-anchor="middle" class="t t-b" style="font-size:12px">Contacto</text>
+<text x="310.0" y="124.2" text-anchor="middle" class="t" style="font-size:12px">con la clienta</text>
+<path d="M448 112 L387 112" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-1-g)"/>
+<text x="310" y="160" text-anchor="middle" class="t t-m" style="font-size:11.5px">no contesta: se reintenta y, al vencer el plazo, se cierra «sin contacto»</text>
+<path d="M310 170 L95 196" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af09-1-apl)"/>
+<rect x="20" y="198" width="150" height="48" rx="8" class="c-apl"/>
+<text x="95.0" y="218.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Fraude confirmado</text>
+<text x="95.0" y="233.8" text-anchor="middle" class="t" style="font-size:11.5px">bloquear y reponer</text>
+<path d="M95 246 L310 278" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af09-1-apl)"/>
+<path d="M310 170 L310 196" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af09-1-enl)"/>
+<rect x="235" y="198" width="150" height="48" rx="8" class="c-enl"/>
+<text x="310.0" y="218.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Legítima</text>
+<text x="310.0" y="233.8" text-anchor="middle" class="t" style="font-size:11.5px">liberar y disculparse</text>
+<path d="M310 246 L310 278" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af09-1-enl)"/>
+<path d="M310 170 L525 196" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-1-g)"/>
+<rect x="450" y="198" width="150" height="48" rx="8" class="caja"/>
+<text x="525.0" y="218.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Sin contacto</text>
+<text x="525.0" y="233.8" text-anchor="middle" class="t" style="font-size:11.5px">dudosa</text>
+<path d="M525 246 L310 278" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-1-g)"/>
+<path d="M310 134 L310 146" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-1-g)"/>
+<rect x="205" y="280" width="210" height="44" rx="8" class="c-tra"/>
+<text x="310.0" y="298.2" text-anchor="middle" class="t t-b" style="font-size:12px">Etiqueta</text>
+<text x="310.0" y="314.2" text-anchor="middle" class="t" style="font-size:12px">con fecha, autora y motivo</text>
+<path d="M415 302 L450 302" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-1-g)"/>
+<rect x="452" y="280" width="150" height="44" rx="8" class="caja"/>
+<text x="527.0" y="298.2" text-anchor="middle" class="t t-b" style="font-size:12px">Modelo y reglas</text>
+<text x="527.0" y="314.2" text-anchor="middle" class="t" style="font-size:12px">aprenden</text>
+<path d="M205 302 C110 302 95 270 95 250" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af09-1-g)"/>
+<text x="20" y="350" text-anchor="start" class="t t-m" style="font-size:11.5px">La línea punteada: un reclamo posterior reabre el caso y corrige la etiqueta.</text>
+</svg></div><figcaption><b>El ciclo de vida de un caso.</b> De la alerta a la etiqueta: entra en cola, se asigna, se investiga, se habla con la clienta y se cierra de una de tres formas. La flecha punteada es la vuelta atrás: un reclamo posterior puede reabrir un caso ya cerrado.</figcaption></figure></section>
+<section><h2>La cola de alertas: priorizar por riesgo, monto y tiempo para frenar</h2><div class="prose"><p>En Banco Ejemplo, Centinela crea unas <b>900 alertas al día</b> en todos los canales (cifras simuladas). Muchas se cierran solas porque la clienta contesta «fui yo» o «no fui yo» en la app; las demás, unas <b>540</b>, las reparten <b>12 analistas</b> en tres turnos: 5 de día, 4 de tarde y 3 de noche. El turno de día atiende unas 230, unas 46 por analista.</p><p>No todas tienen la misma prisa. Las metas son:</p><div class="tbl"><table><thead><tr><th>Alerta</th><th>Plazo para decidir</th><th>Por qué</th></tr></thead><tbody><tr><td>Pago inmediato (PagoAhora)</td><td><b>5 minutos</b></td><td>una vez acreditado, el pago es irrevocable</td></tr><tr><td>Tarjeta</td><td><b>4 horas</b></td><td>el ladrón puede volver a comprar, pero el dinero tarda en liquidarse</td></tr></tbody></table></div><p>Son metas generales: si hay señales de que el fraude sigue en curso, Centinela le pone a esa alerta un plazo más corto.</p><p>Ordenar por llegada es cómodo y caro. Una fórmula de ejemplo para la prioridad: (puntuación / 999 × monto en juego, con un mínimo de 50) ÷ minutos que quedan. El mínimo evita que una alerta sin monto, como un inicio de sesión, quede siempre al final. Un pago inmediato de 900,00 con 5 minutos pesa mucho más que una compra de 1 200,00 con 4 horas.</p></div><figure class="fig fig-comparacion" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 300" role="img" aria-label="La cola de alertas se ordena por prioridad, no por orden de llegada: un pago inmediato de 900,00 que vence en 5 minutos va antes que una compra de tarjeta de 1 200,00 que vence en 4 horas, aunque haya llegado después.">
+<defs><marker id="af09-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="20" text-anchor="start" class="t t-b" style="font-size:12px">Por orden de llegada</text>
+<text x="340" y="20" text-anchor="start" class="t t-b" style="font-size:12px">Por prioridad</text>
+<rect x="20" y="34" width="220" height="34" rx="8" class="caja"/>
+<text x="130.0" y="55.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">08:00 tarjeta 45,00</text>
+<rect x="20" y="78" width="220" height="34" rx="8" class="caja"/>
+<text x="130.0" y="99.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">08:01 tarjeta 1 200,00</text>
+<rect x="20" y="122" width="220" height="34" rx="8" class="caja"/>
+<text x="130.0" y="143.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">08:02 inicio de sesión</text>
+<rect x="20" y="166" width="220" height="34" rx="8" class="c-apl"/>
+<text x="130.0" y="187.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">08:03 PagoAhora 900,00</text>
+<rect x="20" y="210" width="220" height="34" rx="8" class="caja"/>
+<text x="130.0" y="231.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">08:04 tarjeta 12,00</text>
+<rect x="340" y="34" width="260" height="34" rx="8" class="c-apl"/>
+<text x="470.0" y="55.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">① PagoAhora 900,00 · 5 min</text>
+<rect x="340" y="78" width="260" height="34" rx="8" class="caja"/>
+<text x="470.0" y="99.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">② tarjeta 1 200,00 · 4 h</text>
+<rect x="340" y="122" width="260" height="34" rx="8" class="caja"/>
+<text x="470.0" y="143.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">③ inicio de sesión · sigue abierta</text>
+<rect x="340" y="166" width="260" height="34" rx="8" class="caja"/>
+<text x="470.0" y="187.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">④ tarjeta 45,00 · 4 h</text>
+<rect x="340" y="210" width="260" height="34" rx="8" class="caja"/>
+<text x="470.0" y="231.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">⑤ tarjeta 12,00 · 4 h</text>
+<path d="M246 183 L334 52" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af09-2-apl)"/>
+<text x="310" y="278" text-anchor="middle" class="t t-m" style="font-size:11.5px">Lo que importa es cuánto dinero está en juego y cuánto queda para frenarlo.</text>
+</svg></div><figcaption><b>Llegada contra prioridad.</b> A la izquierda, las alertas tal como llegaron; a la derecha, reordenadas. El pago inmediato, que llegó cuarto, pasa primero. La sesión, sin monto, cuenta como 50 y vence pronto: pasa delante de las dos compras chicas.</figcaption></figure><div class="prose"><p>Ponte a la cola.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Turno de analista: 15 alertas, 60 minutos</h3></div><p class="hint">Elige el orden, decide con la ficha o llama, y mira cuánto fraude frenaste a tiempo. La verdad de cada caso se ve al terminar.</p><style>
+[id="09-lab-1"] .af09a-q{display:grid;gap:6px}
+[id="09-lab-1"] .af09a-q button{display:flex;justify-content:space-between;gap:8px;text-align:left;width:100%;font:500 .84rem var(--f-display);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+[id="09-lab-1"] .af09a-q button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+[id="09-lab-1"] .af09a-q b{font-family:var(--f-mono)}
+[id="09-lab-1"] .af09a-f{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 .86rem var(--f-display);display:grid;gap:4px}
+[id="09-lab-1"] .af09a-h{font:600 .95rem var(--f-mono)}
+</style>
+<p class="hint">Turno de 60 minutos con 15 alertas. Las de tarjeta en línea con 640 puntos o más ya pasaron por un reto que la clienta no contestó o rechazó; por eso llegan a la analista. Revisar la ficha y decidir cuesta 2 minutos; llamar, 4. Cada alerta muestra cuánto le queda. Las metas generales son 5 minutos en PagoAhora y 4 horas en tarjeta, pero cuando hay señales de que el fraude sigue en curso, Centinela pone un plazo más corto. Un pago inmediato sin decidir al vencer su plazo se libera solo.</p>
+<div class="btns"><button type="button" class="primary" id="af09a-start">Empezar el turno</button><button type="button" id="af09a-ord" disabled>Ordenar por puntuación</button><button type="button" id="af09a-fin" disabled>Terminar el turno</button></div>
+<div class="af09a-h" id="af09a-reloj" aria-live="polite"></div>
+<div class="af09a-q" id="af09a-q"></div>
+<div id="af09a-d" aria-live="polite"></div>
+<div class="readout texto" id="af09a-r" aria-live="polite"><span>Pulsa «Empezar el turno».</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Tres formas de ordenar la cola</h3></div><p>Vas a simular una mañana de cuatro horas con tres analistas y comparar tres criterios. En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af09_cola.py</code>. Usa <code>heapq</code> (una cola de prioridad de la biblioteca estándar) para saber qué analista queda libre antes.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Una mañana de la cola de alertas: tres formas de elegir el siguiente caso.</span>
+<span class="ln">import heapq</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln"></span>
+<span class="ln"># canal: (parte de las alertas, plazo en minutos, monto típico)</span>
+<span class="ln">CANALES = {</span>
+<span class="ln">    "PagoAhora": (0.15, 5, 400),</span>
+<span class="ln">    "Tarjeta": (0.65, 240, 90),</span>
+<span class="ln">    "Sesión": (0.15, 30, 0),</span>
+<span class="ln">    "Apertura": (0.05, 480, 0),</span>
+<span class="ln">}</span>
+<span class="ln">ANALISTAS = 3</span>
+<span class="ln">MINUTOS = 240</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def generar():</span>
+<span class="ln">    alertas = []</span>
+<span class="ln">    t = 0.0</span>
+<span class="ln">    while True:</span>
+<span class="ln">        t += random.expovariate(1 / 2.0)          # una cada 2 minutos, de media</span>
+<span class="ln">        if t &gt; MINUTOS:</span>
+<span class="ln">            return alertas</span>
+<span class="ln">        canal = random.choices(list(CANALES), [c[0] for c in CANALES.values()])[0]</span>
+<span class="ln">        _, plazo, tipico = CANALES[canal]</span>
+<span class="ln">        puntos = random.randint(500, 980)</span>
+<span class="ln">        monto = round(random.expovariate(1 / tipico), 2) if tipico else 0.0</span>
+<span class="ln">        alertas.append({</span>
+<span class="ln">            "llega": t, "vence": t + plazo, "canal": canal, "puntos": puntos,</span>
+<span class="ln">            "monto": monto,</span>
+<span class="ln">            "fraude": random.random() &lt; puntos / 1400,</span>
+<span class="ln">            "dura": random.uniform(2, 4) if canal == "PagoAhora" else random.uniform(4, 12),</span>
+<span class="ln">        })</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def prioridad(a, ahora, forma):</span>
+<span class="ln">    """Menor número = se atiende antes."""</span>
+<span class="ln">    if forma == "orden de llegada":</span>
+<span class="ln">        return a["llega"]</span>
+<span class="ln">    if forma == "puntuación":</span>
+<span class="ln">        return -a["puntos"]</span>
+<span class="ln">    if forma == "riesgo y plazo":</span>
+<span class="ln">        quedan = a["vence"] - ahora</span>
+<span class="ln">        if quedan &lt; 2:</span>
+<span class="ln">            quedan = 480                          # ya no se salva: que espere</span>
+<span class="ln">        valor = a["puntos"] / 999 * max(a["monto"], 50)</span>
+<span class="ln">        return -valor / quedan</span>
+<span class="ln">    raise ValueError(forma)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def turno(alertas, forma):</span>
+<span class="ln">    pendientes = list(alertas)</span>
+<span class="ln">    libres = [0.0] * ANALISTAS                    # cuándo queda libre cada uno</span>
+<span class="ln">    cola, a_tiempo, tarde = [], 0.0, 0.0</span>
+<span class="ln">    n_tiempo = i = 0</span>
+<span class="ln">    while i &lt; len(pendientes) or cola:</span>
+<span class="ln">        ahora = heapq.heappop(libres)</span>
+<span class="ln">        while i &lt; len(pendientes) and pendientes[i]["llega"] &lt;= ahora:</span>
+<span class="ln">            cola.append(pendientes[i])</span>
+<span class="ln">            i += 1</span>
+<span class="ln">        if not cola:</span>
+<span class="ln">            heapq.heappush(libres, pendientes[i]["llega"])</span>
+<span class="ln">            continue</span>
+<span class="ln">        a = min(cola, key=lambda x: prioridad(x, ahora, forma))</span>
+<span class="ln">        cola.remove(a)</span>
+<span class="ln">        fin = ahora + a["dura"]</span>
+<span class="ln">        heapq.heappush(libres, fin)</span>
+<span class="ln">        if a["fraude"]:</span>
+<span class="ln">            if fin &lt;= a["vence"]:</span>
+<span class="ln">                a_tiempo += a["monto"]</span>
+<span class="ln">                n_tiempo += 1</span>
+<span class="ln">            else:</span>
+<span class="ln">                tarde += a["monto"]</span>
+<span class="ln">    return n_tiempo, a_tiempo, tarde</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">alertas = generar()</span>
+<span class="ln">fraudes = sum(a["fraude"] for a in alertas)</span>
+<span class="ln">print(f"Alertas: {len(alertas)} en {MINUTOS // 60} horas, {fraudes} son fraude, "</span>
+<span class="ln">      f"{ANALISTAS} analistas")</span>
+<span class="ln">print(f"{'cómo se elige':18} {'fraudes a tiempo':&gt;16} {'dinero a tiempo':&gt;16} {'perdido':&gt;9}")</span>
+<span class="ln">for forma in ("orden de llegada", "puntuación", "riesgo y plazo"):</span>
+<span class="ln">    n, ok, mal = turno(alertas, forma)</span>
+<span class="ln">    print(f"{forma:18} {n:16} {ok:16,.0f} {mal:9,.0f}".replace(",", " "))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 85 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af09_cola.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia <code>ANALISTAS</code> a 2 y a 4.</span></li><li><span>Cambia la fórmula de «riesgo y plazo» y busca una que pierda menos.</span></li></ol><p><b>Qué observar:</b> con 122 alertas y 58 fraudes, el orden de llegada frena 48 fraudes a tiempo y pierde 1 223 en dinero; la puntuación, 53 y 519; riesgo y plazo, 55 y 508. Con 4 analistas, ordenar solo por puntuación pierde 0 y la fórmula pierde 609: en esta muestra chica, ninguna gana siempre. Una regla de prioridad también se prueba con datos.</p></div></section>
+<section><h2>La pantalla de la analista: la operación, el perfil, el dispositivo y las razones de la puntuación</h2><div class="prose"><p>Para decidir en minutos, Odalys necesita todo junto. Las buenas pantallas muestran:</p><ul><li><b>La operación</b>: monto, comercio, canal, hora, puntuación.</li><li><b>El perfil</b>: lo que es normal para esa clienta (<a href="05-perfiles-de-comportamiento.html">cap. 5</a>).</li><li><b>El dispositivo y la sesión</b>: si el equipo se conoce, desde dónde se conecta, si hay un <b>emulador</b> (<i>emulator</i>, un programa que imita un teléfono).</li><li><b>Las razones</b>: las variables que más empujaron la puntuación (<a href="06-modelos-y-puntuacion.html">cap. 6</a>), en lenguaje claro.</li><li><b>La historia reciente</b>: qué pasó en las últimas horas y si hay reclamos.</li></ul><p>A las 10:46 le llega una como esta. La recarga ya se aprobó: con <b>560</b> puntos quedó por debajo del corte de reto de 640 (<a href="08-falsos-positivos.html">cap. 8</a>), y Centinela la mandó a <b>revisar después</b>.</p></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 620 392" role="img" aria-label="La pantalla de la analista, simplificada, con un caso: la operación arriba, a la izquierda el perfil de la clienta, a la derecha el dispositivo y la sesión, debajo las razones de la puntuación, la historia reciente y los botones de decisión.">
+<rect x="6" y="6" width="608" height="380" rx="10" class="caja"/>
+<rect x="16" y="16" width="588" height="56" rx="8" class="c-fis"/>
+<text x="30" y="40" text-anchor="start" class="t t-b" style="font-size:13px">Recarga de saldo de Móvil Ejemplo · 25,00 · en línea</text>
+<text x="30" y="60" text-anchor="start" class="t" style="font-size:11.5px">Tarjeta reemplazada hace 3 días · mié 12-7-2028 10:46 · aprobada</text>
+<text x="590" y="52" text-anchor="end" class="t t-b" style="font-size:24px">560</text>
+<rect x="16" y="82" width="290" height="108" rx="6" class="caja"/>
+<text x="26" y="102" text-anchor="start" class="t t-b" style="font-size:12px">Perfil de la clienta</text>
+<text x="26" y="122" text-anchor="start" class="t" style="font-size:11.5px">Compra media: 28,00</text>
+<text x="26" y="140" text-anchor="start" class="t" style="font-size:11.5px">Recargas en 90 días: ninguna</text>
+<text x="26" y="158" text-anchor="start" class="t" style="font-size:11.5px">Horas habituales: 09:00 a 20:00</text>
+<text x="26" y="176" text-anchor="start" class="t" style="font-size:11.5px">Llave de acceso: activa</text>
+<rect x="314" y="82" width="290" height="108" rx="6" class="caja"/>
+<text x="324" y="102" text-anchor="start" class="t t-b" style="font-size:12px">Dispositivo y sesión</text>
+<text x="324" y="122" text-anchor="start" class="t" style="font-size:11.5px">Navegador nuevo, sin historia</text>
+<text x="324" y="140" text-anchor="start" class="t" style="font-size:11.5px">Dirección de red de otro país</text>
+<text x="324" y="158" text-anchor="start" class="t" style="font-size:11.5px">Sin inicio de sesión en la app</text>
+<text x="324" y="176" text-anchor="start" class="t" style="font-size:11.5px">Correo dado en la compra: recién creado</text>
+<rect x="16" y="198" width="290" height="100" rx="6" class="caja"/>
+<text x="26" y="218" text-anchor="start" class="t t-b" style="font-size:12px">Razones de la puntuación</text>
+<text x="26" y="238" text-anchor="start" class="t" style="font-size:11.5px">1. Tarjeta recién reemplazada</text>
+<text x="26" y="256" text-anchor="start" class="t" style="font-size:11.5px">2. Primera recarga de la clienta</text>
+<text x="26" y="274" text-anchor="start" class="t" style="font-size:11.5px">3. Red de otro país</text>
+<rect x="314" y="198" width="290" height="100" rx="6" class="caja"/>
+<text x="324" y="218" text-anchor="start" class="t t-b" style="font-size:12px">Historia de las últimas 24 h</text>
+<text x="324" y="238" text-anchor="start" class="t" style="font-size:11.5px">10:41 recarga 25,00 · aprobada</text>
+<text x="324" y="256" text-anchor="start" class="t" style="font-size:11.5px">10:46 recarga 25,00 · aprobada, a revisión</text>
+<text x="324" y="274" text-anchor="start" class="t" style="font-size:11.5px">Sin reclamos previos</text>
+<rect x="16" y="312" width="141" height="38" rx="8" class="c-enl"/>
+<text x="86.5" y="335.2" text-anchor="middle" class="t t-b" style="font-size:12px">Es la clienta</text>
+<rect x="165" y="312" width="141" height="38" rx="8" class="c-apl"/>
+<text x="235.5" y="335.2" text-anchor="middle" class="t t-b" style="font-size:12px">Es fraude</text>
+<rect x="314" y="312" width="141" height="38" rx="8" class="c-red"/>
+<text x="384.5" y="335.2" text-anchor="middle" class="t t-b" style="font-size:12px">Llamar</text>
+<rect x="463" y="312" width="141" height="38" rx="8" class="caja"/>
+<text x="533.5" y="335.2" text-anchor="middle" class="t t-b" style="font-size:12px">Sin contacto</text>
+<text x="310" y="374" text-anchor="middle" class="t t-m" style="font-size:11.5px">Cada botón deja una etiqueta, con la analista, la hora y el motivo.</text>
+</svg></div><figcaption><b>El caso de las 10:46, simplificado.</b> Arriba, la operación y su puntuación (560). Debajo, el perfil a la izquierda y el dispositivo a la derecha; luego las razones y la historia. Los cuatro botones de abajo son las salidas posibles.</figcaption></figure><div class="prose"><p>Una analista nunca decide solo con el número. Lee las razones y pregunta: «¿Tiene sentido para esta persona?». Si las razones y el perfil se contradicen, hay que llamar.</p></div></section>
+<section><h2>Hablar con la clienta: confirmar, bloquear, reponer y orientar</h2><div class="prose"><p>La llamada es la prueba que el motor no tiene. Un guion corto:</p><ol class="steps"><li><span><b>Identificarse</b> y decir por qué se llama, sin pedir nada secreto.</span></li><li><span><b>Confirmar</b>: «¿Recargaste 25,00 de saldo hace un rato?».</span></li><li><span>Si no fue ella: <b>bloquear</b> la tarjeta, abrir la reposición y explicar qué pasa con el dinero.</span></li><li><span><b>Orientar</b>: qué revisar, cómo reconocer un mensaje falso.</span></li></ol></div><figure class="fig fig-flujo" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 402" role="img" aria-label="Secuencia de una llamada: Centinela crea la alerta, Odalys llama a la clienta, la clienta niega la recarga, Odalys pide bloquear y reponer la tarjeta, el banco confirma la tarjeta nueva y Odalys cierra el caso como fraude confirmado. En la llamada nunca se piden claves ni códigos ni se pide mover dinero.">
+<defs><marker id="af09-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af09-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af09-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af09-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<rect x="5.0" y="6" width="150.0" height="44" rx="8" class="c-tra"/>
+<text x="80.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">Centinela</text>
+<line x1="80.0" y1="50" x2="80.0" y2="396" class="vida"/>
+<rect x="165.0" y="6" width="150.0" height="44" rx="8" class="c-red"/>
+<text x="240.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">Odalys</text>
+<line x1="240.0" y1="50" x2="240.0" y2="396" class="vida"/>
+<rect x="325.0" y="6" width="150.0" height="44" rx="8" class="c-fis"/>
+<text x="400.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11.5px">Clienta</text>
+<line x1="400.0" y1="50" x2="400.0" y2="396" class="vida"/>
+<rect x="485.0" y="6" width="150.0" height="44" rx="8" class="c-enl"/>
+<text x="560.0" y="24.3" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco:</text>
+<text x="560.0" y="39.8" text-anchor="middle" class="t" style="font-size:11.5px">tarjetas</text>
+<line x1="560.0" y1="50" x2="560.0" y2="396" class="vida"/>
+<text x="160.0" y="77" text-anchor="middle" class="t" style="font-size:11.5px">① alerta, 560</text>
+<path d="M84.0 84 L236.0 84" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af09-4-tra)"/>
+<text x="320.0" y="123" text-anchor="middle" class="t" style="font-size:11.5px">② llama: ¿recargaste 25,00?</text>
+<path d="M244.0 130 L396.0 130" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af09-4-red)"/>
+<text x="320.0" y="169" text-anchor="middle" class="t" style="font-size:11.5px">③ «no, esa no soy yo»</text>
+<path d="M396.0 176 L244.0 176" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af09-4-fis)"/>
+<text x="400.0" y="215" text-anchor="middle" class="t" style="font-size:11.5px">④ bloquear y reponer</text>
+<path d="M244.0 222 L556.0 222" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af09-4-red)"/>
+<text x="480.0" y="261" text-anchor="middle" class="t" style="font-size:11.5px">⑤ tarjeta nueva en camino</text>
+<path d="M556.0 268 L404.0 268" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af09-4-enl)"/>
+<text x="160.0" y="307" text-anchor="middle" class="t" style="font-size:11.5px">⑥ cierra: fraude confirmado</text>
+<path d="M236.0 314 L84.0 314" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af09-4-red)"/>
+<rect x="40" y="340" width="560" height="28" rx="6" class="caja"/>
+<text x="320.0" y="358" text-anchor="middle" class="t" style="font-size:11.5px">Nunca se piden claves, códigos ni mover dinero</text>
+</svg></div><figcaption><b>Una llamada de fraude.</b> El caso pasa del motor a la analista, de la analista a la clienta y vuelve al banco para bloquear y reponer. La franja de abajo es la regla que protege a las dos partes.</figcaption></figure><div class="prose"><p>El banco <b>nunca</b> pide claves, códigos ni que la clienta mueva dinero. Si alguien lo hace, aunque el número parezca el del banco, hay que cortar y llamar al <b>0800-555-0200</b> (Contacto Uno). El <a href="12-pagos-inmediatos-y-mulas.html">cap. 12</a> muestra qué pasa cuando los estafadores imitan esa llamada.</p><p>Si la clienta no contesta, se intenta de nuevo; si vence el plazo, se cierra «sin contacto» y la tarjeta queda con más vigilancia.</p></div></section>
+<section><h2>Cerrar el caso: la etiqueta de fraude o de falsa alarma, y por qué importa escribirla bien</h2><div class="prose"><p>Cerrar es poner una <b>etiqueta</b> (<i>label</i>). Banco Ejemplo usa tres:</p><div class="tbl"><table><thead><tr><th>Etiqueta</th><th>Cuándo</th><th>Qué hace después</th></tr></thead><tbody><tr><td><b>Fraude confirmado</b> (<i>confirmed fraud</i>)</td><td>la clienta lo niega o hay prueba</td><td>bloqueo, reposición, reembolso, denuncia si toca</td></tr><tr><td><b>Legítima</b> (<i>genuine</i>)</td><td>la clienta la confirma</td><td>se libera; la molestia se anota</td></tr><tr><td><b>Sin contacto</b> (<i>no contact</i>), dudosa</td><td>no se pudo confirmar</td><td>se decide por la evidencia y queda marcada</td></tr></tbody></table></div><p>La etiqueta es el dato que enseña: el modelo del <a href="06-modelos-y-puntuacion.html">cap. 6</a> se entrena con ellas. Cerrar rápido y mal es peor que no cerrar: si los «sin contacto» se guardan como «legítimas», el modelo aprende que ese patrón es seguro.</p><p>Buenas costumbres: motivo en una línea, evidencia adjunta, la analista y la hora, y que una segunda persona revise una muestra de los cierres.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Etiqueta mal puesta: cierra mal diez casos y mira el modelo</h3></div><p class="hint">El modelo de juguete aprende de 40 casos cerrados. Cambia las etiquetas de diez y mira qué pasa con lo que detecta y con las personas honestas que manda a revisar.</p><style>
+[id="09-lab-2"] .af09b-c{display:grid;gap:6px}
+[id="09-lab-2"] .af09b-f{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:500 .83rem var(--f-display)}
+[id="09-lab-2"] select{font:500 .84rem var(--f-display);padding:5px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);max-width:100%}
+[id="09-lab-2"] .af09b-b{display:grid;grid-template-columns:minmax(0,10rem) 1fr auto;gap:8px;align-items:center;font:500 .8rem var(--f-display)}
+[id="09-lab-2"] .af09b-t{height:14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);position:relative;overflow:hidden}
+[id="09-lab-2"] .af09b-t i{display:block;height:100%}
+[id="09-lab-2"] .af09b-t s{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
+[id="09-lab-2"] .af09b-b b{font-family:var(--f-mono)}
+@media(max-width:480px){[id="09-lab-2"] .af09b-f{grid-template-columns:1fr}[id="09-lab-2"] .af09b-b{grid-template-columns:1fr auto}[id="09-lab-2"] .af09b-t{grid-column:1/-1;order:3}}
+</style>
+<div class="btns"><button type="button" id="af09b-mal">Cerrar mal los diez</button><button type="button" id="af09b-bien">Volver a cerrarlos bien</button></div>
+<label class="af09b-f"><span>Los casos «sin contacto», en el entrenamiento…</span><select id="af09b-sc"><option value="fuera">se dejan fuera</option><option value="leg">cuentan como legítimos</option><option value="fra">cuentan como fraude</option></select></label>
+<div class="af09b-c" id="af09b-c"></div>
+<div id="af09b-v" style="display:grid;gap:6px"></div>
+<div class="readout texto" id="af09b-r" aria-live="polite"></div></div></section>
+<section><h2>Reclamos y contracargos en una línea</h2><div class="prose"><p>Si la clienta reclama un cargo, se abre un reclamo y, en tarjeta, un <b>contracargo</b> (<i>chargeback</i>, la devolución que el emisor pide al banco del comercio); el proceso con la red está en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/12-contracargos.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 12</a>. En Banco Ejemplo lo lleva <b>Rubí Tarazona</b>, del equipo de disputas, y la etiqueta del caso se corrige si el reclamo demuestra otra cosa.</p></div></section>
+<section><h2>Del caso a la regla: los patrones nuevos que descubre la analista</h2><div class="prose"><p>Hasta las 11:20, Odalys ya cerró tres casos parecidos al de las 10:46: <b>recargas de saldo de Móvil Ejemplo en línea</b> desde tarjetas que el banco había <b>reemplazado hacía pocos días</b>. Tres clientas mencionan un mensaje que les pedía «activar» la tarjeta nueva en un enlace. No hay regla que lo cubra y el modelo las puntuó a media altura: la de las 10:46 quedó bajo el corte de reto y pasó.</p><p>Antes de proponer nada, consulta la historia de 30 días: hubo <b>41 recargas</b> de ese tipo desde tarjetas reemplazadas hacía menos de 7 días. <b>36</b> tienen etiqueta: <b>17 fraudes</b> y <b>19 legítimas</b>; 5 quedaron sin contacto. Casi la mitad es fraude, frente a una fracción diminuta en una compra normal.</p></div><figure class="fig fig-flujo" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 620 250" role="img" aria-label="Del caso a la regla: tres casos parecidos levantan la sospecha; Odalys consulta 30 días de historia; mide la mezcla de fraude y legítimas; escribe la propuesta R-0451 y la entrega al comité de reglas, que la pone primero en modo silencioso.">
+<defs><marker id="af09-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="50" width="110" height="80" rx="8" class="c-tra"/>
+<text x="63.0" y="78.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Casos sueltos</text>
+<text x="63.0" y="94.0" text-anchor="middle" class="t" style="font-size:11.5px">3 recargas raras</text>
+<text x="63.0" y="109.5" text-anchor="middle" class="t" style="font-size:11.5px">antes de las 11:20</text>
+<path d="M118 90 L129 90" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-5-g)"/>
+<rect x="131" y="50" width="110" height="80" rx="8" class="c-red"/>
+<text x="186.0" y="78.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Consulta</text>
+<text x="186.0" y="94.0" text-anchor="middle" class="t" style="font-size:11.5px">30 días de</text>
+<text x="186.0" y="109.5" text-anchor="middle" class="t" style="font-size:11.5px">historia</text>
+<path d="M241 90 L252 90" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-5-g)"/>
+<rect x="254" y="50" width="110" height="80" rx="8" class="c-fis"/>
+<text x="309.0" y="78.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Medida</text>
+<text x="309.0" y="94.0" text-anchor="middle" class="t" style="font-size:11.5px">17 fraudes de</text>
+<text x="309.0" y="109.5" text-anchor="middle" class="t" style="font-size:11.5px">36 etiquetadas</text>
+<path d="M364 90 L375 90" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-5-g)"/>
+<rect x="377" y="50" width="110" height="80" rx="8" class="c-enl"/>
+<text x="432.0" y="78.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Propuesta</text>
+<text x="432.0" y="94.0" text-anchor="middle" class="t" style="font-size:11.5px">R-0451:</text>
+<text x="432.0" y="109.5" text-anchor="middle" class="t" style="font-size:11.5px">retar</text>
+<path d="M487 90 L498 90" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af09-5-g)"/>
+<rect x="500" y="50" width="110" height="80" rx="8" class="caja"/>
+<text x="555.0" y="78.5" text-anchor="middle" class="t t-b" style="font-size:11.5px">Comité</text>
+<text x="555.0" y="94.0" text-anchor="middle" class="t" style="font-size:11.5px">modo silencioso</text>
+<text x="555.0" y="109.5" text-anchor="middle" class="t" style="font-size:11.5px">(cap. 10)</text>
+<text x="310" y="24" text-anchor="middle" class="t t-b" style="font-size:12px">El patrón lo ve una persona; los números los saca de la historia</text>
+<path d="M560 130 C560 210 70 210 66 134" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af09-5-g)"/>
+<text x="310" y="226" text-anchor="middle" class="t t-m" style="font-size:11.5px">Si la regla molesta demasiado, vuelve a la mesa con otra condición.</text>
+</svg></div><figcaption><b>Del turno al comité.</b> De tres casos sueltos a una consulta, una medida y una propuesta, que primero corre en <b>modo silencioso</b> (<i>shadow mode</i>: la regla se evalúa y se registra, pero no actúa). La flecha punteada es la vuelta: si la regla molesta demasiado, se reescribe.</figcaption></figure><div class="prose"><p>A las 14:30 propone la regla <code>R-0451</code> (<a href="04-reglas.html">cap. 4</a> explica su anatomía):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">regla: R-0451   versión 1 (propuesta)   dueña: Odalys Montiel   prioridad: media</span>
+<span class="ln">SI    el canal es en línea</span>
+<span class="ln">  Y   el comercio es la recarga de saldo de Móvil Ejemplo (MCC 4814)</span>
+<span class="ln">  Y   la tarjeta fue reemplazada hace menos de 7 días</span>
+<span class="ln">  Y   el monto es de 10,00 o más</span>
+<span class="ln">ENTONCES  retar (aprobar en la app)</span>
+<span class="ln">caducidad: 180 días si no se renueva</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La recarga en la web de Móvil Ejemplo pasa por <b>3-D Secure</b> (<i>Three-Domain Secure</i>, el paso en que el emisor autentica al comprador en línea, <a href="07-la-decision.html">cap. 7</a>), así que el banco puede pedir la aprobación antes de autorizar.</p><p>El <b>MCC</b> (<i>Merchant Category Code</i>, código de la categoría del comercio) 4814 es el de servicios de telecomunicación. La acción es retar y no rechazar: quien solo robó los datos de la tarjeta no puede aprobar en la app, y la clienta honesta que se compró saldo toca un botón.</p><p>Con 17 fraudes entre 36 casos etiquetados, la regla acertaría en algo menos de la mitad de lo que marque. ¿Es suficiente? No lo decide Odalys sola: va al comité de reglas y primero corre en modo silencioso (<a href="10-ajustar-sin-romper.html">cap. 10</a>).</p></div></section>
+<section><h2>Medir al equipo: casos por hora, tiempo para frenar y calidad de la etiqueta</h2><div class="prose"><p>El turno de Odalys del 12 de julio, resumido (cifras simuladas):</p><div class="tbl"><table><thead><tr><th>Medida</th><th>Valor</th></tr></thead><tbody><tr><td>Casos atendidos</td><td>46 (31 de tarjeta, 8 de PagoAhora, 5 de sesión, 2 de apertura)</td></tr><tr><td>Cierres</td><td>15 fraude confirmado, 26 legítima, 5 sin contacto</td></tr><tr><td>Llamadas</td><td>22</td></tr><tr><td>Tiempo medio por caso</td><td>8,5 minutos</td></tr><tr><td>PagoAhora dentro de 5 minutos</td><td>7 de 8</td></tr><tr><td>Regla propuesta</td><td><code>R-0451</code></td></tr></tbody></table></div><p>Tres cosas se miran en un equipo: <b>productividad</b> (casos por hora), <b>velocidad para frenar</b> (cuántos quedan dentro del plazo) y <b>calidad de la etiqueta</b> (cuántos cierres se reabren o se corrigen). La primera sola es peligrosa: si se premia cerrar muchos, se cierra mal. Se miden juntas, con la calidad por delante.</p><p>Los equipos usan sistemas de casos de proveedor o propios. Plataformas del mercado como FICO Falcon, NICE Actimize o SAS Fraud Management traen su gestión de casos; son solo ejemplos. Cuando un caso huele a lavado de dinero y no solo a robo, se escala a <b>Ramona Iturbe</b>, de cumplimiento (tema de <a href="https://aaramirez.github.io/prevencion-de-lavado/temario.html" target="_blank" rel="noopener">Prevención de lavado y sanciones</a>).</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Las colas de revisión en una plataforma del mercado</h3></div><p>Abre la documentación pública de Stripe sobre la <a href="https://docs.stripe.com/radar/reviews" target="_blank" rel="noopener">revisión manual de pagos</a> (un ejemplo del mercado; no necesitas cuenta).</p><ol class="steps"><li><span>Busca qué información muestra la vista de detalle de un pago en revisión.</span></li><li><span>Busca las acciones que puede tomar quien revisa.</span></li><li><span>Compara cada acción con las tres etiquetas de Banco Ejemplo.</span></li></ol><p><b>Qué observar:</b> hay una lista, una vista con riesgo, datos del medio de pago y pagos relacionados, y acciones como aprobar, reembolsar o reembolsar y marcar como fraude. La última es una etiqueta: alimenta las listas y el modelo. La documentación también advierte que un pago en revisión normalmente ya se procesó: por eso el plazo importa.</p></div><div class="ml"><b>En la práctica</b><p>Cuando una clienta dice «me bloquearon y nadie me llamó», busca en el caso tres marcas: hora de la alerta, hora del primer intento de contacto y etiqueta final. La diferencia entre las dos primeras es el tiempo para frenar; si la tercera es «sin contacto», el problema fue de teléfono, no de fraude.</p></div><div class="caso"><b>Un caso real</b><p>Un equipo de la región contaba casos cerrados como meta individual. Al revisar una muestra, una parte de los «legítimos» eran en realidad llamadas sin respuesta. Al separar la etiqueta «sin contacto» y medir los reabiertos, el modelo que se entrenaba con esas etiquetas dejó de aprender el error.</p></div><div class="prose"><p><b>Lo que te llevas:</b> El motor y la analista son un solo sistema: la máquina prioriza, la persona decide y su decisión es el dato que enseña a la máquina.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la cola no se atiende por orden de llegada?</summary><p>Porque los plazos y el dinero en juego son distintos: un pago inmediato se pierde en minutos.</p></details><details><summary>¿Cuántas alertas al día ve Banco Ejemplo y cuántos analistas las trabajan?</summary><p>Unas 900 alertas; 12 analistas en tres turnos, para las que no se cierran solas.</p></details><details><summary>¿Qué muestra la pantalla además de la puntuación?</summary><p>La operación, el perfil, el dispositivo y la sesión, las razones y la historia reciente.</p></details><details><summary>¿Por qué es un error etiquetar «sin contacto» como «legítima»?</summary><p>El modelo aprende que ese patrón es seguro.</p></details><details><summary>¿Por qué R-0451 reta y no rechaza?</summary><p>Porque acierta en menos de la mitad: retar frena a quien no puede aprobar en la app sin castigar a la clienta honesta.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el «efecto de retroalimentación» en los modelos que aprenden de sus propias alertas?<small>Pista: busca «fraud model feedback loop selective labels».</small></li><li>¿Cómo se diseña una interfaz para que una analista no decida por costumbre?<small>Pista: busca «automation bias».</small></li><li>¿Cuánto tiempo hay que guardar la evidencia de un caso en tu país?<small>Pista: mira la norma del supervisor sobre registros.</small></li><li>¿Qué es el triaje de cinco niveles que usan los hospitales?<small>Pista: busca «Manchester triage».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/procesadores-de-tarjetas/12-contracargos.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 12: contracargos <small>el proceso con la red</small></a><a class="vid" href="https://docs.stripe.com/radar/reviews" target="_blank" rel="noopener">Stripe Radar: revisión de pagos (inglés) <small>documentación de ejemplo</small></a><a class="vid" href="https://docs.python.org/es/3/library/heapq.html" target="_blank" rel="noopener">Python: heapq, cola de prioridad <small>referencia de la práctica</small></a><a class="vid" href="https://aaramirez.github.io/banca/23-deteccion-de-fraude.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 23: del caso al aprendizaje <small>el panorama</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // llega (min), canal, monto, puntuación, ficha, respuesta si la llamas, es fraude, plazo (min)
+  const A=[
+    [0,'Tarjeta',45,640,'Recarga en línea desde un navegador nuevo; tarjeta reemplazada hace 2 días.','«No, yo no recargué nada»',1,40],
+    [0,'PagoAhora',900,905,'Beneficiario nuevo, monto 6 veces su mayor transferencia, llamada en curso.','«Me está llamando alguien del banco»: es un engaño',1,5],
+    [0,'Tarjeta',1200,610,'Electrodoméstico en tienda conocida, desde su teléfono habitual.','«Sí, es una nevera»',0,240],
+    [0,'Sesión',0,780,'Inicio de sesión desde un emulador con red de otro país.','No contesta',1,30],
+    [0,'Tarjeta',18,520,'Suscripción de música, se cobra el mismo día cada mes.','«Sí, es mía»',0,240],
+    [3,'Tarjeta',320,860,'Compra en línea de un televisor, país nuevo, correo recién creado.','«No conozco esa tienda»',1,25],
+    [4,'PagoAhora',150,430,'Pago a un comercio con código QR (Quick Response, el cuadro que se escanea) que usa cada semana.','«Sí, es la bodega»',0,5],
+    [6,'Tarjeta',62,560,'Restaurante con chip en la ciudad de la clienta.','«Sí, almorcé ahí»',0,240],
+    [9,'PagoAhora',980,720,'Cuenta destino marcada como mula por un aviso de otro banco.','«Es para un premio que gané»: la están engañando',1,5],
+    [12,'Apertura',0,690,'Cuenta nueva con foto del documento repetida en otra solicitud.','El teléfono declarado no existe',1,60],
+    [15,'Tarjeta',25,700,'Recarga en línea; tarjeta reemplazada hace 3 días.','«Sí, se la recargué a mi hijo»',0,40],
+    [20,'Tarjeta',240,880,'Compra con chip en una tienda de electrónica donde nunca compró, lejos de su zona.','«No fui yo. No encuentro la tarjeta, no me había dado cuenta»',1,20],
+    [27,'PagoAhora',300,550,'Primer pago al arrendador, monto normal.','«Sí, es el alquiler»',0,5],
+    [33,'Sesión',0,640,'Cambio de teléfono pedido desde la red habitual.','«Sí, compré uno nuevo»',0,30],
+    [40,'Tarjeta',75,750,'Tres compras de 25,00 en 4 minutos en comercios del exterior.','No contesta',1,30]];
+  let t=0,sel=-1,est=[],activo=false,orden=false;
+  const mil=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}).replace(/\./g,' ');
+  const visibles=()=>A.map((a,i)=>i).filter(i=>A[i][0]<=t&&!est[i].hecho&&!(A[i][1]==='PagoAhora'&&t>A[i][0]+A[i][7]));
+  function caducar(){A.forEach((a,i)=>{if(!est[i].hecho&&a[1]==='PagoAhora'&&t>a[0]+a[7]){est[i].hecho='libre';est[i].t=a[0]+a[7];}});}
+  function lista(){
+    let v=visibles();
+    if(orden)v.sort((a,b)=>A[b][3]-A[a][3]);
+    $('#af09a-q').innerHTML=v.map(i=>{const a=A[i];const q=a[0]+a[7]>t?' · vence en '+(a[0]+a[7]-t)+' min':' · plazo vencido';
+      return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><span>'+(i+1)+'. '+a[1]+(a[2]?' '+mil(a[2]):'')+q+'</span><b>'+a[3]+'</b></button>';}).join('')||'<p class="hint">La cola está vacía por ahora. Termina el turno o espera la siguiente alerta.</p>';
+    if(!v.length){const sig=A.find((a,i)=>a[0]>t&&!est[i].hecho);if(sig)$('#af09a-q').innerHTML+='<div class="btns"><button type="button" data-w="'+sig[0]+'">Esperar a la siguiente (minuto '+sig[0]+')</button></div>';}
+    $('#af09a-reloj').textContent='Minuto '+t+' de 60 · alertas en cola: '+v.length;
+  }
+  function ficha(){
+    if(sel<0||!activo){$('#af09a-d').innerHTML='';return;}
+    const a=A[sel],e=est[sel];
+    $('#af09a-d').innerHTML='<div class="af09a-f"><span><b>Alerta '+(sel+1)+'</b> · '+a[1]+(a[2]?' · '+mil(a[2]):'')+' · puntuación '+a[3]+'</span><span>'+a[4]+'</span>'+(e.llamada?'<span><b>Llamada:</b> '+a[5]+'</span>':'')+'<div class="btns">'+(e.llamada?'':'<button type="button" data-a="llamar">Llamar (4 min)</button>')+'<button type="button" data-a="frenar">Frenar'+(e.llamada?'':' (2 min)')+'</button><button type="button" data-a="liberar">Liberar'+(e.llamada?'':' (2 min)')+'</button></div></div>';
+  }
+  function fin(){
+    activo=false;
+    let salvado=0,perdido=0,molestas=0,bien=0,sinrev=0,det='';
+    A.forEach((a,i)=>{
+      const e=est[i];if(a[0]>60)return;
+      const fraude=a[6]===1;let linea;
+      const aTiempo=e.hecho&&(e.t-a[0])<=a[7];
+      if(!e.hecho||e.hecho==='libre'){sinrev++;if(fraude){perdido+=a[2]||0;linea='sin revisar: era fraude';}else linea='sin revisar: era legítima';}
+      else if(e.hecho==='frenar'){if(fraude){if(aTiempo){salvado+=a[2];bien++;linea='frenada a tiempo: era fraude';}else{perdido+=a[2];linea='frenada tarde: era fraude';}}else{molestas++;linea='frenada: era legítima (molestaste a la clienta)';}}
+      else {if(fraude){perdido+=a[2];linea='liberada: era fraude';}else{bien++;linea='liberada: era legítima';}}
+      det+='<span>'+(i+1)+'. '+linea+'</span>';
+    });
+    $('#af09a-q').innerHTML='';$('#af09a-d').innerHTML='';$('#af09a-ord').disabled=true;$('#af09a-fin').disabled=true;
+    $('#af09a-reloj').textContent='Turno terminado en el minuto '+t+'.';
+    $('#af09a-r').innerHTML='<span class="big">Dinero frenado a tiempo: '+mil(salvado)+' · perdido: '+mil(perdido)+'</span><span>Clientas honestas frenadas: '+molestas+' · sin revisar: '+sinrev+' · aciertos: '+bien+'</span><span>Las alertas de sesión y de apertura no mueven dinero en el momento: su costo llega después.</span>'+det;
+  }
+  function empezar(){t=0;sel=-1;activo=true;orden=false;est=A.map(()=>({hecho:null,llamada:false,t:0}));$('#af09a-ord').disabled=false;$('#af09a-fin').disabled=false;$('#af09a-r').innerHTML='<span>Elige una alerta de la cola.</span>';lista();ficha();}
+  function avanzar(m){t=Math.min(60,t+m);caducar();}
+  $('#af09a-start').addEventListener('click',empezar);
+  $('#af09a-ord').addEventListener('click',()=>{if(!activo)return;orden=true;lista();});
+  $('#af09a-fin').addEventListener('click',()=>{if(!activo)return;t=60;caducar();fin();});
+  $('#af09a-q').addEventListener('click',e=>{if(!activo)return;const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.w!==undefined){t=+b.dataset.w;sel=-1;lista();ficha();return;}
+    sel=+b.dataset.i;lista();ficha();});
+  $('#af09a-d').addEventListener('click',e=>{if(!activo)return;const b=e.target.closest('button');if(!b||sel<0)return;const a=b.dataset.a,x=est[sel];
+    if(a==='llamar'){x.llamada=true;avanzar(4);if(x.hecho==='libre'){sel=-1;}}
+    else{if(!x.llamada)avanzar(2);if(x.hecho!=='libre'){x.hecho=a;x.t=t;}sel=-1;}
+    if(t>=60){caducar();fin();return;}
+    lista();ficha();
+    $('#af09a-r').innerHTML='<span>Minuto '+t+'. '+(a==='llamar'?'Ya hablaste (o lo intentaste): ahora decide.':'Decisión guardada.')+'</span>';});
+})();
+</script>
+<script>
+(function(){
+  const {$,fmt}=window.Lab;
+  const P=['Recarga con tarjeta nueva','Compra nocturna en el exterior','Televisor en tienda conocida','Supermercado habitual'];
+  // fraudes y legítimas que ya estaban bien cerrados (30 casos)
+  const base=[[2,2],[6,4],[1,5],[0,10]];
+  const verdad=[75,55,5,1];   // fraudes por cada 100 casos del mes siguiente
+  const E=[[0,'La clienta dice «no fui yo».',1],[0,'La clienta dice «no fui yo».',1],[0,'Contesta otra persona y corta; el banco ya vio tres casos iguales.',1],[0,'La clienta denuncia la recarga.',1],[0,'La clienta denuncia la recarga.',1],[0,'La clienta denuncia la recarga.',1],
+    [2,'La clienta confirma la compra con la factura.',0],[2,'La clienta confirma la compra.',0],[2,'La clienta confirma la compra.',0],[2,'La clienta confirma la compra.',0]];
+  const bien=E.map(e=>e[2]?'f':'l');
+  let et=bien.slice();
+  $('#af09b-c').innerHTML=E.map((e,i)=>'<label class="af09b-f"><span>'+(i+1)+'. '+P[e[0]]+': '+e[1]+'</span><select data-i="'+i+'"><option value="f">fraude confirmado</option><option value="l">legítima</option><option value="s">sin contacto</option></select></label>').join('');
+  const selects=()=>[...document.querySelectorAll('#af09b-c select')];
+  function entrena(etq){
+    const m=base.map(b=>b.slice());
+    const sc=$('#af09b-sc').value;
+    etq.forEach((x,i)=>{const p=E[i][0];let y=x;if(y==='s'){if(sc==='fuera')return;y=sc==='fra'?'f':'l';}m[p][y==='f'?0:1]++;});
+    return m.map(([f,l])=>Math.round(999*(f+1)/(f+l+2)));
+  }
+  function medir(s){let det=0,tot=0,mol=0,rev=0;s.forEach((v,i)=>{tot+=verdad[i];if(v>=500){det+=verdad[i];mol+=100-verdad[i];rev+=100;}});return {det,tot,mol,rev};}
+  function pinta(){
+    selects().forEach((s,i)=>{s.value=et[i];});
+    const a=entrena(bien),b=entrena(et),mb=medir(b),ma=medir(a);
+    $('#af09b-v').innerHTML=P.map((n,i)=>'<div class="af09b-b"><span>'+n+'</span><div class="af09b-t"><i style="width:'+(b[i]/999*100).toFixed(1)+'%;background:'+(b[i]>=500?'var(--warm)':'var(--good)')+'"></i><s></s></div><b>'+Math.round(b[i])+'</b></div>').join('');
+    const malos=et.filter((x,i)=>x!==bien[i]).length;
+    const linea=(m,t)=>'<span>'+t+': detecta <b>'+m.det+'</b> de '+m.tot+' fraudes y revisa '+m.mol+' operaciones honestas.</span>';
+    $('#af09b-r').innerHTML=linea(ma,'Con las etiquetas bien puestas')+linea(mb,'Con tus etiquetas ('+malos+' distintas)')+(mb.det<ma.det||mb.mol>ma.mol?'<span class="warn">El modelo aprendió de tus errores.</span>':'<span class="ok">Sin daño visible.</span>');
+  }
+  $('#af09b-c').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;et[+s.dataset.i]=s.value;pinta();});
+  $('#af09b-sc').addEventListener('change',pinta);
+  $('#af09b-mal').addEventListener('click',()=>{et=bien.map(x=>x==='f'?'l':'f');pinta();});
+  $('#af09b-bien').addEventListener('click',()=>{et=bien.slice();pinta();});
+  pinta();
+})();
+</script>
+</body>
+</html>

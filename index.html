@@ -38,7 +38,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section>
   <h2>Cómo usar este curso</h2>
   <div class="prose">
-    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 12 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Estado.</b> Curso completo: los 12 capítulos tienen sus laboratorios, diagramas y prácticas. Empieza por la <a href="temario.html">tabla de contenido</a> o por el primer capítulo.</p>
     <p><b>Para quién es.</b> Cualquier persona que trabaje en un banco o con uno: atención, ventas, operaciones, finanzas, tecnología, riesgo o cumplimiento. No hace falta formación técnica: cada idea empieza con una analogía y la sigla llega después. Conviene haber pasado por Cómo funciona un banco, sobre todo por el capítulo «Detección de fraude», que da el mapa que aquí se profundiza. Los modelos de aprendizaje automático por dentro están en Aprendizaje automático y su vida en producción, en IA en producción (MLOps); la prevención de lavado, en Prevención de lavado y sanciones; la autorización de tarjetas y el mensaje ISO 8583, en Procesadores de tarjetas; 3-D Secure, en Pasarelas de pago; y el inicio de sesión y la biometría de la app, en Banca digital y omnicanal.</p>
     <p><b>Cómo está hecho.</b> Un banco mediano ficticio de la región, una clienta, la analista de su equipo de fraude y una banda de defraudadores recorren todo el curso. La clienta paga, compra en línea, transfiere y viaja; la banda roba datos, toma cuentas, engaña por teléfono y recluta mulas; la analista revisa lo que el motor marca. Cada capítulo sigue una jugada de la banda por una pieza del motor. Los laboratorios corren en la página con transacciones simuladas: escribes reglas, mueves umbrales, construyes perfiles, decides casos y miras al instante cuánto fraude detienes y a cuántas clientas honestas molestas. Los productos del mercado se nombran solo como ejemplos públicos, y los casos son genéricos.</p>
   </div>
@@ -53,33 +53,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> El adversario</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="el-guardia-que-decide"><span class="n">01</span><b>El guardia que decide en milisegundos: qué es un motor antifraude</b><p>Qué hace el motor, dónde se sienta entre el canal y el *core*, y por qué su trabajo es equilibrar pérdida y molestia.</p></div>
-    <div class="mod soon" data-id="tipos-de-fraude"><span class="n">02</span><b>Tipos de fraude: qué se roba y por dónde se entra</b><p>Tarjeta presente y no presente, toma de cuenta, ingeniería social, fraude en la solicitud y fraude interno, con la cadena de pasos de cada uno.</p></div>
+    <a class="mod" data-id="el-guardia-que-decide" href="01-el-guardia-que-decide.html"><span class="n">01</span><b>El guardia que decide en milisegundos: qué es un motor antifraude</b><p>Qué hace el motor, dónde se sienta entre el canal y las cuentas del banco, y por qué su trabajo es equilibrar pérdida y molestia.</p></a>
+    <a class="mod" data-id="tipos-de-fraude" href="02-tipos-de-fraude.html"><span class="n">02</span><b>Tipos de fraude: qué se roba y por dónde se entra</b><p>Tarjeta presente y no presente, toma de cuenta, ingeniería social, fraude en la solicitud y fraude interno, con la cadena de pasos de cada uno.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> Cómo decide el motor</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="el-flujo-en-tiempo-real"><span class="n">03</span><b>El flujo en tiempo real: evento, enriquecimiento, puntuación y decisión</b><p>Qué le llega al motor, qué le agrega, cómo lo puntúa y qué contesta, todo dentro del presupuesto de tiempo de la autorización.</p></div>
-    <div class="mod soon" data-id="reglas"><span class="n">04</span><b>Reglas: el conocimiento del experto escrito como condiciones</b><p>Cómo se escribe, se ordena, se prueba y se retira una regla, y por qué un motor con mil reglas es difícil de gobernar.</p></div>
-    <div class="mod soon" data-id="perfiles-de-comportamiento"><span class="n">05</span><b>Perfiles de comportamiento: lo normal de cada cliente</b><p>Cómo resume el motor la historia de cada clienta, comercio y dispositivo en variables que dicen qué es raro para ella.</p></div>
-    <div class="mod soon" data-id="modelos-y-puntuacion"><span class="n">06</span><b>Modelos y puntuación de riesgo: del umbral fijo a la probabilidad</b><p>Qué es una puntuación de riesgo, de dónde sale, por qué los fraudes son tan pocos y tan tardíos, y cómo conviven reglas y modelos.</p></div>
-    <div class="mod soon" data-id="la-decision"><span class="n">07</span><b>La decisión: aprobar, retar o rechazar</b><p>Qué hace el banco con la puntuación: dejar pasar, pedir una prueba más, frenar o revisar después, y qué pasa en cada camino.</p></div>
+    <a class="mod" data-id="el-flujo-en-tiempo-real" href="03-el-flujo-en-tiempo-real.html"><span class="n">03</span><b>El flujo en tiempo real: evento, enriquecimiento, puntuación y decisión</b><p>Qué le llega al motor, qué le agrega, cómo lo puntúa y qué contesta, todo dentro del presupuesto de tiempo de la autorización.</p></a>
+    <a class="mod" data-id="reglas" href="04-reglas.html"><span class="n">04</span><b>Reglas: el conocimiento del experto escrito como condiciones</b><p>Cómo se escribe, se ordena, se prueba y se retira una regla, qué cuenta una regla de velocidad y por qué 412 reglas sin dueño son un problema.</p></a>
+    <a class="mod" data-id="perfiles-de-comportamiento" href="05-perfiles-de-comportamiento.html"><span class="n">05</span><b>Perfiles de comportamiento: lo normal de cada cliente</b><p>Cómo resume el motor la historia de una clienta, un comercio, un dispositivo y una cuenta en variables que dicen qué es raro para cada uno, y cómo se actualizan con cada evento.</p></a>
+    <a class="mod" data-id="modelos-y-puntuacion" href="06-modelos-y-puntuacion.html"><span class="n">06</span><b>Modelos y puntuación de riesgo: del umbral fijo a la probabilidad</b><p>Qué es una puntuación de riesgo, de dónde sale, por qué las etiquetas llegan tarde, cómo se explica y cómo conviven el modelo y las reglas.</p></a>
+    <a class="mod" data-id="la-decision" href="07-la-decision.html"><span class="n">07</span><b>La decisión: aprobar, retar o rechazar</b><p>Qué hace el banco con la puntuación: la matriz de decisión, el reto, el rechazo con su código y las acciones que vienen después.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> El costo de equivocarse</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="falsos-positivos"><span class="n">08</span><b>Falsos positivos y su costo: dónde poner el umbral</b><p>Cómo se miden los aciertos y los errores del motor, qué cuesta cada uno y cómo se elige el umbral que menos le cuesta al banco y a la clienta.</p></div>
-    <div class="mod soon" data-id="casos-y-analistas"><span class="n">09</span><b>Casos y analistas: lo que la máquina marca y una persona decide</b><p>La cola de alertas, la investigación, el contacto con la clienta, el cierre del caso y cómo cada caso cerrado mejora el motor.</p></div>
-    <div class="mod soon" data-id="ajustar-sin-romper"><span class="n">10</span><b>Ajustar el motor sin romperlo: pruebas, campeón y retador, gobierno</b><p>Cómo se cambia una regla o un modelo en producción sin abrir una puerta al fraude ni bloquear a medio país.</p></div>
+    <a class="mod" data-id="falsos-positivos" href="08-falsos-positivos.html"><span class="n">08</span><b>Falsos positivos y su costo: dónde poner el umbral</b><p>Cómo se miden los aciertos y errores del motor, qué cuesta cada uno y cómo se elige el umbral que menos le cuesta al banco y a la clienta.</p></a>
+    <a class="mod" data-id="casos-y-analistas" href="09-casos-y-analistas.html"><span class="n">09</span><b>Casos y analistas: lo que la máquina marca y una persona decide</b><p>La cola de alertas, la pantalla de la analista, las llamadas, las etiquetas que enseñan al modelo y la regla que nace de un turno.</p></a>
+    <a class="mod" data-id="ajustar-sin-romper" href="10-ajustar-sin-romper.html"><span class="n">10</span><b>Ajustar el motor sin romperlo: pruebas, campeón y retador, gobierno</b><p>Cómo se cambia una regla o un modelo en producción: simulación con el pasado, modo silencioso, campeón y retador, control de cambios y evidencia para la auditoría.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> Fraude en los canales digitales</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="toma-de-cuenta"><span class="n">11</span><b>Toma de cuenta: dispositivo, sesión y comportamiento</b><p>Cómo se detecta que quien está dentro de la app no es la clienta: la huella del dispositivo, la sesión, los robots y la biometría conductual.</p></div>
-    <div class="mod soon" data-id="pagos-inmediatos-y-mulas"><span class="n">12</span><b>Pagos inmediatos, ingeniería social y cuentas mula</b><p>El fraude en que la clienta autoriza el pago engañada, las cuentas que reciben el dinero y la colaboración entre bancos para frenarlo a tiempo.</p></div>
+    <a class="mod" data-id="toma-de-cuenta" href="11-toma-de-cuenta.html"><span class="n">11</span><b>Toma de cuenta: dispositivo, sesión y comportamiento</b><p>Cómo se detecta que quien está dentro de la app no es la clienta: huella del dispositivo, señales de la sesión, biometría conductual, cambio de SIM, malware e identidades falsas.</p></a>
+    <a class="mod" data-id="pagos-inmediatos-y-mulas" href="12-pagos-inmediatos-y-mulas.html"><span class="n">12</span><b>Pagos inmediatos, ingeniería social y cuentas mula</b><p>El fraude en que la clienta autoriza el pago engañada, las señales que lo delatan, las cuentas mula, las redes vistas como grafos y los avisos entre bancos.</p></a>
   </div>
 </details>
 

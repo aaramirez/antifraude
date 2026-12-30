@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagos inmediatos y mulas · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="pagos-inmediatos-y-mulas">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 12</span><h1>Pagos inmediatos, ingeniería social y cuentas mula</h1><p class="lede">Viernes 17 de noviembre de 2028, 16:05. A Patricia la llaman desde un número que parece el del banco. Le dicen que su cuenta está en peligro y que debe pasar el dinero a una «cuenta segura». Este capítulo sigue esa llamada y la red que espera el dinero.</p><p class="descargas"><a href="12-pagos-inmediatos-y-mulas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Viernes 17 de noviembre de 2028, 16:05. Suena el teléfono de <b>Patricia Rojas</b>. En la pantalla aparece <b>0800-555-0200</b>, el número de Banco Ejemplo, que la banda <b>los Halcones</b> puede imitar. La voz es amable y preocupada: «Señora Rojas, hay movimientos sospechosos. Su cuenta está comprometida. Para protegerla tiene que pasar su dinero a una cuenta segura. Yo la guío».</p><p>La «cuenta segura» está en <b>Banco Ribereño</b>, a nombre de un tercero, y el monto que le pide son <b>2 400,00</b>. A las <b>16:11</b>, sin colgar, Patricia abre la app. Agrega el destinatario, escribe el monto y llega a la última pantalla: <b>Enviar</b>.</p><p>Nada de lo que hizo falló. Es su teléfono, su rostro, su clave, su red y su ciudad. La puerta funcionó perfectamente. ¿Qué puede hacer el banco antes de que ella toque el botón? Ese es el capítulo.</p></div></section>
+<section><h2>La analogía del billete que no vuelve: el pago inmediato no tiene marcha atrás</h2><div class="analogia"><b>Imagínalo así</b><p>Con una tarjeta, pagar es como dejar un vale en la tienda: durante días se puede discutir, anular o devolver. Con un pago inmediato, es como entregar un billete en la calle a alguien que sale corriendo. En el momento en que sale de tu mano, ya es suyo.</p></div><div class="prose"><p><b>PagoAhora</b>, la red de pagos inmediatos del país, acredita en segundos y la orden es <b>irrevocable</b> una vez acreditada (la red por dentro está en <a href="https://aaramirez.github.io/switch-transaccional/07-pagos-inmediatos.html" target="_blank" rel="noopener">Switch transaccional y pagos inmediatos</a>). Banco Ejemplo aplica límites para personas de <b>5 000 de día y 1 000 de 20:00 a 06:00</b>: los 2 400,00 de las 16:14 caben dentro.</p></div><figure class="fig fig-comparacion" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 440 246" role="img" aria-label="Con la tarjeta queda una ventana de días para reclamar el dinero; con el pago inmediato el dinero llega en segundos y la única ventana segura es antes de enviar.">
+<defs><marker id="af12-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af12-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af12-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af12-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af12-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af12-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af12-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="10" y="22" text-anchor="start" class="t t-b" style="font-size:13px">Tarjeta</text>
+<rect x="10" y="32" width="128" height="52" rx="8" class="c-red"/>
+<text x="74" y="62" text-anchor="middle" class="t" style="font-size:11.5px">autorizar</text>
+<path d="M140 58 L154 58" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-1-g)"/>
+<rect x="156" y="32" width="128" height="52" rx="8" class="c-red"/>
+<text x="220" y="62" text-anchor="middle" class="t" style="font-size:11.5px">liquidar: 1 a 2 días</text>
+<path d="M286 58 L300 58" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-1-g)"/>
+<rect x="302" y="32" width="128" height="52" rx="8" class="c-red"/>
+<text x="366" y="62" text-anchor="middle" class="t" style="font-size:11.5px">contracargo: semanas</text>
+<text x="10" y="138" text-anchor="start" class="t t-b" style="font-size:13px">Pago inmediato</text>
+<rect x="10" y="148" width="128" height="52" rx="8" class="c-apl"/>
+<text x="74" y="178" text-anchor="middle" class="t" style="font-size:11.5px">confirmar</text>
+<path d="M140 174 L154 174" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-1-g)"/>
+<rect x="156" y="148" width="128" height="52" rx="8" class="c-apl"/>
+<text x="220" y="178" text-anchor="middle" class="t" style="font-size:11.5px">acreditado: segundos</text>
+<path d="M286 174 L300 174" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-1-g)"/>
+<rect x="302" y="148" width="128" height="52" rx="8" class="c-apl"/>
+<text x="366" y="178" text-anchor="middle" class="t" style="font-size:11.5px">sin reverso</text>
+<text x="372" y="242" text-anchor="middle" class="t" style="font-size:11px">aquí no hay paso atrás</text>
+</svg></div><figcaption><b>Dos tiempos para corregir.</b> Con la tarjeta quedan días y existe el <b>contracargo</b> (<i>chargeback</i>, la devolución que el banco reclama al del comercio). Con el pago inmediato, el dinero llega antes de que la víctima cuelgue: solo se puede actuar <b>antes</b> de enviar, y después, con suerte, avisando al banco que recibe.</figcaption></figure></section>
+<section><h2>La estafa con pago autorizado: falso empleado del banco, falsa inversión, falso familiar</h2><div class="prose"><p>El <b>fraude de pago autorizado</b> (<b>APP</b>, <i>authorised push payment fraud</i>) es el que la propia víctima ejecuta. La <b>ingeniería social</b> (<i>social engineering</i>) no rompe sistemas: convence a las personas. El <a href="02-tipos-de-fraude.html">cap. 2</a> lo ubica en el mapa; aquí importa cómo se desarrolla.</p><div class="tbl"><table><thead><tr><th>Guion</th><th>Lo que despierta</th><th>Ritmo</th><th>Una frase típica</th></tr></thead><tbody><tr><td><b>Falso empleado</b> del banco</td><td>miedo</td><td>minutos, con prisa</td><td>«su cuenta está comprometida»</td></tr><tr><td><b>Falsa inversión</b></td><td>codicia</td><td>semanas de paciencia</td><td>«duplica tu dinero»</td></tr><tr><td><b>Falso familiar</b></td><td>afecto</td><td>urgencia en el día</td><td>«cambié de número, ayúdame hoy»</td></tr></tbody></table></div><p>Los tres terminan en la misma orden: la víctima envía con su propio teléfono.</p><p>Los ingredientes se repiten: <b>autoridad</b> (es el banco, la policía, un jefe), <b>urgencia</b> («tiene que ser ahora»), <b>aislamiento</b> («no cuelgue, no avise a nadie, los empleados pueden estar implicados») y <b>guion</b>. Los estafadores ensayan qué responder a las preguntas y los avisos que la víctima verá.</p><p>Hay dos hechos que conviene contar a cualquier persona: el banco <b>nunca</b> pide mover el dinero a una «cuenta segura», y el número que se ve en la pantalla <b>se puede falsificar</b>. Ante la duda, se cuelga y se llama al número impreso en la tarjeta.</p><p>En el Reino Unido, desde el <b>7 de octubre de 2024</b> los bancos deben reembolsar a muchas víctimas de APP, hasta <b>85 000 libras</b> por reclamo, repartiendo el costo entre quien envía y quien recibe (la norma la fija el <b>PSR</b>, <i>Payment Systems Regulator</i>, regulador de sistemas de pago). Eso cambia el cálculo: el banco que recibe también tiene un motivo para no abrir cuentas a mulas.</p></div></section>
+<section><h2>Las señales en la sesión: llamada en curso, prisa, beneficiario nuevo, monto inusual</h2><div class="prose"><p>La víctima autoriza todo, pero la <b>sesión</b> no es como las demás. Centinela mira, con un presupuesto de <b>150 ms</b> en PagoAhora:</p><div class="tbl"><table><thead><tr><th>Señal</th><th>Qué mide</th><th>Por qué pesa</th></tr></thead><tbody><tr><td><b>Llamada en curso</b></td><td>el teléfono informa que hay una llamada activa mientras se opera</td><td>muchas estafas se hacen por teléfono</td></tr><tr><td><b>Beneficiario nuevo</b></td><td>la cuenta destino nunca recibió un pago de esta persona; pesa más si tampoco de otros clientes</td><td>el dinero va a alguien que ella no conoce</td></tr><tr><td><b>Monto inusual</b></td><td>cuánto se aleja de lo que suele enviar a alguien nuevo</td><td>aquí, unas 7 veces la mayor transferencia que hizo a alguien nuevo en 90 días (343,00); su arriendo de 650,00 va siempre a la misma persona</td></tr><tr><td><b>Prisa y guion</b></td><td>pantallas saltadas, pasos en otro orden</td><td>alguien le dicta qué tocar</td></tr><tr><td><b>Dudas</b></td><td>borra, repite, se queda quieta y luego escribe</td><td>está recibiendo instrucciones</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 440 298" role="img" aria-label="Señales de una sesión que sugieren una estafa en curso: llamada activa, beneficiario nuevo, monto inusual, prisa y escritura vacilante o dictada. Ninguna basta sola.">
+<defs><marker id="af12-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af12-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af12-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af12-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af12-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af12-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af12-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="8" width="190" height="48" rx="8" class="c-fis"/>
+<text x="105" y="29" text-anchor="middle" class="t t-b" style="font-size:12px">Llamada en curso</text>
+<text x="105" y="44" text-anchor="middle" class="t" style="font-size:12px">mientras usa la app</text>
+<path d="M202 32 L250 147" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-2-g)"/>
+<rect x="10" y="65" width="190" height="48" rx="8" class="c-tra"/>
+<text x="105" y="86" text-anchor="middle" class="t t-b" style="font-size:12px">Beneficiario nuevo</text>
+<text x="105" y="101" text-anchor="middle" class="t" style="font-size:12px">recién creado</text>
+<path d="M202 89 L250 147" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-2-g)"/>
+<rect x="10" y="122" width="190" height="48" rx="8" class="c-red"/>
+<text x="105" y="143" text-anchor="middle" class="t t-b" style="font-size:12px">Monto inusual</text>
+<text x="105" y="158" text-anchor="middle" class="t" style="font-size:12px">para ella</text>
+<path d="M202 146 L250 147" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-2-g)"/>
+<rect x="10" y="179" width="190" height="48" rx="8" class="c-apl"/>
+<text x="105" y="200" text-anchor="middle" class="t t-b" style="font-size:12px">Prisa</text>
+<text x="105" y="215" text-anchor="middle" class="t" style="font-size:12px">salta pantallas</text>
+<path d="M202 203 L250 147" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-2-g)"/>
+<rect x="10" y="236" width="190" height="48" rx="8" class="c-enl"/>
+<text x="105" y="257" text-anchor="middle" class="t t-b" style="font-size:12px">Dudas</text>
+<text x="105" y="272" text-anchor="middle" class="t" style="font-size:12px">borra, repite, espera</text>
+<path d="M202 260 L250 147" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af12-2-g)"/>
+<rect x="252" y="110" width="178" height="74" rx="8" class="caja"/>
+<text x="341" y="136" text-anchor="middle" class="t t-b" style="font-size:12.5px">Juntas pesan</text>
+<text x="341" y="152" text-anchor="middle" class="t" style="font-size:12.5px">mucho más que</text>
+<text x="341" y="167" text-anchor="middle" class="t" style="font-size:12.5px">cada una</text>
+</svg></div><figcaption><b>Muchas señales débiles, una fuerte.</b> Cada señal por separado ocurre todos los días a gente honesta. Las cinco juntas, mientras alguien envía un monto grande a una cuenta desconocida, casi nunca.</figcaption></figure><div class="prose"><p>Ninguna permite acusar. Una persona puede estar hablando con su pareja mientras paga el alquiler. Por eso la respuesta no es «prohibir», sino <b>graduar</b>: una puntuación que sube con cada señal y una acción proporcional. Cómo se calculan las variables sobre lo «habitual» está en el <a href="05-perfiles-de-comportamiento.html">cap. 5</a>.</p></div></section>
+<section><h2>Mensajes que hacen pensar: avisos dinámicos y pausas de seguridad</h2><div class="analogia"><b>Imagínalo así</b><p>Un letrero fijo de «cuidado» en la puerta se vuelve invisible a la semana. Un conserje que se acerca y dice «¿usted conoce a quien le está pidiendo que baje a la calle a esta hora?» no se ignora igual.</p></div><div class="prose"><p>Un <b>aviso genérico</b> («Cuidado con los fraudes») aparece siempre y se cierra sin leer. Un <b>aviso dinámico</b> (<i>dynamic warning</i>) habla de lo que está pasando: usa las razones que el motor detectó. Para esta llamada, uno diría: <b>«El banco nunca te pide mover tu dinero a una cuenta segura»</b>.</p><p>Una <b>pausa de seguridad</b> (<i>cooling-off period</i>, período de enfriamiento) retiene la orden un tiempo. No es un rechazo: es darle a la clienta lo único que el estafador le quita, <b>tiempo</b> para colgar y preguntar. Otras herramientas:</p><ul><li><b>verificar el nombre del beneficiario</b> (<i>confirmation of payee</i>): antes de confirmar, la app muestra a nombre de quién está la cuenta y avisa si no coincide. En la zona euro es obligatoria en las transferencias desde el <b>9 de octubre de 2025</b> (Reglamento (UE) 2024/886);</li><li><b>preguntas dirigidas</b> («¿alguien te está pidiendo hacer esto ahora?»);</li><li><b>llamada del equipo</b> para montos altos.</li></ul><p>Cada fricción tiene un costo: la misma pantalla la ve la gente honesta. ¿Dónde y con qué intervenir? Decídelo tú.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La llamada del falso empleado</h3></div><p class="hint">Sigue la transferencia de Patricia paso a paso. En cada momento ves lo que hace ella y lo que ve el sistema. Elige cuándo intervenir y con qué, y mira cuánto dinero se salva y a cuántos clientes honestos alcanza la medida. Cuanto más avanza la llamada, más sabe el sistema, pero menos escucha ella.</p><style>
+[id="12-lab-1"] .af12a-t{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font:500 .9rem var(--f-display)}
+[id="12-lab-1"] .af12a-t b{font-family:var(--f-mono)}
+[id="12-lab-1"] label{display:grid;gap:4px;font:600 .84rem var(--f-display)}
+</style>
+<div class="af12a-t" id="af12a-v" aria-live="polite"></div>
+<label>Qué hace el banco en este momento<select id="af12a-s">
+<option value="nada">Dejar seguir</option>
+<option value="gen">Aviso genérico: «Cuidado con los fraudes»</option>
+<option value="din">Mensaje dinámico sobre lo que está pasando</option>
+<option value="pau">Pausa de 30 minutos, sin explicar</option>
+<option value="dp">Mensaje dinámico y pausa de 30 minutos</option>
+<option value="blo">Bloquear la operación y la app</option>
+</select></label>
+<div class="btns"><button type="button" class="primary" id="af12a-go">Aplicar y avanzar</button><button type="button" id="af12a-re">Empezar de nuevo</button></div>
+<div class="readout texto" id="af12a-r" aria-live="polite"><span>Elige una acción y avanza.</span></div>
+<p class="hint">Las tasas son simuladas: sirven para comparar, no para medir a ningún banco. Prueba la misma medida en momentos distintos: el sistema sabe más a cada paso, pero ella escucha menos.</p></div><div class="prose"><p>Lo que hizo Centinela: en PagoAhora tiene sus propios cortes, distintos de los de tarjeta (<a href="07-la-decision.html">cap. 7</a>): <b>envía</b> por debajo de 700, <b>avisa, confirma y pausa</b> de 700 a 949 y <b>no envía</b> desde 950. Al tocar «Enviar», a las 16:14, puntuó <b>884</b> y respondió con <b>aviso dinámico y pausa de 30 minutos</b>. La orden no salió a PagoAhora. A las 16:15, el caso entró en la cola de pagos inmediatos, que tiene una meta de atención de 5 minutos. Ese viernes Odalys cubre por rotación el turno de 10:00 a 18:00, así que le toca a ella, e intentó llamar: la línea de Patricia estaba ocupada con el falso empleado. A las <b>16:19</b>, Patricia leyó el mensaje otra vez, <b>colgó y llamó al 0800</b> ella misma. A las 16:22 canceló la orden. No se envió nada.</p></div><figure class="fig fig-flujo" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 476 546" role="img" aria-label="Secuencia de la estafa del falso empleado: llama a Patricia, ella abre la app con la llamada activa, Centinela puntúa 285, 540, 790 y 884, muestra un aviso y pausa 30 minutos, Odalys intenta llamar, Patricia cuelga y llama al 0800, cancela la orden, Odalys avisa a Banco Ribereño por PagoAhora y este bloquea la cuenta.">
+<defs><marker id="af12-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af12-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af12-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af12-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af12-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af12-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="2" y="8" width="64" height="44" rx="8" class="c-red"/>
+<text x="34" y="27" text-anchor="middle" class="t t-b" style="font-size:11px">Falso</text>
+<text x="34" y="41" text-anchor="middle" class="t t-b" style="font-size:11px">empleado</text>
+<rect x="70" y="8" width="64" height="44" rx="8" class="c-apl"/>
+<text x="102" y="34" text-anchor="middle" class="t t-b" style="font-size:11px">Patricia</text>
+<rect x="138" y="8" width="64" height="44" rx="8" class="c-fis"/>
+<text x="170" y="34" text-anchor="middle" class="t t-b" style="font-size:11px">App</text>
+<rect x="206" y="8" width="64" height="44" rx="8" class="c-red"/>
+<text x="238" y="34" text-anchor="middle" class="t t-b" style="font-size:11px">Centinela</text>
+<rect x="274" y="8" width="64" height="44" rx="8" class="c-tra"/>
+<text x="306" y="34" text-anchor="middle" class="t t-b" style="font-size:11px">Odalys</text>
+<rect x="342" y="8" width="64" height="44" rx="8" class="c-fis"/>
+<text x="374" y="27" text-anchor="middle" class="t t-b" style="font-size:11px">Pago-</text>
+<text x="374" y="41" text-anchor="middle" class="t t-b" style="font-size:11px">Ahora</text>
+<rect x="410" y="8" width="64" height="44" rx="8" class="c-enl"/>
+<text x="442" y="27" text-anchor="middle" class="t t-b" style="font-size:11px">Banco</text>
+<text x="442" y="41" text-anchor="middle" class="t t-b" style="font-size:11px">Ribereño</text>
+<line x1="34" y1="52" x2="34" y2="538" class="vida"/>
+<line x1="102" y1="52" x2="102" y2="538" class="vida"/>
+<line x1="170" y1="52" x2="170" y2="538" class="vida"/>
+<line x1="238" y1="52" x2="238" y2="538" class="vida"/>
+<line x1="306" y1="52" x2="306" y2="538" class="vida"/>
+<line x1="374" y1="52" x2="374" y2="538" class="vida"/>
+<line x1="442" y1="52" x2="442" y2="538" class="vida"/>
+<line x1="4" y1="62" x2="472" y2="62" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="472" y="75" text-anchor="end" class="t t-b" style="font-size:11px;paint-order:stroke;stroke:var(--card);stroke-width:5px">La llamada</text>
+<text x="120" y="92" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">① 16:05 llama: «su cuenta</text>
+<text x="120" y="106" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">está comprometida»</text>
+<path d="M38 113 L98 113" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af12-3-red)"/>
+<text x="136" y="134" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">② 16:11 abre la app</text>
+<path d="M106 141 L166 141" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af12-3-apl)"/>
+<text x="204" y="162" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">③ sesión: 285</text>
+<path d="M174 169 L234 169" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af12-3-fis)"/>
+<text x="204" y="190" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">④ 16:12 destinatario: 540</text>
+<path d="M174 197 L234 197" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af12-3-fis)"/>
+<text x="204" y="218" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑤ 16:13 monto: 790</text>
+<path d="M174 225 L234 225" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af12-3-fis)"/>
+<text x="204" y="246" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑥ 16:14 «Enviar»: 884</text>
+<path d="M174 253 L234 253" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af12-3-fis)"/>
+<line x1="4" y1="266" x2="472" y2="266" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="472" y="279" text-anchor="end" class="t t-b" style="font-size:11px;paint-order:stroke;stroke:var(--card);stroke-width:5px">El freno</text>
+<text x="204" y="292" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑦ aviso y pausa de 30 min</text>
+<path d="M234 299 L174 299" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af12-3-red)"/>
+<rect x="252" y="309" width="140" height="24" rx="7" class="caja"/>
+<text x="322" y="325" text-anchor="middle" class="t" style="font-size:11.5px">la orden no sale</text>
+<text x="272" y="354" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑧ 16:15 caso</text>
+<path d="M242 361 L302 361" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af12-3-red)"/>
+<text x="204" y="382" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑨ llama: línea ocupada</text>
+<path d="M302 389 L106 389" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af12-3-tra)"/>
+<rect x="10" y="405" width="210" height="24" rx="7" class="c-apl"/>
+<text x="115" y="421" text-anchor="middle" class="t" style="font-size:11.5px">⑩ 16:19 cuelga y llama al 0800</text>
+<line x1="4" y1="434" x2="472" y2="434" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="472" y="447" text-anchor="end" class="t t-b" style="font-size:11px;paint-order:stroke;stroke:var(--card);stroke-width:5px">El cierre</text>
+<text x="136" y="462" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑪ 16:22 cancela</text>
+<path d="M106 469 L166 469" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af12-3-apl)"/>
+<text x="374" y="490" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑫ 16:24 aviso: mula</text>
+<path d="M310 497 L370 497" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af12-3-tra)"/>
+<path d="M378 497 L438 497" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af12-3-tra)"/>
+<text x="374" y="522" text-anchor="middle" class="t" style="font-size:11.5px;paint-order:stroke;stroke:var(--card);stroke-width:5px">⑬ 16:31 bloqueada</text>
+<path d="M438 529 L310 529" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af12-3-enl)"/>
+</svg></div><figcaption><b>La estafa del falso empleado, de la llamada al bloqueo.</b> Los participantes van arriba y el tiempo baja. ① a ⑥ son la llamada y la sesión: la puntuación sube con cada pantalla (285, 540, 790 y 884). ⑦ a ⑩ son el freno: aviso, pausa, caso y la llamada de Patricia al banco. ⑪ a ⑬ cierran: se cancela la orden, se avisa al banco que iba a recibir y ese banco bloquea la cuenta. La línea punteada es un intento o una respuesta. Los avisos entre bancos se ven más adelante.</figcaption></figure></section>
+<section><h2>La cuenta mula: quién la abre, cómo se recluta y cómo se mueve el dinero en cadena</h2><div class="prose"><p>Del otro lado hay una <b>cuenta mula</b> (<i>money mule account</i>): una cuenta que recibe dinero robado y lo reenvía. La abre alguien que presta su nombre por una comisión, alguien engañado («trabajo desde casa moviendo pagos») o alguien que no existe (una identidad sintética, <a href="11-toma-de-cuenta.html">cap. 11</a>). La agencia policial europea <b>Europol</b> advierte que la mayoría de las transferencias de mulas que identifican sus operaciones está vinculada con el delito informático.</p><p>La cadena suele ser corta y rápida: la primera cuenta recibe, reparte a otras dos y en minutos el dinero sale como efectivo o a otro país.</p></div><figure class="fig fig-flujo" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 440 330" role="img" aria-label="Cadena de cuentas mula: el dinero de la víctima llega a una primera cuenta, se reparte en dos y termina en efectivo o en otro país, cada salto en minutos.">
+<defs><marker id="af12-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af12-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af12-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af12-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af12-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af12-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af12-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="150" y="6" width="140" height="42" rx="8" class="c-red"/>
+<text x="220" y="32" text-anchor="middle" class="t t-b" style="font-size:12.5px">Víctima</text>
+<path d="M220 50 L220 80" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af12-4-apl)"/>
+<rect x="140" y="82" width="160" height="46" rx="8" class="c-apl"/>
+<text x="220" y="102" text-anchor="middle" class="t t-b" style="font-size:12px">Mula 1</text>
+<text x="220" y="117" text-anchor="middle" class="t" style="font-size:12px">primera en recibir</text>
+<path d="M180 130 L116 166" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af12-4-apl)"/>
+<path d="M260 130 L324 166" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af12-4-apl)"/>
+<rect x="36" y="168" width="150" height="46" rx="8" class="c-tra"/>
+<text x="111" y="188" text-anchor="middle" class="t t-b" style="font-size:12px">Mula 2a</text>
+<text x="111" y="203" text-anchor="middle" class="t" style="font-size:12px">reenvía</text>
+<rect x="254" y="168" width="150" height="46" rx="8" class="c-tra"/>
+<text x="329" y="188" text-anchor="middle" class="t t-b" style="font-size:12px">Mula 2b</text>
+<text x="329" y="203" text-anchor="middle" class="t" style="font-size:12px">reenvía</text>
+<path d="M111 216 L111 252" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af12-4-fis)"/>
+<path d="M329 216 L329 252" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af12-4-fis)"/>
+<rect x="36" y="254" width="150" height="40" rx="8" class="c-fis"/>
+<text x="111" y="278" text-anchor="middle" class="t t-b" style="font-size:12.5px">Efectivo</text>
+<rect x="254" y="254" width="150" height="40" rx="8" class="c-fis"/>
+<text x="329" y="278" text-anchor="middle" class="t t-b" style="font-size:12.5px">Otro país</text>
+<text x="220" y="318" text-anchor="middle" class="t" style="font-size:12px">Cada flecha baja lo que todavía se puede recuperar</text>
+</svg></div><figcaption><b>La cadena.</b> Cada salto parte el dinero y lo aleja. El banco de la víctima solo ve el primer salto; los siguientes pasan por otros bancos. Cuanto antes se avise, más queda en alguna cuenta.</figcaption></figure><div class="prose"><p>Lo que puede hacer el banco que <b>recibe</b>: vigilar las cuentas nuevas o dormidas que de golpe reciben y reenvían, y <b>retener unos minutos el primer pago saliente</b> cuando el perfil se parece al de una mula. Mira lo que esos minutos valen.</p></div><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cadena de mulas</h3></div><p class="hint">Imagina que los 2 400,00 salieron. Retrasa el primer pago saliente de la primera cuenta, mueve cuánto tarda el aviso en congelar las cuentas, apuesta cuánto retraso hace falta y corre la cadena.</p><style>
+[id="12-lab-3"] .af12c-h{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 80px;gap:8px;align-items:center;font:500 .82rem var(--f-display)}
+[id="12-lab-3"] .af12c-b{height:16px;border-radius:6px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+[id="12-lab-3"] .af12c-b i{display:block;height:100%}
+[id="12-lab-3"] .af12c-h b{font-family:var(--f-mono);text-align:right}
+[id="12-lab-3"] .af12c-l{display:grid;gap:6px}
+[id="12-lab-3"] input[type=number]{width:7rem;font:600 1rem var(--f-mono);padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+</style>
+<div class="ctls">
+<label class="ctl">Retraso del primer pago saliente<output id="af12c-r-o"></output><input type="range" id="af12c-r" min="0" max="40" step="1" value="0"></label>
+<label class="ctl">Minutos hasta que el aviso congela las cuentas<output id="af12c-a-o"></output><input type="range" id="af12c-a" min="1" max="40" step="1" value="20"></label>
+</div>
+<p class="hint">Supón que los 2 400,00 salieron a las 16:14. Antes de correr: con el aviso a los 20 minutos, ¿cuánto retraso hace falta para recuperarlo todo?</p>
+<div class="btns"><input type="number" id="af12c-g" min="0" max="60" placeholder="minutos" aria-label="Tu predicción de minutos"><button type="button" class="primary" id="af12c-go">Correr la cadena</button></div>
+<div class="af12c-l" id="af12c-l"></div>
+<div class="readout texto" id="af12c-x" aria-live="polite"><span>Aún no se corrió.</span></div></div></section>
+<section><h2>Redes de fraude: ver las relaciones entre cuentas, dispositivos y teléfonos como un grafo</h2><div class="prose"><p>Una mula sola parece un cliente cualquiera. Lo que delata a la red es lo que sus cuentas <b>comparten</b>: un teléfono de contacto, un dispositivo, una dirección. Eso se dibuja como un <b>grafo</b> (<i>graph</i>): <b>nodos</b> (<i>nodes</i>; cosas: cuentas, teléfonos, dispositivos) unidos por <b>aristas</b> (<i>edges</i>; relaciones: «usa», «le transfirió»). La matemática y las medidas de importancia están en <a href="https://aaramirez.github.io/aprendizaje-estadistico/13-grafos-contra-el-fraude.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 13</a>, con otra red simulada.</p></div><figure class="fig fig-esquema" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 440 300" role="img" aria-label="Cómo se arma un grafo de relaciones: las cuentas se unen con el teléfono y el dispositivo que usan; dos cuentas que no se conocen quedan unidas a través de un mismo aparato.">
+<defs><marker id="af12-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af12-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af12-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af12-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af12-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af12-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af12-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M70 70 L150 120" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M70 180 L150 120" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M150 120 L240 150" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M240 150 L330 120" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M330 120 L390 60" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M330 120 L390 190" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<circle cx="70" cy="70" r="17" class="c-red"/>
+<text x="70" y="74" text-anchor="middle" class="t t-b" style="font-size:11px">A</text>
+<circle cx="70" cy="180" r="17" class="c-red"/>
+<text x="70" y="184" text-anchor="middle" class="t t-b" style="font-size:11px">B</text>
+<rect x="133" y="103" width="34" height="34" rx="4" class="c-enl"/>
+<text x="150" y="124" text-anchor="middle" class="t t-b" style="font-size:11px">tel</text>
+<path d="M240 129L261 150L240 171L219 150Z" class="c-apl"/>
+<text x="240" y="154" text-anchor="middle" class="t t-b" style="font-size:11px">disp</text>
+<circle cx="330" cy="120" r="17" class="c-red"/>
+<text x="330" y="124" text-anchor="middle" class="t t-b" style="font-size:11px">C</text>
+<circle cx="390" cy="60" r="17" class="c-red"/>
+<text x="390" y="64" text-anchor="middle" class="t t-b" style="font-size:11px">D</text>
+<circle cx="390" cy="190" r="17" class="c-red"/>
+<text x="390" y="194" text-anchor="middle" class="t t-b" style="font-size:11px">E</text>
+<circle cx="24" cy="244" r="9" class="c-red"/>
+<text x="40" y="248" text-anchor="start" class="t" style="font-size:12px">cuenta</text>
+<rect x="140" y="235" width="18" height="18" rx="3" class="c-enl"/>
+<text x="166" y="248" text-anchor="start" class="t" style="font-size:12px">teléfono</text>
+<path d="M286 233L297 244L286 255L275 244Z" class="c-apl"/>
+<text x="304" y="248" text-anchor="start" class="t" style="font-size:12px">dispositivo</text>
+<text x="220" y="286" text-anchor="middle" class="t" style="font-size:12px">Un nodo puede unir grupos que parecen no tener relación</text>
+</svg></div><figcaption><b>De registros sueltos a relaciones.</b> Las cuentas A, B y C no se conocen entre sí, pero C comparte un dispositivo con quien comparte un teléfono con las otras dos. Mirada fila por fila, la tabla no lo dice.</figcaption></figure><div class="prose"><p>Aurora estudia la red de los Halcones: <b>31 cuentas mula en 4 bancos</b> (Banco Ejemplo, Banco Ribereño, Banco Meridiano y Banco Albatros). Los teléfonos y dispositivos de las cuentas de otros bancos se conocen por lo que los cuatro aportaron a la lista compartida. Están unidas por <b>6 teléfonos</b> y <b>3 dispositivos</b>. A simple vista parecen seis grupos sin nada en común. Explórala y encuentra qué los une.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Red de mulas</h3></div><p class="hint">Toca cuentas, teléfonos y dispositivos para ver sus conexiones. Corta un nodo y mira en cuántos grupos queda la red. Cuando creas saber cuál conecta a la banda, pulsa «Este conecta a la banda».</p><style>
+[id="12-lab-2"] svg{width:100%;height:auto;display:block;touch-action:manipulation;max-width:560px;margin:0 auto}
+[id="12-lab-2"] .af12b-n{cursor:pointer}
+[id="12-lab-2"] .af12b-n text{font:700 11px var(--f-mono);fill:var(--ink);pointer-events:none}
+[id="12-lab-2"] .af12b-n .af12b-f{fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.5}
+[id="12-lab-2"] .af12b-n.t .af12b-f{fill:var(--c-enl-s);stroke:var(--c-enl)}
+[id="12-lab-2"] .af12b-n.d .af12b-f{fill:var(--c-apl-s);stroke:var(--c-apl)}
+[id="12-lab-2"] .af12b-n.sel .af12b-f{stroke:var(--ink);stroke-width:3.5}
+[id="12-lab-2"] .af12b-n.cortado{opacity:.2}
+[id="12-lab-2"] .af12b-n.fuera .af12b-f{fill:var(--c-fis-s);stroke:var(--c-fis)}
+[id="12-lab-2"] .af12b-e{stroke:var(--muted);stroke-width:1.1}
+[id="12-lab-2"] .af12b-e.ed{stroke:var(--c-apl)}
+[id="12-lab-2"] .af12b-n:focus{outline:none}
+[id="12-lab-2"] .af12b-n:focus .af12b-f{stroke:var(--accent);stroke-width:3.5}
+</style>
+<p class="hint">Círculos: cuentas. Cuadrados: teléfonos registrados. Rombos: dispositivos. Toca un nodo para ver sus conexiones (las de los dispositivos aparecen al tocarlos, a ellos o a una cuenta). Con «Cortar» lo sacas de la red.</p>
+<div class="btns"><button type="button" id="af12b-cut">Cortar el nodo elegido</button><button type="button" id="af12b-ans">Este conecta a la banda</button><button type="button" id="af12b-re">Restaurar</button></div>
+<div class="readout texto" id="af12b-r" aria-live="polite"><span>Elige un nodo.</span></div>
+<svg id="af12b-g" viewBox="0 0 440 600" role="group" aria-label="Grafo simulado de 31 cuentas, 6 teléfonos y 3 dispositivos"></svg></div><div class="prose"><p>Hay una trampa frecuente: el nodo con más conexiones no siempre es el que sostiene la red. En un banco real, el teléfono de una oficina o la dirección de un edificio también tienen muchas. Y que un nodo conecte no lo vuelve culpable: sirve para <b>priorizar</b> la revisión de una persona, no para condenar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Quién sostiene la telaraña</h3></div><p>En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af12_red.py</code>. Usa el mismo grafo del laboratorio y solo la biblioteca estándar.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># La red de los Halcones: quién sostiene la telaraña.</span>
+<span class="ln">from collections import deque</span>
+<span class="ln"></span>
+<span class="ln">TAMAÑOS = {"T4": 9, "T1": 5, "T2": 4, "T3": 6, "T5": 4, "T6": 3}   # cuentas por teléfono</span>
+<span class="ln">aristas, cuentas, grupos, n = [], [], {}, 0</span>
+<span class="ln">for telefono, cuantas in TAMAÑOS.items():</span>
+<span class="ln">    grupos[telefono] = []</span>
+<span class="ln">    for _ in range(cuantas):</span>
+<span class="ln">        n += 1</span>
+<span class="ln">        c = f"C{n}"</span>
+<span class="ln">        cuentas.append(c)</span>
+<span class="ln">        grupos[telefono].append(c)</span>
+<span class="ln">        aristas.append((c, telefono))</span>
+<span class="ln">for i, telefono in zip((2, 4, 1, 3, 0, 2), TAMAÑOS):                # una cuenta de cada grupo</span>
+<span class="ln">    aristas.append((grupos[telefono][i], "D3"))</span>
+<span class="ln">aristas += [(grupos["T4"][i], "D1") for i in (0, 4, 5, 7)]</span>
+<span class="ln">aristas += [(grupos["T3"][i], "D2") for i in (0, 1, 4)]</span>
+<span class="ln"></span>
+<span class="ln">vecinos = {}</span>
+<span class="ln">for a, b in aristas:</span>
+<span class="ln">    vecinos.setdefault(a, set()).add(b)</span>
+<span class="ln">    vecinos.setdefault(b, set()).add(a)</span>
+<span class="ln"></span>
+<span class="ln">def grupos_sin(quitado):</span>
+<span class="ln">    """Cuentas por componente conexo después de quitar un nodo (recorrido en anchura)."""</span>
+<span class="ln">    visto, tamaños = {quitado}, []</span>
+<span class="ln">    for inicio in vecinos:</span>
+<span class="ln">        if inicio in visto:</span>
+<span class="ln">            continue</span>
+<span class="ln">        cola, cuantas = deque([inicio]), 0</span>
+<span class="ln">        visto.add(inicio)</span>
+<span class="ln">        while cola:</span>
+<span class="ln">            u = cola.popleft()</span>
+<span class="ln">            cuantas += u.startswith("C")</span>
+<span class="ln">            for v in vecinos[u] - visto:</span>
+<span class="ln">                visto.add(v)</span>
+<span class="ln">                cola.append(v)</span>
+<span class="ln">        if cuantas:</span>
+<span class="ln">            tamaños.append(cuantas)</span>
+<span class="ln">    return sorted(tamaños, reverse=True)</span>
+<span class="ln"></span>
+<span class="ln">entidades = [x for x in vecinos if not x.startswith("C")]</span>
+<span class="ln">print(f"{len(cuentas)} cuentas, {len(entidades)} teléfonos y dispositivos, {len(aristas)} aristas")</span>
+<span class="ln">print("Más conexiones (grado):",</span>
+<span class="ln">      sorted(entidades, key=lambda x: -len(vecinos[x]))[:3])</span>
+<span class="ln">print(f"{'nodo':5}{'grado':&gt;6}{'separadas':&gt;11}  grupos que quedan")</span>
+<span class="ln">for x in sorted(entidades, key=lambda x: (len(cuentas) - grupos_sin(x)[0]), reverse=True):</span>
+<span class="ln">    g = grupos_sin(x)</span>
+<span class="ln">    print(f"{x:5}{len(vecinos[x]):6}{len(cuentas) - g[0]:11}  {g}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 49 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python af12_red.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 af12_red.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Antes de correrlo, predice si el nodo de más conexiones será el que más cuentas separa.</span></li><li><span>Agrega una arista <code>("C1", "D2")</code> y mira si cambia el resultado.</span></li></ol><p><b>Qué observar:</b> salen 31 cuentas, 9 entidades y 44 aristas. El teléfono <code>T4</code> tiene más conexiones (9), pero cortarlo separa solo 8 cuentas. El dispositivo <code>D3</code>, con 6, separa 22 y deja la red en seis grupos de 9, 6, 5, 4, 4 y 3. Ese es el puente. Los nodos <code>D1</code> y <code>D2</code>, que viven dentro de un solo grupo, no separan ninguna.</p></div></section>
+<section><h2>Compartir entre bancos: consorcios, listas compartidas y avisos por la red de pagos inmediatos</h2><div class="prose"><p>Ningún banco ve toda la cadena. Por eso se comparte:</p><ul><li><b>Aviso directo</b>: el banco de la víctima pide al que recibe que congele la cuenta. Banco Ejemplo lo hace por el canal de avisos de PagoAhora. En el mundo de la mensajería <b>ISO 20022</b> (el estándar internacional de mensajes financieros), pedir la devolución de un pago enviado tiene su propio mensaje, <code>camt.056</code>.</li><li><b>Listas y consorcios</b> (<i>consortia</i>): cuentas, dispositivos o identidades ya confirmados como fraude, que muchos miembros pueden consultar. En el Reino Unido, <b>Cifas</b> mantiene una base nacional de este tipo.</li><li><b>Devolución y rastreo</b>: en Brasil, el <b>MED</b> (<i>Mecanismo Especial de Devolução</i>, mecanismo especial de devolución) de <b>Pix</b>, los pagos inmediatos de ese país, permite, desde su segunda versión (2026), seguir el dinero por varias cuentas (<a href="https://aaramirez.github.io/banca/23-deteccion-de-fraude.html" target="_blank" rel="noopener">Banca, cap. 23</a>).</li></ul></div><figure class="fig fig-flujo" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 440 424" role="img" aria-label="Secuencia del aviso entre bancos: Banco Ejemplo detecta la cuenta mula, envía el aviso por el canal de avisos de PagoAhora, Banco Ribereño la bloquea y responde, y el dato pasa a las listas compartidas con motivo y caducidad.">
+<defs><marker id="af12-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af12-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af12-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af12-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af12-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af12-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af12-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="25.0" y="8" width="80" height="46" rx="8" class="c-red"/>
+<text x="65" y="28" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco</text>
+<text x="65" y="42" text-anchor="middle" class="t" style="font-size:11.5px">Ejemplo</text>
+<line x1="65" y1="54" x2="65" y2="416" class="vida"/>
+<rect x="150.0" y="8" width="80" height="46" rx="8" class="c-fis"/>
+<text x="190" y="35" text-anchor="middle" class="t t-b" style="font-size:11.5px">PagoAhora</text>
+<line x1="190" y1="54" x2="190" y2="416" class="vida"/>
+<rect x="260.0" y="8" width="80" height="46" rx="8" class="c-enl"/>
+<text x="300" y="28" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco</text>
+<text x="300" y="42" text-anchor="middle" class="t" style="font-size:11.5px">Ribereño</text>
+<line x1="300" y1="54" x2="300" y2="416" class="vida"/>
+<rect x="350.0" y="8" width="80" height="46" rx="8" class="c-tra"/>
+<text x="390" y="28" text-anchor="middle" class="t t-b" style="font-size:11.5px">Lista</text>
+<text x="390" y="42" text-anchor="middle" class="t" style="font-size:11.5px">común</text>
+<line x1="390" y1="54" x2="390" y2="416" class="vida"/>
+<rect x="8" y="68" width="182" height="26" rx="8" class="c-red"/>
+<text x="99" y="85" text-anchor="middle" class="t" style="font-size:11.5px">① pago frenado y caso</text>
+<text x="128" y="122" text-anchor="middle" class="t" style="font-size:11.5px">② aviso: cuenta destino</text>
+<path d="M69 127 L186 127" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af12-6-red)"/>
+<text x="245" y="165" text-anchor="middle" class="t" style="font-size:11.5px">③ reenvía el aviso</text>
+<path d="M194 170 L296 170" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af12-6-fis)"/>
+<rect x="196" y="197" width="208" height="26" rx="8" class="c-enl"/>
+<text x="300" y="214" text-anchor="middle" class="t" style="font-size:11.5px">④ revisa y bloquea</text>
+<text x="245" y="251" text-anchor="middle" class="t" style="font-size:11.5px">⑤ respuesta: bloqueada</text>
+<path d="M296 256 L194 256" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af12-6-enl)"/>
+<text x="128" y="294" text-anchor="middle" class="t" style="font-size:11.5px">⑥ respuesta</text>
+<path d="M186 299 L69 299" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#af12-6-fis)"/>
+<text x="228" y="337" text-anchor="middle" class="t" style="font-size:11.5px">⑦ anotar con fecha y motivo</text>
+<path d="M69 342 L386 342" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af12-6-tra)"/>
+<rect x="120" y="369" width="314" height="26" rx="8" class="caja"/>
+<text x="277" y="386" text-anchor="middle" class="t" style="font-size:11.5px">⑧ caduca o se puede reclamar</text>
+</svg></div><figcaption><b>El aviso en la tarde del 17.</b> ① El pago quedó frenado. ② Banco Ejemplo envía el aviso sobre la cuenta destino ③ a través de PagoAhora; ④ Banco Ribereño revisa y bloquea; ⑤ y ⑥ responde; ⑦ la cuenta queda anotada en la lista compartida con motivo y fecha, y ⑧ esa anotación caduca o se puede reclamar.</figcaption></figure><div class="prose"><p>El tiempo del caso: a las <b>16:24</b> Odalys marca la cuenta destino como mula y envía el aviso; a las <b>16:31</b> Banco Ribereño responde que la bloqueó. Como no salió nada de la cuenta de Patricia, el aviso sirve a la siguiente víctima.</p><p>Compartir tiene límites: hay secreto bancario y datos personales, así que cada lista necesita fecha, motivo, plazo y un camino para reclamar, porque una cuenta marcada por error deja a una persona fuera del sistema. Lo que además es obligación de <b>prevención de lavado</b> (reportar operaciones sospechosas) está en <a href="https://aaramirez.github.io/prevencion-de-lavado/temario.html" target="_blank" rel="noopener">Prevención de lavado y sanciones</a>.</p></div><div class="ml"><b>En la práctica</b><p>Si una clienta llama diciendo «me pidieron pasar el dinero», nadie del banco debe discutir con ella ni culparla: que cuelgue, que marque el número impreso y que se frene la orden. Entrena al centro de contacto con los guiones de la estafa: la víctima suele defender al estafador porque cree que la está ayudando.</p></div><div class="caso"><b>Un caso real</b><p>Un banco de la región suele descubrir sus mulas por el patrón, no por la denuncia: cuentas recién abiertas que reciben varios pagos de personas sin relación y retiran en minutos. Congelarlas rápido protege a las siguientes víctimas, aunque la primera ya no recupere todo.</p></div><div class="prose"><p>A fondo: <a href="https://aaramirez.github.io/aprendizaje-estadistico/13-grafos-contra-el-fraude.html" target="_blank" rel="noopener">Aprendizaje automático, cap. 13 «Grafos y redes para detectar fraude»</a>.</p><p><b>Lo que te llevas:</b> cuando el pago es inmediato, el motor tiene que proteger también a la clienta de sí misma y seguir el dinero más allá de su propio banco.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la huella del dispositivo y la biometría no detienen el fraude del falso empleado?</summary><p>Porque quien actúa es la propia clienta, desde su teléfono y con su rostro: lo que falla es la intención.</p></details><details><summary>¿Qué hace distinto un aviso dinámico de uno genérico?</summary><p>Habla de lo que el motor está viendo en esta operación, en vez de repetir un texto fijo que se cierra sin leer.</p></details><details><summary>¿Para qué sirve una pausa de 30 minutos?</summary><p>Para darle tiempo a la clienta de colgar y preguntar, que es lo que la estafa le quita.</p></details><details><summary>¿Qué es una cuenta mula?</summary><p>Una cuenta que recibe dinero robado y lo reenvía, prestada, engañada o creada con una identidad falsa.</p></details><details><summary>¿Por qué el nodo con más conexiones no siempre es el que conecta la red?</summary><p>Porque puede estar dentro de un solo grupo; importa qué se desconecta al quitarlo.</p></details><details><summary>¿Qué permite el aviso entre bancos?</summary><p>Congelar la cuenta destino antes de que el dinero salga y proteger a otras víctimas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se falsifica el número que aparece en la pantalla del teléfono y qué es STIR/SHAKEN?<small>Pista: busca «caller ID spoofing STIR SHAKEN».</small></li><li>¿Qué pena o responsabilidad tiene en tu país quien presta su cuenta como mula?<small>Pista: busca «money mule» y el nombre de tu país.</small></li><li>¿Qué contiene el mensaje <code>camt.056</code> y quién puede rechazar la devolución?<small>Pista: busca «ISO 20022 camt.056 recall».</small></li><li>¿Qué es la confirmación del beneficiario en un pago SEPA y qué respuestas puede dar?<small>Pista: busca «verification of payee close match».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections" target="_blank" rel="noopener">PSR: protección y reembolso ante fraudes de pago autorizado (inglés) <small>regulador</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/reg/2024/886/oj" target="_blank" rel="noopener">Reglamento (UE) 2024/886 sobre transferencias inmediatas <small>norma</small></a><a class="vid" href="https://www.europol.europa.eu/operations-services-and-innovation/public-awareness-and-prevention-guides/money-muling" target="_blank" rel="noopener">Europol: las mulas de dinero (inglés) <small>lectura</small></a><a class="vid" href="https://www.cifas.org.uk/" target="_blank" rel="noopener">Cifas: la base compartida de fraude del Reino Unido (inglés) <small>consorcio</small></a><a class="vid" href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-02/novas-regras-de-seguranca-do-pix-entram-em-vigor-veja-mudancas" target="_blank" rel="noopener">Brasil: nuevas reglas de seguridad de Pix (portugués) <small>noticia oficial</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const fmt=(v,d)=>{const [e,f]=v.toFixed(d).split('.');return e.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+  const PASOS=[
+    {h:'16:11',p:'Patricia abre la app mientras habla por teléfono.',s:'Llamada en curso. Teléfono, red y ubicación de siempre.',pt:285,f:0.35,h2:1,q:600},
+    {h:'16:12',p:'Agrega un destinatario nuevo: una cuenta de Banco Ribereño a nombre de un tercero.',s:'Llamada en curso y beneficiario que ningún cliente del banco había usado.',pt:540,f:0.65,h2:0.95,q:150},
+    {h:'16:13',p:'Escribe el monto: 2 400,00.',s:'Además, el monto es unas 7 veces la mayor transferencia que hizo a alguien nuevo en 90 días.',pt:790,f:0.9,h2:0.85,q:40},
+    {h:'16:14',p:'Toca «Enviar».',s:'La orden está lista para salir por PagoAhora. Todavía no salió.',pt:884,f:1,h2:0.55,q:12}];
+  // f: cuánto acierta la medida con lo que el sistema ya sabe; h2: cuánto escucha todavía la víctima
+  const BASE={gen:0.05,din:0.3,pau:0.45,dp:0.8,blo:0.55};
+  let k=0,fin=false;
+  function vista(){
+    const p=PASOS[k];
+    $('#af12a-v').innerHTML='<span><b>'+p.h+'</b> · Lo que hace ella: '+p.p+'</span><span>Lo que ve el sistema: '+p.s+'</span><span>Puntuación en este momento: <b>'+p.pt+'</b> de 999</span>';
+  }
+  function reset(){k=0;fin=false;vista();$('#af12a-s').value='nada';$('#af12a-go').disabled=false;$('#af12a-r').innerHTML='<span>Elige una acción y avanza.</span>';}
+  $('#af12a-go').addEventListener('click',()=>{
+    if(fin)return;
+    const a=$('#af12a-s').value,p=PASOS[k];
+    if(a==='nada'){
+      if(k<PASOS.length-1){k++;vista();$('#af12a-r').innerHTML='<span>Dejaste seguir. La llamada continúa.</span>';return;}
+      fin=true;$('#af12a-go').disabled=true;
+      $('#af12a-r').innerHTML='<span class="warn">El pago salió: 2 400,00 perdidos, y en PagoAhora no hay reverso.</span>';return;
+    }
+    fin=true;$('#af12a-go').disabled=true;
+    const e=Math.min(0.95,BASE[a]*(a==='blo'?1:p.f)*p.h2);
+    const nota={gen:'Ella toca «Continuar»: el falso empleado le dice que ese aviso es el que sale siempre.',din:'Lee algo que habla de su caso, pero sigue hablando con quien la apura, y puede convencerla de continuar.',pau:'El dinero no sale todavía, pero no sabe por qué; el falso empleado puede pedirle esperar o probar por otra vía.',dp:'Sabe qué está pasando y tiene tiempo para colgar y preguntar.',blo:'No sale nada desde aquí, pero ella no entiende el motivo, sigue en la llamada y puede intentar por otro canal.'}[a];
+    $('#af12a-r').innerHTML='<span class="big">De 100 víctimas en esta situación, frenan el envío unas '+Math.round(e*100)+'.</span>'+
+      '<span>Dinero salvado en promedio: '+fmt(2400*e,2)+' de 2 400,00.</span>'+
+      '<span>'+nota+'</span>'+
+      '<span>Atención que le queda a la víctima en este momento: '+Math.round(p.h2*100)+' de 100. Cuanto más dura la llamada, más la tiene guiada el falso empleado.</span>'+
+      '<span>Clientes honestos alcanzados por esa regla, de cada 10 000 sesiones de envío: '+p.q+(a==='blo'?' (y todos se quedan sin app)':a==='pau'||a==='dp'?' (esperan 30 minutos)':' (ven una pantalla)')+'.</span>';
+  });
+  $('#af12a-re').addEventListener('click',reset);
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const fmt=(v,d)=>{const [e,f]=v.toFixed(d).split('.');return e.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(f?','+f:'');};
+  let visto=false;
+  function sim(){
+    const r=+$('#af12c-r').value,a=+$('#af12c-a').value;
+    const s1=3+r,s2a=s1+4,s2b=s1+9,c3a=s2a+6,c3b=s2b+5;
+    let m1=0,m2=0,m3=0,cash=0;
+    if(a<=s1)m1=2400;
+    else{
+      if(a<=s2a)m2+=1400;else if(a<=c3a)m3+=1400;else cash+=1400;
+      if(a<=s2b)m2+=1000;else if(a<=c3b)m3+=1000;else cash+=1000;
+    }
+    return {m1,m2,m3,cash,r,a,s1};
+  }
+  function pinta(){
+    $('#af12c-r-o').textContent=$('#af12c-r').value+' min';$('#af12c-a-o').textContent=$('#af12c-a').value+' min';
+    if(!visto)return;
+    const x=sim();
+    const f=(n,v,col)=>'<div class="af12c-h"><span>'+n+'</span><div class="af12c-b"><i style="width:'+(v/24)+'%;background:'+col+'"></i></div><b>'+fmt(v,2)+'</b></div>';
+    $('#af12c-l').innerHTML=f('Mula 1 (salto 1)',x.m1,'var(--good)')+f('Mulas 2 (salto 2)',x.m2,'var(--good)')+f('Salto 3',x.m3,'var(--good)')+f('Ya en efectivo o fuera',x.cash,'var(--warm)');
+    const rec=x.m1+x.m2+x.m3,g=$('#af12c-g').value;
+    $('#af12c-x').innerHTML='<span class="big">Se recuperan '+fmt(rec,2)+' de 2 400,00.</span><span>La mula 1 reenvía a los '+x.s1+' minutos; el aviso congela a los '+x.a+'.</span>'+
+      (g!==''?'<span>Predijiste '+Math.trunc(+g)+' minutos. Con el aviso a los 20, hacen falta 7: con ese retraso, hasta el primer retiro de efectivo queda bloqueado (coincide con el aviso o es posterior).</span>':'<span>Barras verdes: lo que aún está en una cuenta que se puede congelar.</span>');
+  }
+  $('#af12c-go').addEventListener('click',()=>{visto=true;pinta();});
+  ['r','a','g'].forEach(k=>$('#af12c-'+k).addEventListener('input',pinta));
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const CEN=[[95,95],[345,85],[90,300],[345,300],[95,505],[345,505]];
+  const TEL=['T4','T1','T2','T3','T5','T6'],TAM=[9,5,4,6,4,3],RAD=[64,50,46,52,46,42];
+  const BANCOS=['Ribereño','Ejemplo','Meridiano','Albatros'];
+  const banco=[3,1,2,0,3,1,0,2,0,1,3,0,2,1,0,3,2,0,1,0,2,0,1,0,2,0,1,3,2,0,1];
+  const N=[],E=[];let c=0;const grupos=[];
+  CEN.forEach(([x,y],g)=>{
+    N.push({id:TEL[g],t:'t',x,y,n:'Teléfono '+TEL[g]});
+    const ids=[];
+    for(let i=0;i<TAM[g];i++){
+      const a=-Math.PI/2+2*Math.PI*i/TAM[g]+g*0.3;
+      const id='C'+(++c);
+      N.push({id,t:'c',x:x+RAD[g]*Math.cos(a),y:y+RAD[g]*Math.sin(a),n:'Cuenta '+c+' (Banco '+BANCOS[banco[c-1]]+')'});
+      E.push([id,TEL[g],0]);ids.push(id);
+    }
+    grupos.push(ids);
+  });
+  [['D1',220,190],['D2',220,300],['D3',220,410]].forEach(([id,x,y])=>N.push({id,t:'d',x,y,n:'Dispositivo '+id}));
+  const puente=[grupos[0][2],grupos[1][4],grupos[2][1],grupos[3][3],grupos[4][0],grupos[5][2]];
+  puente.forEach(a=>E.push([a,'D3',1]));
+  [0,4,5,7].forEach(i=>E.push([grupos[0][i],'D1',1]));
+  [0,1,4].forEach(i=>E.push([grupos[3][i],'D2',1]));
+  const por={};N.forEach(n=>por[n.id]=n);
+  let sel=null,cortados=new Set(),vistos=new Set();
+  const svg=$('#af12b-g');
+  const vec=id=>E.filter(e=>e[0]===id||e[1]===id).map(e=>e[0]===id?e[1]:e[0]);
+  function piezas(){
+    const ady={};N.forEach(n=>ady[n.id]=[]);
+    E.forEach(([a,b])=>{if(!cortados.has(a)&&!cortados.has(b)){ady[a].push(b);ady[b].push(a);}});
+    const vis=new Set(),out=[];
+    N.forEach(n=>{if(vis.has(n.id)||cortados.has(n.id))return;const q=[n.id],p=[];vis.add(n.id);
+      while(q.length){const u=q.pop();p.push(u);ady[u].forEach(v=>{if(!vis.has(v)){vis.add(v);q.push(v);}});}out.push(p);});
+    const cuentas=p=>p.filter(i=>por[i].t==='c').length;
+    out.sort((a,b)=>cuentas(b)-cuentas(a));
+    return {out,cuentas};
+  }
+  function pinta(){
+    const {out}=piezas();const principal=new Set(out[0]||[]);
+    let s='';
+    E.forEach(([a,b,d])=>{
+      if(cortados.has(a)||cortados.has(b))return;
+      if(d&&!(vistos.has(b)||vistos.has(a)))return;
+      s+='<line class="af12b-e'+(d?' ed':'')+'" x1="'+por[a].x+'" y1="'+por[a].y+'" x2="'+por[b].x+'" y2="'+por[b].y+'"/>';
+    });
+    N.forEach(n=>{
+      const cls='af12b-n '+(n.t==='c'?'c':n.t)+(sel===n.id?' sel':'')+(cortados.has(n.id)?' cortado':'')+(cortados.size&&!principal.has(n.id)&&!cortados.has(n.id)?' fuera':'');
+      const f=n.t==='c'?'<circle class="af12b-f" cx="'+n.x+'" cy="'+n.y+'" r="12"/>':n.t==='t'?'<rect class="af12b-f" x="'+(n.x-14)+'" y="'+(n.y-14)+'" width="28" height="28" rx="4"/>':'<path class="af12b-f" d="M'+n.x+' '+(n.y-19)+'L'+(n.x+19)+' '+n.y+'L'+n.x+' '+(n.y+19)+'L'+(n.x-19)+' '+n.y+'Z"/>';
+      s+='<g class="'+cls+'" data-id="'+n.id+'" tabindex="0" role="button" aria-label="'+n.n+'">'+f+'<text x="'+n.x+'" y="'+(n.y+4)+'" text-anchor="middle">'+(n.t==='c'?n.id.slice(1):n.id)+'</text></g>';
+    });
+    svg.innerHTML=s;
+  }
+  function info(){
+    if(!sel)return '<span>Elige un nodo.</span>';
+    const v=vec(sel),n=por[sel];
+    const lista=n.t==='c'?v.map(i=>por[i].n):v.length+' cuentas: '+v.map(i=>i.slice(1)).join(', ');
+    return '<span><b>'+n.n+'</b></span><span>Unido a '+(n.t==='c'?lista.join(' y '):lista)+'.</span>';
+  }
+  function corte(){
+    const {out,cuentas}=piezas();
+    const tot=N.filter(n=>n.t==='c'&&!cortados.has(n.id)).length;
+    const gr=out.filter(p=>cuentas(p)>0);
+    const fuera=tot-cuentas(gr[0]||[]);
+    return '<span class="big">Al cortar, quedan '+gr.length+' grupo(s) de cuentas.</span><span>El mayor tiene '+cuentas(gr[0]||[])+' cuentas; '+fuera+' quedan separadas de él (de '+tot+').</span>';
+  }
+  function elige(id){
+    if(cortados.has(id))return;
+    sel=id;const n=por[id];
+    if(n.t==='d')vistos.add(id);
+    if(n.t==='c')vec(id).forEach(x=>{if(por[x].t==='d')vistos.add(x);});
+    pinta();$('#af12b-r').innerHTML=info();
+    const g=svg.querySelector('[data-id="'+id+'"]');if(g)g.focus({preventScroll:true});
+  }
+  svg.addEventListener('click',e=>{const g=e.target.closest('.af12b-n');if(g)elige(g.dataset.id);});
+  svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.af12b-n');if(g){e.preventDefault();elige(g.dataset.id);}});
+  $('#af12b-cut').addEventListener('click',()=>{
+    if(!sel){$('#af12b-r').innerHTML='<span>Primero toca un nodo.</span>';return;}
+    const d=vec(sel).filter(i=>por[i].t==='c').length;
+    cortados=new Set([sel]);const n=por[sel];const t=sel;sel=null;pinta();
+    $('#af12b-r').innerHTML='<span>Cortaste '+n.n+(n.t==='c'?'':', unido directamente a '+d+' cuentas')+'.</span>'+corte();
+    sel=t;
+  });
+  $('#af12b-ans').addEventListener('click',()=>{
+    if(!sel){$('#af12b-r').innerHTML='<span>Primero toca un nodo.</span>';return;}
+    $('#af12b-r').innerHTML=sel==='D3'?
+      '<span class="ok">Sí: el dispositivo D3 une los seis grupos de teléfonos con solo seis cuentas, una por grupo. No es el nodo con más conexiones.</span>':
+      '<span class="warn">No todavía. Prueba a cortarlo y mira en cuántos grupos queda la red; compara con otros candidatos.</span>';
+  });
+  $('#af12b-re').addEventListener('click',()=>{sel=null;cortados=new Set();vistos=new Set();pinta();$('#af12b-r').innerHTML=info();});
+  pinta();
+})();
+</script>
+</body>
+</html>

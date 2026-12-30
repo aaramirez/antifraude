@@ -19,7 +19,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rerenderAll);
 
 function niceStep(range){const raw=range/8;const m=Math.pow(10,Math.floor(Math.log10(raw)));const n=raw/m;return (n<1.5?1:n<3?2:n<7?5:10)*m;}
 function frame(ctx,w,h,v){
-  const p={l:34,r:10,t:10,b:22};const pw=w-p.l-p.r,ph=h-p.t-p.b;
+  const p={l:34,r:10,t:10,b:22};
+  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π, potencias de 10…); sin ella, short
+  const et=v.etiqueta||short;
+  ctx.font='11px '+tok('--f-mono');
+  // Si una marca vertical no cabe (10⁻¹², 0,00001), el margen izquierdo crece lo justo, hasta un cuarto del ancho
+  if(!v.equal&&ctx.measureText){const s=v.sy||niceStep(v.y1-v.y0);let m=0;for(let y=Math.ceil(v.y0/s)*s;y<=v.y1+1e-9;y+=s)m=Math.max(m,(ctx.measureText(et(y))||{}).width||0);p.l=Math.max(p.l,Math.min(Math.ceil(m)+7,Math.round(w/4)));}
+  const pw=w-p.l-p.r,ph=h-p.t-p.b;
   let x0=v.x0,x1=v.x1,y0=v.y0,y1=v.y1;
   if(v.equal){const s=(x1-x0)/pw;const half=ph*s/2;const cy=v.cy||0;y0=cy-half;y1=cy+half;}
   const X=x=>p.l+(x-x0)/(x1-x0)*pw,Y=y=>p.t+(y1-y)/(y1-y0)*ph;
@@ -32,9 +38,7 @@ function frame(ctx,w,h,v){
   ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
   if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
   if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.t+ph);ctx.stroke();}
-  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π…); sin ella, short
-  const et=v.etiqueta||short;
-  ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
+  ctx.fillStyle=tok('--muted');
   ctx.textAlign='center';ctx.textBaseline='top';
   for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(et(x),X(x),p.t+ph+5);
   ctx.textAlign='right';ctx.textBaseline='middle';
@@ -72,7 +76,7 @@ function ring(ctx,x,y,color,fill){ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx
 /* ---------- Navegación entre páginas y avance ---------- */
 // Datos del curso: los escribe el motor al generar el sitio
 const CURSO={"prefijo": "afraude-"};
-const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["el-guardia-que-decide", "01-el-guardia-que-decide.html", "01", "El guardia que decide", 1, 1], ["tipos-de-fraude", "02-tipos-de-fraude.html", "02", "Tipos de fraude", 1, 1], ["el-flujo-en-tiempo-real", "03-el-flujo-en-tiempo-real.html", "03", "El flujo en tiempo real", 1, 2], ["reglas", "04-reglas.html", "04", "Reglas", 1, 2], ["perfiles-de-comportamiento", "05-perfiles-de-comportamiento.html", "05", "Perfiles de comportamiento", 1, 2], ["modelos-y-puntuacion", "06-modelos-y-puntuacion.html", "06", "Modelos y puntuación", 1, 2], ["la-decision", "07-la-decision.html", "07", "La decisión", 1, 2], ["falsos-positivos", "08-falsos-positivos.html", "08", "Falsos positivos", 1, 3], ["casos-y-analistas", "09-casos-y-analistas.html", "09", "Casos y analistas", 1, 3], ["ajustar-sin-romper", "10-ajustar-sin-romper.html", "10", "Ajustar sin romper", 1, 3], ["toma-de-cuenta", "11-toma-de-cuenta.html", "11", "Toma de cuenta", 1, 4], ["pagos-inmediatos-y-mulas", "12-pagos-inmediatos-y-mulas.html", "12", "Pagos inmediatos y mulas", 1, 4]];
+const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["el-guardia-que-decide", "01-el-guardia-que-decide.html", "01", "El guardia que decide", 0, 1], ["tipos-de-fraude", "02-tipos-de-fraude.html", "02", "Tipos de fraude", 0, 1], ["el-flujo-en-tiempo-real", "03-el-flujo-en-tiempo-real.html", "03", "El flujo en tiempo real", 0, 2], ["reglas", "04-reglas.html", "04", "Reglas", 0, 2], ["perfiles-de-comportamiento", "05-perfiles-de-comportamiento.html", "05", "Perfiles de comportamiento", 0, 2], ["modelos-y-puntuacion", "06-modelos-y-puntuacion.html", "06", "Modelos y puntuación", 0, 2], ["la-decision", "07-la-decision.html", "07", "La decisión", 0, 2], ["falsos-positivos", "08-falsos-positivos.html", "08", "Falsos positivos", 0, 3], ["casos-y-analistas", "09-casos-y-analistas.html", "09", "Casos y analistas", 0, 3], ["ajustar-sin-romper", "10-ajustar-sin-romper.html", "10", "Ajustar sin romper", 0, 3], ["toma-de-cuenta", "11-toma-de-cuenta.html", "11", "Toma de cuenta", 0, 4], ["pagos-inmediatos-y-mulas", "12-pagos-inmediatos-y-mulas.html", "12", "Pagos inmediatos y mulas", 0, 4]];
 const ETAPAS=[["temario", "Tabla de contenido"], [1, "Parte 1 · El adversario"], [2, "Parte 2 · Cómo decide el motor"], [3, "Parte 3 · El costo de equivocarse"], [4, "Parte 4 · Fraude en los canales digitales"]];
 const PREF=CURSO.prefijo;
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
@@ -144,6 +148,36 @@ function sync(){
   sync();
 })();
 
+/* Figuras: si la letra más pequeña queda por debajo de 11 px, un botón la abre a pantalla completa con letra legible */
+(function(){
+  const LEGIBLE=11,COMODA=14;let visor=null,hoja,copia,vb,ancho;
+  const letra=svg=>{const v=svg.viewBox.baseVal.width;if(!v)return null;
+    let m=Infinity;svg.querySelectorAll('text').forEach(t=>{if(t.textContent.trim())m=Math.min(m,parseFloat(getComputedStyle(t).fontSize));});
+    return m<Infinity?{v,m}:null;};
+  const medir=()=>document.querySelectorAll('main .fig>.lienzo>svg').forEach(svg=>{
+    const w=svg.getBoundingClientRect().width,l=letra(svg);if(!w||!l)return;
+    const f=svg.closest('.fig');let b=f.querySelector('.ampliar');
+    if(!b){if(l.m*w/l.v>=LEGIBLE)return;b=document.createElement('button');b.type='button';b.className='ampliar';b.textContent='Ampliar la figura';
+      f.querySelector('.lienzo').after(b);b.addEventListener('click',()=>abrir(svg));}
+    b.hidden=l.m*w/l.v>=LEGIBLE;});
+  const poner=w=>{const cx=(hoja.scrollLeft+hoja.clientWidth/2)/hoja.scrollWidth,cy=(hoja.scrollTop+hoja.clientHeight/2)/hoja.scrollHeight;
+    ancho=Math.max(200,Math.min(w,vb*4));copia.style.width=ancho+'px';
+    hoja.scrollLeft=cx*hoja.scrollWidth-hoja.clientWidth/2;hoja.scrollTop=cy*hoja.scrollHeight-hoja.clientHeight/2;};
+  const crear=()=>{visor=document.createElement('dialog');visor.className='visor';visor.setAttribute('aria-label','Figura ampliada');
+    visor.innerHTML='<div class="barra"><button type="button" aria-label="Alejar">−</button><button type="button" aria-label="Acercar">+</button><button type="button">Ver entera</button><button type="button" class="cerrar">Cerrar</button></div><div class="fig" tabindex="0" role="group" aria-label="Desliza para recorrer la figura"></div>';
+    const [menos,mas,toda,cerrar]=visor.querySelectorAll('button');hoja=visor.querySelector('.fig');
+    menos.onclick=()=>poner(ancho/1.3);mas.onclick=()=>poner(ancho*1.3);
+    toda.onclick=()=>{const v=copia.viewBox.baseVal;poner(Math.min(hoja.clientWidth-24,(hoja.clientHeight-24)*v.width/v.height));};
+    cerrar.onclick=()=>visor.close();visor.addEventListener('close',()=>{hoja.textContent='';document.documentElement.style.overflow='';});
+    document.body.appendChild(visor);};
+  const abrir=svg=>{if(!visor)crear();const l=letra(svg);vb=l.v;copia=svg.cloneNode(true);hoja.replaceChildren(copia);
+    visor.showModal();document.documentElement.style.overflow='hidden';
+    poner(Math.max(hoja.clientWidth-24,vb*COMODA/l.m));hoja.scrollLeft=0;hoja.scrollTop=0;};
+  if(!window.HTMLDialogElement)return;
+  const iniciar=()=>{medir();let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(medir,150);});};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
+
 /* Fórmulas: KaTeX dibuja cada .math (en línea) y .math-display (en bloque). Sin KaTeX queda el TeX legible.
    Un laboratorio que escribe fórmulas nuevas llama a Lab.renderMath(su_contenedor). */
 function renderMath(raiz){
@@ -159,10 +193,44 @@ function renderMath(raiz){
       destino=document.createElement('span');destino.className='formula';
       const n=document.createElement('span');n.className='eq-num';n.textContent='('+m[1]+')';
       el.append(destino,n);}
-    try{katex.render(m?tex.slice(0,m.index):tex,destino,{displayMode:display,throwOnError:false,output:'htmlAndMathml'});}
-    catch(err){destino.textContent=tex;}
+    const cuerpo=m?tex.slice(0,m.index):tex;
+    try{pintar(destino,cuerpo,display);}
+    catch(err){destino.textContent=tex;return;}
+    if(display){destino._tex=cuerpo;if(ajuste)ajuste.observe(destino);}
   });
 }
+const pintar=(el,tex,display)=>katex.render(tex,el,{displayMode:display,throwOnError:false,output:'htmlAndMathml'});
+/* Fórmula en bloque que no cabe (celular): 1) letra hasta un 15 % menor; 2) se parte en los \quad del primer nivel y,
+   si hace falta, después de un signo de relación u operación; 3) letra hasta un 30 % menor. Una matriz que aún no quepa se desliza. */
+const partes=tex=>{let n=0,izq=0,sal='';const R=/\\begin\b|\\end\b|\\left\b|\\right\b|\\q?quad\b|\\[^a-zA-Z]|\\[a-zA-Z]+|[{}]|[^\\{}]+/g;
+  for(const [s] of tex.matchAll(R)){
+    if(s==='{'||s==='\\begin')n++;else if(s==='}'||s==='\\end')n--;else if(s==='\\left')izq++;else if(s==='\\right')izq--;
+    sal+=(s==='\\quad'||s==='\\qquad')&&!n&&!izq?'\\\\ ':s==='\\ '&&!n&&!izq?'\\ \\allowbreak ':s;}
+  return sal.replace(/(\\\\\s*){2,}/g,'\\\\ ').replace(/^\s*\\\\\s*|\s*\\\\\s*$/g,'');};
+/* Un bloque alineado (aligned) completo pasa a líneas sueltas: cada fila, y cada par de columnas, en su línea */
+const filas=tex=>{const m=tex.match(/^\s*\\begin\{(aligned|gathered|split)\}([\s\S]*)\\end\{\1\}\s*([.,;]?)\s*$/);if(!m||/\\(begin|end)\{\1\}/.test(m[2]))return null;
+  let n=0,col=0,sal='';
+  for(const [s] of m[2].matchAll(/\\begin\b|\\end\b|\\\\(?:\[[^\]]*\])?|\\[^a-zA-Z]|\\[a-zA-Z]+|[{}&]|[^\\{}&]+/g)){
+    if(s==='{'||s==='\\begin')n++;else if(s==='}'||s==='\\end')n--;
+    if(!n&&s.startsWith('\\\\')){sal+='\\\\ ';col=0;}
+    else if(!n&&s==='&'){col++;sal+=col%2?' ':'\\\\ ';}
+    else sal+=s;}
+  return partes(sal.replace(/\\\\\s*(?=\\\\)/g,'')+m[3]);};
+const cabe=el=>el.scrollWidth<=el.clientWidth+1;
+const encoger=(el,min)=>{const k=Math.floor(100*(el.clientWidth-3)/el.scrollWidth)/100;if(k<min&&min>.7)return false;el.style.fontSize=Math.max(k,min)+'em';return k>=min;};
+function ajustar(el){
+  const w=el.clientWidth;if(!w||el._ancho===w)return;el._ancho=w;
+  el.style.fontSize='';
+  if(el.classList.contains('partida')){el.classList.remove('partida');pintar(el,el._tex,true);}
+  const f=filas(el._tex);
+  if(cabe(el)||encoger(el,f?.7:.85)&&cabe(el))return;
+  el.style.fontSize='';el.classList.add('partida');
+  const t=f||partes(el._tex);if(t!==el._tex)pintar(el,t,true);
+  if(!cabe(el))encoger(el,.7);
+}
+const ajuste=window.ResizeObserver?new ResizeObserver(es=>requestAnimationFrame(()=>es.forEach(e=>ajustar(e.target)))):null;
+/* Las fuentes de KaTeX llegan después y cambian los anchos: se mide otra vez */
+if(ajuste&&document.fonts){let t;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(t);t=setTimeout(()=>document.querySelectorAll('.math-display[data-tex]').forEach(d=>{const el=d.querySelector(':scope>.formula')||d;el._ancho=0;if(el._tex)ajustar(el);}),60);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>renderMath());else renderMath();
 
 window.Lab={$,tok,fmt,short,num,canvasWidget,frame,curve,seg,ring,dot,arrow,label,hexRgb,lerp,bindOut,wide,renderMath};

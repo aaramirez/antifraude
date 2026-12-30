@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El flujo en tiempo real · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-flujo-en-tiempo-real">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 12</span><h1>El flujo en tiempo real: evento, enriquecimiento, puntuación y decisión</h1><p class="lede">Viernes, 19:00:04. Patricia pasa la tarjeta en La Plaza. En los cincuenta milisegundos que le dan, Centinela recibe la compra, le agrega lo que sabe, la puntúa y contesta. Gasta treinta y uno.</p><p class="descargas"><a href="03-el-flujo-en-tiempo-real.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Viernes 25 de febrero de 2028, 19:00:04. Es la hora pico de un viernes: Banco Ejemplo y su procesador llegan a unas <b>350 transacciones de tarjeta por segundo</b>. <b>Patricia</b> pasa su tarjeta terminada en <b>0181</b> por el terminal de <b>Supermercados La Plaza</b>, escribe su <b>PIN</b> (<i>Personal Identification Number</i>, la clave numérica de la tarjeta) y espera dos segundos. Son <b>73,15</b> dólares.</p><p>Esos dos segundos incluyen el viaje por varias redes. Dentro, una parte muy chica es de <b>Centinela</b>: <b>31 milisegundos</b>. En ese lapso recibió la compra, le agregó la historia de Patricia, aplicó reglas, calculó una puntuación y contestó: <b>38</b> de 999, aprobar. Este capítulo sigue esos 31 milisegundos por dentro, y luego se pregunta qué pasa cuando Centinela no contesta.</p></div></section>
+<section><h2>El evento: qué datos trae un pago, una transferencia o un inicio de sesión</h2><div class="analogia"><b>Imagínalo así</b><p>Un formulario de recepción en una clínica trae lo que el paciente dice al llegar: nombre, motivo, hora. No trae su historia clínica. Con solo el formulario no se puede atender bien, pero sin él no hay nada que atender.</p></div><div class="prose"><p>Un <b>evento</b> (<i>event</i>) es el mensaje que describe algo que está pasando. Viaja como un paquete de datos con nombres y valores, a menudo en <b>JSON</b> (<i>JavaScript Object Notation</i>, un formato de texto con parejas «nombre: valor»). La compra de Patricia, resumida:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "tipo": "compra_tarjeta",</span>
+<span class="ln">  "id": "evt-20280225-190004-000312",</span>
+<span class="ln">  "hora": "2028-02-25T19:00:04-04:00",</span>
+<span class="ln">  "tarjeta": "tkn_4555xxxxxxxx0181",</span>
+<span class="ln">  "monto_centavos": 7315,</span>
+<span class="ln">  "moneda": "840",</span>
+<span class="ln">  "comercio": {"id": "LAPLAZA00000017", "mcc": "5411", "pais": "ZZ"},</span>
+<span class="ln">  "canal": "presente",</span>
+<span class="ln">  "lectura": "chip",</span>
+<span class="ln">  "verificacion": "pin"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cada línea dice algo: el <b>MCC</b> (<i>Merchant Category Code</i>, código de rubro del comercio) <code>5411</code> es supermercado; <code>840</code> es el código del dólar; los montos van en <b>centavos enteros</b> para que no haya errores de redondeo. La tarjeta no viaja con su número completo: se usa un identificador que no sirve fuera del banco. El motor no necesita el número real.</p><p>Cada canal trae su propio conjunto:</p><div class="tbl"><table><thead><tr><th>Evento</th><th>Trae, entre otras cosas</th><th>Presupuesto</th></tr></thead><tbody><tr><td>Compra con tarjeta</td><td>monto, comercio, país, canal, lectura (chip, sin contacto, en línea)</td><td>50 ms</td></tr><tr><td>Transferencia por PagoAhora</td><td>monto, cuenta y alias destino, dispositivo, sesión</td><td>150 ms</td></tr><tr><td>Inicio de sesión</td><td>usuario, dispositivo, red, hora, método de entrada</td><td>100 ms</td></tr></tbody></table></div><p>El mensaje de tarjeta campo por campo (los campos numerados de ISO 8583) está en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/06-iso-8583-a-fondo.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 6</a>.</p></div><figure class="fig fig-flujo" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 580 500" role="img" aria-label="Diagrama de secuencia de la compra de 73,15 dentro de la autorización: el terminal pide, la red lleva el mensaje a Procesadora Ejemplo, esta consulta a Centinela, que recibe en 2 ms, enriquece en 14, aplica reglas en 6, puntúa en 7, decide y registra en 2, y responde aprobar en 31 milisegundos.">
+<defs><marker id="af03-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af03-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af03-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af03-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af03-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af03-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af03-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af03-1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<path d="M58.0 52 L58.0 490" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="3.0" y="8" width="110.0" height="42" rx="8" class="c-apl" />
+<text x="58.0" y="26.0" text-anchor="middle" class="t t-b" style="font-size:11px">Terminal</text>
+<text x="58.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">La Plaza</text>
+<path d="M174.0 52 L174.0 490" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="119.0" y="8" width="110.0" height="42" rx="8" class="c-red" />
+<text x="174.0" y="26.0" text-anchor="middle" class="t t-b" style="font-size:11px">Red</text>
+<text x="174.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">internacional</text>
+<path d="M290.0 52 L290.0 490" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="235.0" y="8" width="110.0" height="42" rx="8" class="c-tra" />
+<text x="290.0" y="26.0" text-anchor="middle" class="t t-b" style="font-size:11px">Procesadora</text>
+<text x="290.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">Ejemplo</text>
+<path d="M406.0 52 L406.0 490" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="351.0" y="8" width="110.0" height="42" rx="8" class="c-enl" />
+<text x="406.0" y="33.0" text-anchor="middle" class="t t-b" style="font-size:11px">Centinela</text>
+<path d="M522.0 52 L522.0 490" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="467.0" y="8" width="110.0" height="42" rx="8" class="c-fis" />
+<text x="522.0" y="26.0" text-anchor="middle" class="t t-b" style="font-size:11px">Almacenes</text>
+<text x="522.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">en memoria</text>
+<path d="M58.0 80 L173.0 80" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af03-1-apl)"/>
+<rect x="53.5" y="62.0" width="125.0" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="63.5" cy="69.37" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="63.5" y="73.4" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<text x="127.0" y="73.0" text-anchor="middle" class="t" style="font-size:11px">73,15 chip y PIN</text>
+<path d="M174.0 118 L289.0 118" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af03-1-red)"/>
+<rect x="205.1" y="100.0" width="53.8" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="215.1" cy="107.37" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.5"/>
+<text x="215.1" y="111.4" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<text x="243.0" y="111.0" text-anchor="middle" class="t" style="font-size:11px">0100</text>
+<path d="M290.0 156 L405.0 156" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af03-1-tra)"/>
+<rect x="294.4" y="138.0" width="107.2" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="304.4" cy="145.37" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.5"/>
+<text x="304.4" y="149.4" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<text x="359.0" y="149.0" text-anchor="middle" class="t" style="font-size:11px">evento (2 ms)</text>
+<path d="M406.0 194 L521.0 194" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af03-1-enl)"/>
+<rect x="407.4" y="176.0" width="113.2" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="417.4" cy="183.37" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<text x="417.4" y="187.4" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<text x="475.0" y="187.0" text-anchor="middle" class="t" style="font-size:11px">pide variables</text>
+<path d="M522.0 232 L407.0 232" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-1-fis)"/>
+<rect x="383.7" y="214.0" width="160.7" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="393.7" cy="221.37" r="9" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.5"/>
+<text x="393.7" y="225.4" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<text x="475.0" y="225.0" text-anchor="middle" class="t" style="font-size:11px">perfil, listas (14 ms)</text>
+<path d="M406.0 262 L432.0 262 L432.0 276 L410.0 276" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af03-1-enl)"/>
+<rect x="438.0" y="262.0" width="101.3" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="448.0" cy="269.37" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<text x="448.0" y="273.4" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+<text x="499.6" y="273.0" text-anchor="middle" class="t" style="font-size:11px">reglas: 6 ms</text>
+<path d="M406.0 300 L432.0 300 L432.0 314 L410.0 314" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af03-1-enl)"/>
+<rect x="438.0" y="300.0" width="101.3" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="448.0" cy="307.37" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<text x="448.0" y="311.4" text-anchor="middle" class="t t-b" style="font-size:11px">7</text>
+<text x="499.6" y="311.0" text-anchor="middle" class="t" style="font-size:11px">modelo: 7 ms</text>
+<path d="M406.0 338 L432.0 338 L432.0 352 L410.0 352" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af03-1-enl)"/>
+<rect x="438.0" y="338.0" width="148.8" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="448.0" cy="345.37" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<text x="448.0" y="349.4" text-anchor="middle" class="t t-b" style="font-size:11px">8</text>
+<text x="523.4" y="349.0" text-anchor="middle" class="t" style="font-size:11px">decide y anota: 2 ms</text>
+<path d="M406.0 384 L291.0 384" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-1-enl)"/>
+<rect x="300.3" y="366.0" width="95.3" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="310.3" cy="373.37" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<text x="310.3" y="377.4" text-anchor="middle" class="t t-b" style="font-size:11px">9</text>
+<text x="359.0" y="377.0" text-anchor="middle" class="t" style="font-size:11px">aprobar, 38</text>
+<path d="M290.0 422 L175.0 422" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-1-tra)"/>
+<rect x="193.2" y="404.0" width="77.5" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="203.2" cy="411.37" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.5"/>
+<text x="203.2" y="415.4" text-anchor="middle" class="t t-b" style="font-size:11px">10</text>
+<text x="243.0" y="415.0" text-anchor="middle" class="t" style="font-size:11px">0110: 00</text>
+<path d="M174.0 460 L59.0 460" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-1-red)"/>
+<rect x="77.2" y="442.0" width="77.5" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="87.2" cy="449.37" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.5"/>
+<text x="87.2" y="453.4" text-anchor="middle" class="t t-b" style="font-size:11px">11</text>
+<text x="127.0" y="453.0" text-anchor="middle" class="t" style="font-size:11px">aprobada</text>
+</svg></div><figcaption><b>La compra de 73,15, de punta a punta.</b> Las columnas son los participantes y el tiempo baja. Las tres flechas que salen de Centinela hacia sí mismo son su trabajo interno: reglas, modelo y decisión. Los milisegundos entre paréntesis suman 31.</figcaption></figure></section>
+<section><h2>Enriquecer: cliente, cuenta, dispositivo, comercio, ubicación e historia</h2><div class="prose"><p>El evento dice qué pasó, no si es raro. Para saberlo hay que <b>enriquecerlo</b> (<i>enrichment</i>): pegarle datos que ya se tienen.</p><ul><li><b>Cliente y cuenta</b>: cuánto suele gastar, en qué comercios, a qué horas.</li><li><b>Dispositivo</b>: si ya se vio antes (en una compra presente, casi no aplica).</li><li><b>Comercio</b>: su rubro, cuántos reclamos recibió hace poco, si está en una <b>lista negra</b> (<i>blocklist</i>, los bloqueados).</li><li><b>Ubicación</b>: a qué distancia está del último pago en persona.</li><li><b>Historia reciente</b>: cuántas compras hizo la tarjeta en los últimos diez minutos.</li></ul><p>Esto no se calcula en el momento leyendo años de movimientos: se deja calculado por adelantado en un <b>almacén de variables</b> (<i>feature store</i>). Cuando llega la compra, se leen unos pocos valores ya listos. Cómo se construyen esos perfiles es el tema del capítulo 5.</p></div><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 520 384" role="img" aria-label="Enriquecimiento: el evento pide a la vez el perfil de la clienta, el comercio y las listas; después del perfil calcula la distancia al último pago en persona; con todo eso queda listo para puntuar.">
+<defs><marker id="af03-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af03-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af03-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af03-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af03-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af03-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af03-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af03-2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="150" y="10" width="220" height="66" rx="8" class="c-apl" />
+<text x="260.0" y="33" text-anchor="middle" class="t t-b" style="font-size:12px">El evento trae</text>
+<text x="260.0" y="49" text-anchor="middle" class="t" style="font-size:12px">monto, comercio, hora,</text>
+<text x="260.0" y="64" text-anchor="middle" class="t" style="font-size:12px">canal, tarjeta</text>
+<path d="M260 76 L260 104" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M90 108 L430 108" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M260 104 L260 128" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-2-g)"/>
+<path d="M90 108 L90 128" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-2-g)"/>
+<path d="M430 108 L430 128" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-2-g)"/>
+<rect x="10" y="130" width="160" height="66" rx="8" class="c-fis" />
+<text x="90.0" y="153" text-anchor="middle" class="t t-b" style="font-size:12px">Perfil de la clienta</text>
+<text x="90.0" y="169" text-anchor="middle" class="t" style="font-size:12px">monto habitual,</text>
+<text x="90.0" y="184" text-anchor="middle" class="t" style="font-size:12px">compras en 10 min</text>
+<rect x="180" y="130" width="160" height="66" rx="8" class="c-fis" />
+<text x="260.0" y="153" text-anchor="middle" class="t t-b" style="font-size:12px">Comercio</text>
+<text x="260.0" y="169" text-anchor="middle" class="t" style="font-size:12px">rubro, reclamos</text>
+<text x="260.0" y="184" text-anchor="middle" class="t" style="font-size:12px">recientes</text>
+<rect x="350" y="130" width="160" height="66" rx="8" class="c-fis" />
+<text x="430.0" y="153" text-anchor="middle" class="t t-b" style="font-size:12px">Listas</text>
+<text x="430.0" y="169" text-anchor="middle" class="t" style="font-size:12px">tarjetas y comercios</text>
+<text x="430.0" y="184" text-anchor="middle" class="t" style="font-size:12px">bloqueados</text>
+<path d="M90 196 L90 220" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-2-g)"/>
+<rect x="10" y="222" width="160" height="66" rx="8" class="c-fis" />
+<text x="90.0" y="245" text-anchor="middle" class="t t-b" style="font-size:12px">Distancia</text>
+<text x="90.0" y="261" text-anchor="middle" class="t" style="font-size:12px">al último pago</text>
+<text x="90.0" y="276" text-anchor="middle" class="t" style="font-size:12px">en persona</text>
+<path d="M90 288 L90 336 L176 336" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af03-2-enl)"/>
+<path d="M260 196 L260 298" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af03-2-enl)"/>
+<path d="M430 196 L430 336 L344 336" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af03-2-enl)"/>
+<rect x="180" y="300" width="160" height="72" rx="8" class="c-enl" />
+<text x="260.0" y="323" text-anchor="middle" class="t t-b" style="font-size:12px">Evento</text>
+<text x="260.0" y="339" text-anchor="middle" class="t" style="font-size:12px">enriquecido:</text>
+<text x="260.0" y="354" text-anchor="middle" class="t" style="font-size:12px">listo para puntuar</text>
+</svg></div><figcaption><b>El evento engorda.</b> Arriba, lo que llega del comercio; en el medio, las tres consultas que se piden a la vez (perfil, comercio y listas); debajo del perfil, la distancia, que lo necesita; abajo, el evento listo para puntuar.</figcaption></figure><div class="prose"><p>Varias consultas pueden hacerse <b>en paralelo</b> (a la vez) cuando no dependen entre sí. Para la compra de Patricia, el enriquecimiento gastó <b>14 ms</b>: tres lecturas simultáneas (perfil, comercio y listas), de las que la más lenta tardó 8 ms, y después una, la distancia, que necesita el perfil y tardó 6.</p></div></section>
+<section><h2>El presupuesto de milisegundos: cuánto tiempo le dan al motor y en qué se gasta</h2><div class="analogia"><b>Imagínalo así</b><p>Tienes un minuto para salir de casa. Buscar las llaves, los zapatos, el paraguas y el teléfono cabe si los tienes a mano; si cada cosa está en otra habitación y vas una por una, no. No se trata de correr: se trata de qué pides y en qué orden.</p></div><div class="prose"><p>El <b>presupuesto de latencia</b> (<i>latency budget</i>) es el tiempo máximo que puede gastar una pieza. La <b>latencia</b> (<i>latency</i>) es lo que tarda en contestar. Centinela tiene 50 ms para tarjetas y, en esta compra, los repartió así:</p><div class="tbl"><table><thead><tr><th>Paso</th><th>ms</th></tr></thead><tbody><tr><td>Recepción y lectura del evento</td><td>2</td></tr><tr><td>Enriquecimiento</td><td>14</td></tr><tr><td>Reglas</td><td>6</td></tr><tr><td>Modelo</td><td>7</td></tr><tr><td>Decisión y registro</td><td>2</td></tr><tr><td><b>Total</b></td><td><b>31</b></td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 560 250" role="img" aria-label="El presupuesto de 50 milisegundos de Centinela: recepción 2, enriquecimiento 14, reglas 6, modelo 7, decisión y registro 2, total 31 milisegundos y 19 de margen.">
+<defs><marker id="af03-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af03-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af03-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af03-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af03-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af03-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af03-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af03-3-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="10.0" y="20.0" text-anchor="start" class="t t-b" style="font-size:13px">Los 50 milisegundos de Centinela en la compra del 25-2</text>
+<rect x="10" y="60" width="21.6" height="56" rx="8" class="c-apl" />
+<text x="20.8" y="92.7" text-anchor="middle" class="t t-b" style="font-size:13px">2</text>
+<rect x="31.6" y="60" width="151.2" height="56" rx="8" class="c-fis" />
+<text x="107.2" y="92.7" text-anchor="middle" class="t t-b" style="font-size:13px">14</text>
+<rect x="182.8" y="60" width="64.8" height="56" rx="8" class="c-enl" />
+<text x="215.2" y="92.7" text-anchor="middle" class="t t-b" style="font-size:13px">6</text>
+<rect x="247.6" y="60" width="75.6" height="56" rx="8" class="c-tra" />
+<text x="285.4" y="92.7" text-anchor="middle" class="t t-b" style="font-size:13px">7</text>
+<rect x="323.2" y="60" width="21.6" height="56" rx="8" class="c-red" />
+<text x="334.0" y="92.7" text-anchor="middle" class="t t-b" style="font-size:13px">2</text>
+<rect x="344.8" y="60" width="205.2" height="56" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+<text x="447.4" y="92.7" text-anchor="middle" class="t t-b" style="font-size:13px">19</text>
+<path d="M10 130 L345 130" style="fill:none;stroke:var(--c-enl);stroke-width:1.8"/>
+<text x="177.0" y="148.0" text-anchor="middle" class="t t-b" style="font-size:12px">gastado: 31 ms</text>
+<path d="M346 130 L550 130" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4"/>
+<text x="448.0" y="148.0" text-anchor="middle" class="t" style="font-size:12px">libre: 19 ms</text>
+<text x="10.0" y="182.0" text-anchor="start" class="t" style="font-size:12px">2 recepción · 14 enriquecimiento · 6 reglas</text>
+<text x="10.0" y="202.0" text-anchor="start" class="t" style="font-size:12px">7 modelo · 2 decisión y registro</text>
+<text x="10.0" y="235.0" text-anchor="start" class="t k-warm t-b" style="font-size:12px">Si pasan los 50 ms sin respuesta: modo degradado</text>
+</svg></div><figcaption><b>31 de 50.</b> El ancho de cada bloque es su tiempo. El margen de 19 ms no es desperdicio: es lo que permite que un día malo, o un pago complicado, todavía llegue.</figcaption></figure><div class="prose"><p>Fuera de Centinela hay otros relojes. La red internacional espera a Procesadora Ejemplo <b>4 segundos</b>, y la procesadora tiene su propio reparto, con el antifraude como su porción más grande; está contado en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/07-la-autorizacion-paso-a-paso.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 7</a>.</p><h3>El p99: la mayoría no es todos</h3><p>El tiempo típico engaña. Si el motor contesta en 31 ms casi siempre pero uno de cada cien pagos tarda 70, en un viernes con 350 compras por segundo eso son <b>tres o cuatro personas cada segundo</b> esperando de más. Por eso se mide el <b>percentil 99</b> (<i>99th percentile</i>, <b>p99</b>): el tiempo que cumplen 99 de cada 100. En la primera práctica, con un reparto como el de arriba y variación al azar, el típico (<b>p50</b>, la mitad tarda menos) es de unos 33 ms y el p99 roza los 48.</p><p>Cuantos más datos pides a la vez, más probable es que uno llegue tarde y arrastre a todo el pago. El artículo <a href="https://research.google/pubs/the-tail-at-scale/" target="_blank" rel="noopener">«The Tail at Scale»</a> (Dean y Barroso, 2013) lo explica. Por eso cada consulta nueva tiene que ganarse su lugar: ¿cuánto fraude detecta por cada milisegundo que cuesta?</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cronómetro de la autorización</h3></div><p class="hint">Sigue un pago consulta por consulta, agrega más enriquecimientos y prueba a pedirlos en paralelo o uno tras otro, hasta pasarte del presupuesto.</p><style>
+[id="03-lab-1"] .af03a-h{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:4px 14px;font:500 .86rem var(--f-display)}
+[id="03-lab-1"] .af03a-h label{display:flex;gap:6px;align-items:flex-start}
+[id="03-lab-1"] .af03a-s{display:grid;grid-template-columns:minmax(0,12rem) 1fr 3.6rem;gap:8px;align-items:center;font:500 .8rem var(--f-display)}
+[id="03-lab-1"] .af03a-t{height:14px;position:relative;background:var(--paper);border-radius:4px}
+[id="03-lab-1"] .af03a-t i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--accent);min-width:2px}
+[id="03-lab-1"] .af03a-s.af03a-x i{background:var(--warm)}
+[id="03-lab-1"] .af03a-t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warm)}
+[id="03-lab-1"] output{font-family:var(--f-mono);text-align:right}
+@media(max-width:480px){[id="03-lab-1"] .af03a-s{grid-template-columns:1fr 3.4rem}[id="03-lab-1"] .af03a-s span{grid-column:1/-1}}
+</style>
+<div class="opciones"><label>Cómo se hacen las consultas <select id="af03a-m"><option value="par">en paralelo</option><option value="ser">una tras otra</option></select></label></div>
+<p class="hint">Consultas que puedes agregar (cada una tiene un costo en tiempo y un aporte inventado de fraudes detectados de cada 100):</p>
+<div class="af03a-h" id="af03a-x"></div>
+<div id="af03a-g" aria-live="polite"></div>
+<div class="readout texto" id="af03a-r" aria-live="polite"></div>
+<p class="hint">La raya vertical es el límite de 50 ms. Barras: tiempo típico (mediana). El p99 sale de 2 000 pagos simulados con variación.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mide el p99 de una decisión</h3></div><p>En la carpeta <code>antifraude</code> del <a href="01-el-guardia-que-decide.html">cap. 1</a>, con el entorno activado, simulas 100 000 decisiones con tiempos que varían al azar.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>af03_presupuesto.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Los 50 milisegundos de una decisión, con tiempos simulados.</span>
+<span class="ln">import math</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln">PRESUPUESTO = 50</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def tarda(mediana):</span>
+<span class="ln">    """Un tiempo en ms: casi siempre cerca de la mediana y de vez en cuando mucho más."""</span>
+<span class="ln">    return random.lognormvariate(math.log(mediana), 0.35)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def decision(en_paralelo, extra=0):</span>
+<span class="ln">    recepcion = tarda(2)</span>
+<span class="ln">    perfil, comercio, listas = tarda(8), tarda(5), tarda(3)</span>
+<span class="ln">    primera = max(perfil, comercio, listas) if en_paralelo else perfil + comercio + listas</span>
+<span class="ln">    viaje = tarda(6)            # necesita el perfil: va después</span>
+<span class="ln">    reglas, modelo, cierre = tarda(6), tarda(7), tarda(2)</span>
+<span class="ln">    mas = tarda(extra) if extra else 0</span>
+<span class="ln">    return recepcion + primera + viaje + reglas + modelo + cierre + mas</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def medir(nombre, en_paralelo, extra=0, n=100_000):</span>
+<span class="ln">    t = sorted(decision(en_paralelo, extra) for _ in range(n))</span>
+<span class="ln">    tarde = sum(x &gt; PRESUPUESTO for x in t)</span>
+<span class="ln">    print(f"{nombre:34} p50 {t[n // 2]:5.1f}  p99 {t[n * 99 // 100]:5.1f}  "</span>
+<span class="ln">          f"fuera de 50 ms: {tarde:6d} de {n}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">medir("lecturas en paralelo", True)</span>
+<span class="ln">medir("lecturas una tras otra", False)</span>
+<span class="ln">medir("en paralelo y 1 consulta de 8 ms", True, extra=8)</span>
+<span class="ln">medir("en paralelo y 1 consulta de 15 ms", True, extra=15)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 34 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af03_presupuesto.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara el p50 con el p99 de cada fila.</span></li><li><span>Cambia la consulta de 15 ms por una de 4: ¿cuánto cambia el número de pagos fuera de plazo?</span></li></ol><p><b>Qué observar:</b> en paralelo, p50 32,8 y p99 47,7, con 439 pagos de 100 000 fuera de plazo. Una tras otra, el p99 sube a 56,9 y los pagos tarde a 7 745. Con una consulta de 15 ms más en el camino, el típico todavía cabe (48,5) pero el 42 % de los pagos se pasa. El típico no avisa; el percentil sí.</p></div></section>
+<section><h2>Sincrónico o asíncrono: decidir antes de aprobar o revisar después</h2><div class="analogia"><b>Imagínalo así</b><p>En un aeropuerto, el escáner de la puerta mira la maleta antes de dejarla subir. Si algo pide una investigación larga, se hace en otra sala: nadie detiene la fila de embarque para revisar el historial de tres años.</p></div><div class="prose"><p>Una decisión <b>sincrónica</b> (<i>synchronous</i>) es la que el pago espera: el banco no contesta hasta tenerla. Una tarea <b>asíncrona</b> (<i>asynchronous</i>) se hace aparte: se deja en una <b>cola</b> (<i>queue</i>, una fila de mensajes pendientes) y alguien la toma cuando puede.</p><div class="tbl"><table><thead><tr><th>Sincrónico (antes de aprobar)</th><th>Asíncrono (después)</th></tr></thead><tbody><tr><td>Compra con tarjeta, transferencia antes de enviar, inicio de sesión</td><td>Actualizar perfiles y contadores, buscar redes de cuentas, crear casos, avisar a la clienta, revisar operaciones ya aprobadas</td></tr><tr><td>Tiene milisegundos</td><td>Puede tardar segundos, minutos u horas</td></tr><tr><td>Si falla, el pago se afecta</td><td>Si falla, se reintenta</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 540 360" role="img" aria-label="Dos carriles: el sincrónico decide antes de aprobar y bloquea la respuesta; el asíncrono recibe una copia del evento por una cola y revisa después, sin frenar la compra, actualizando perfiles, grafos y casos.">
+<defs><marker id="af03-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af03-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af03-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af03-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af03-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af03-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af03-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af03-4-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="14" width="160" height="50" rx="8" class="c-apl" />
+<text x="90.0" y="43.3" text-anchor="middle" class="t t-b" style="font-size:12px">Evento</text>
+<path d="M170 39 L206 39" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-4-g)"/>
+<rect x="210" y="14" width="160" height="50" rx="8" class="c-enl" />
+<text x="290.0" y="35.8" text-anchor="middle" class="t t-b" style="font-size:12px">Decisión</text>
+<text x="290.0" y="50.8" text-anchor="middle" class="t" style="font-size:12px">en 50 ms</text>
+<path d="M370 39 L406 39" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-4-g)"/>
+<rect x="410" y="14" width="120" height="50" rx="8" class="c-tra" />
+<text x="470.0" y="43.3" text-anchor="middle" class="t t-b" style="font-size:12px">Respuesta</text>
+<text x="270.0" y="88.0" text-anchor="middle" class="t t-m" style="font-size:11px">Carril sincrónico: la compra espera</text>
+<path d="M90 64 L90 140 L152 140" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-4-enl)"/>
+<rect x="156" y="116" width="228" height="48" rx="8" class="c-fis" />
+<text x="270.0" y="136.8" text-anchor="middle" class="t t-b" style="font-size:12px">Cola de eventos</text>
+<text x="270.0" y="151.8" text-anchor="middle" class="t" style="font-size:12px">(por ejemplo, Kafka)</text>
+<rect x="10" y="224" width="160" height="62" rx="8" class="caja" />
+<text x="90.0" y="251.8" text-anchor="middle" class="t" style="font-size:12px">Actualizar perfiles</text>
+<text x="90.0" y="266.8" text-anchor="middle" class="t" style="font-size:12px">y contadores</text>
+<path d="M270 164 L270 194 L90 194 L90 222" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-4-enl)"/>
+<rect x="190" y="224" width="160" height="62" rx="8" class="caja" />
+<text x="270.0" y="251.8" text-anchor="middle" class="t" style="font-size:12px">Mirar redes de</text>
+<text x="270.0" y="266.8" text-anchor="middle" class="t" style="font-size:12px">cuentas (grafos)</text>
+<path d="M270 164 L270 194 L270 194 L270 222" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-4-enl)"/>
+<rect x="370" y="224" width="160" height="62" rx="8" class="caja" />
+<text x="450.0" y="251.8" text-anchor="middle" class="t" style="font-size:12px">Crear casos y</text>
+<text x="450.0" y="266.8" text-anchor="middle" class="t" style="font-size:12px">avisar</text>
+<path d="M270 164 L270 194 L450 194 L450 222" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-4-enl)"/>
+<text x="270.0" y="312.0" text-anchor="middle" class="t t-m" style="font-size:11px">Carril asíncrono: nadie espera en la caja;</text>
+<text x="270.0" y="328.0" text-anchor="middle" class="t t-m" style="font-size:11px">puede tardar segundos, minutos u horas</text>
+</svg></div><figcaption><b>Dos carriles.</b> El de arriba bloquea la respuesta; el de abajo recibe una copia del evento y trabaja sin que nadie espere en la caja. Lo que descubre abajo cambia lo que verá arriba en la siguiente compra.</figcaption></figure><div class="prose"><p>La regla práctica: arriba va solo lo que <b>cambia la decisión de este pago</b>. Buscar relaciones entre miles de cuentas es útil, pero tarda, y por eso se calcula abajo y se guarda como una variable que arriba se lee en un milisegundo.</p></div></section>
+<section><h2>Si el motor no responde: aprobar por omisión o rechazar por omisión</h2><div class="prose"><p>Martes 14 de marzo de 2028, 10:12. Uno de los tres <b>nodos</b> (<i>nodes</i>, cada una de las computadoras que forman Centinela) se queda colgado: sigue encendido y contesta al <b>chequeo de salud</b> (<i>health check</i>, la pregunta periódica «¿estás vivo?»), pero no contesta a las compras. El repartidor de tráfico, el <b>balanceador</b> (<i>load balancer</i>), sigue mandándole un tercio. Hasta las 10:21, cuando alguien lo saca de la fila, las operaciones que le tocan se pasan del presupuesto.</p><p>No contestar no es una opción: el banco tiene que haber decidido de antemano qué hacer. Hay dos respuestas puras y ambas duelen:</p><ul><li><b>Aprobar por omisión</b> (<i>fail open</i>, «fallar abierto»): todo pasa. No hay molestia; el fraude entra sin control.</li><li><b>Rechazar por omisión</b> (<i>fail closed</i>, «fallar cerrado»): nada pasa. No entra fraude; miles de clientas quedan sin poder pagar.</li></ul><p>Banco Ejemplo usa un punto medio, el <b>modo degradado</b> (<i>degraded mode</i>): reglas mínimas que viven <b>fuera de Centinela</b>, en Procesadora Ejemplo para las tarjetas y en el <b><i>switch</b></i> del banco (el programa que enruta los pagos) para PagoAhora, porque de nada sirve un respaldo que depende de lo que se cayó.</p><div class="tbl"><table><thead><tr><th>Operación</th><th>Regla de respaldo</th></tr></thead><tbody><tr><td>Tarjeta bloqueada o comercio en lista negra</td><td>rechazar, sin importar el monto</td></tr><tr><td>Tarjeta, hasta 150,00</td><td>aprobar</td></tr><tr><td>Tarjeta presente con chip, más de 150,00</td><td>aprobar</td></tr><tr><td>Tarjeta no presente, más de 150,00</td><td>rechazar</td></tr><tr><td>PagoAhora hasta 1 000,00</td><td>enviar</td></tr><tr><td>PagoAhora de más de 1 000,00</td><td>retener hasta que Centinela vuelva</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 540 420" role="img" aria-label="Máquina de estados del motor: normal; si no responde en el presupuesto se pasa a degradado, con reglas mínimas en el procesador y el switch; cuando vuelve a responder, recuperación y revisión de lo que pasó, y regreso a normal.">
+<defs><marker id="af03-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af03-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af03-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af03-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af03-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af03-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af03-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af03-5-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="150" y="16" width="240" height="62" rx="8" class="c-enl" />
+<text x="270.0" y="43.8" text-anchor="middle" class="t t-b" style="font-size:12px">NORMAL</text>
+<text x="270.0" y="58.8" text-anchor="middle" class="t" style="font-size:12px">Centinela responde en 50 ms</text>
+<path d="M270 78 L270 148" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af03-5-w)"/>
+<rect x="188.8" y="107.0" width="162.4" height="16" rx="3" style="fill:var(--card)"/>
+<text x="270.0" y="118.0" text-anchor="middle" class="t" style="font-size:11px">1. se pasa del presupuesto</text>
+<rect x="150" y="150" width="240" height="74" rx="8" class="c-red" />
+<text x="270.0" y="176.3" text-anchor="middle" class="t t-b" style="font-size:12px">DEGRADADO</text>
+<text x="270.0" y="191.3" text-anchor="middle" class="t" style="font-size:12px">reglas de respaldo en</text>
+<text x="270.0" y="206.3" text-anchor="middle" class="t" style="font-size:12px">Procesadora y en el switch</text>
+<path d="M270 224 L270 294" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af03-5-tra)"/>
+<rect x="203.6" y="253.0" width="132.7" height="16" rx="3" style="fill:var(--card)"/>
+<text x="270.0" y="264.0" text-anchor="middle" class="t" style="font-size:11px">2. vuelve a responder</text>
+<rect x="150" y="296" width="240" height="74" rx="8" class="c-tra" />
+<text x="270.0" y="322.3" text-anchor="middle" class="t t-b" style="font-size:12px">RECUPERACIÓN</text>
+<text x="270.0" y="337.3" text-anchor="middle" class="t" style="font-size:12px">revisar lo que pasó sin</text>
+<text x="270.0" y="352.3" text-anchor="middle" class="t" style="font-size:12px">puntuar y liberar lo retenido</text>
+<path d="M390 333 L490 333 L490 47 L394 47" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#af03-5-ok)"/>
+<rect x="410.5" y="184.0" width="103.0" height="16" rx="3" style="fill:var(--card)"/>
+<text x="462.0" y="195.0" text-anchor="middle" class="t" style="font-size:11px">3. todo revisado</text>
+<text x="270.0" y="402.0" text-anchor="middle" class="t t-m" style="font-size:11px">El disparador es el tiempo, no solo que el nodo esté encendido</text>
+</svg></div><figcaption><b>Tres estados.</b> El paso 1 lo dispara el tiempo, no que el nodo se apague: el que se colgó el 14 de marzo estaba encendido. El paso 2 no basta para volver a la normalidad: hay que revisar lo que pasó sin puntuar y liberar lo retenido.</figcaption></figure><div class="prose"><p>En esos nueve minutos llegaron unas 4 860 compras con tarjeta; <b>1 620</b> cayeron en el nodo colgado y pasaron por el respaldo. Por PagoAhora, <b>540</b>. La segunda práctica reconstruye el reparto: de las 1 620 tarjetas, 1 488 aprobadas por ser de hasta 150,00, 94 aprobadas por ser presenciales con chip, 25 rechazadas (compras sin tarjeta por más de 150,00) y 13 rechazadas por lista. De los 540 pagos, 529 se enviaron y 11 quedaron retenidos, por 16 853,42. La lección que anotó el equipo: el chequeo de salud debe comprobar que el nodo <b>decide</b>, no solo que está encendido.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El motor se cae</h3></div><p class="hint">Elige qué hacer cuando Centinela no contesta, provoca una caída de diez minutos y compara el fraude que entra con las ventas sanas que se pierden.</p><style>
+[id="03-lab-2"] .af03b-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+[id="03-lab-2"] .af03b-c div{border:1.5px solid var(--line);border-radius:10px;padding:10px;font:500 .86rem var(--f-display);display:grid;gap:3px}
+[id="03-lab-2"] .af03b-c div.af03b-on{border-color:var(--accent);background:var(--accent-soft)}
+[id="03-lab-2"] .af03b-c strong{font:700 1.05rem var(--f-mono)}
+</style>
+<div class="opciones"><label>Qué hacer si Centinela no contesta <select id="af03b-p"><option value="ap">aprobar todo</option><option value="re">rechazar todo</option><option value="tope">aprobar hasta un tope</option></select></label>
+<label>Quién ataca durante la caída <select id="af03b-a"><option value="n">un día normal</option><option value="b">la banda se enteró y ataca con tarjetas robadas</option></select></label></div>
+<label class="ctl">Tope (solo para «hasta un tope»)<output id="af03b-t-o"></output><input type="range" id="af03b-t" min="0" max="1000" step="10" value="150"></label>
+<p class="hint">Con el tope, lo que pasa del monto se aprueba si la tarjeta está presente con chip y se rechaza si no.</p>
+<div class="btns"><button type="button" class="primary" id="af03b-go">Provocar una caída de 10 minutos</button></div>
+<div class="readout texto" id="af03b-r" aria-live="polite"><span>Aún no hay caída. Antes de provocarla, piensa cuál de las tres opciones perderá menos.</span></div>
+<div class="af03b-c" id="af03b-c" aria-live="polite"></div>
+<p class="hint">5 400 pagos simulados (9 por segundo). El ataque multiplica por veinte el fraude. No se cuenta lo que se recupera después.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Reconstruye el modo degradado del 14 de marzo</h3></div><p>Con el mismo entorno, guarda como <code>af03_degradado.py</code> y ejecútalo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># El 14-3-2028 de 10:12 a 10:21: lo que decidió el modo degradado. Todo es simulado.</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln">TOPE_TARJETA = 15_000       # 150,00 en centavos</span>
+<span class="ln">TOPE_PAGOAHORA = 100_000    # 1 000,00 en centavos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def monto(mediana_centavos):</span>
+<span class="ln">    return max(100, round(mediana_centavos * random.lognormvariate(0, 1.1)))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def tarjeta():</span>
+<span class="ln">    return {"monto": monto(3_200), "presente": random.random() &lt; 0.72,</span>
+<span class="ln">            "bloqueada": random.random() &lt; 0.004}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def regla_de_respaldo(op):</span>
+<span class="ln">    if op["bloqueada"]:</span>
+<span class="ln">        return "rechazada (lista)"</span>
+<span class="ln">    if op["monto"] &lt;= TOPE_TARJETA:</span>
+<span class="ln">        return "aprobada hasta 150,00"</span>
+<span class="ln">    return "aprobada con chip, sobre 150,00" if op["presente"] else "rechazada no presente"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">cuenta = {}</span>
+<span class="ln">rechazado = 0</span>
+<span class="ln">for op in (tarjeta() for _ in range(1_620)):</span>
+<span class="ln">    r = regla_de_respaldo(op)</span>
+<span class="ln">    cuenta[r] = cuenta.get(r, 0) + 1</span>
+<span class="ln">    if r == "rechazada no presente":</span>
+<span class="ln">        rechazado += op["monto"]</span>
+<span class="ln"></span>
+<span class="ln">envios = [monto(9_000) for _ in range(540)]</span>
+<span class="ln">retenidos = [m for m in envios if m &gt; TOPE_PAGOAHORA]</span>
+<span class="ln"></span>
+<span class="ln">print("Tarjetas en modo degradado: 1620")</span>
+<span class="ln">for nombre, n in sorted(cuenta.items()):</span>
+<span class="ln">    print(f"  {nombre:34} {n:5d}")</span>
+<span class="ln">print(f"  ventas no presentes rechazadas: {rechazado / 100:.2f}".replace(".", ","))</span>
+<span class="ln">print(f"PagoAhora en modo degradado: {len(envios)}")</span>
+<span class="ln">print(f"  enviadas {len(envios) - len(retenidos)}, retenidas {len(retenidos)} "</span>
+<span class="ln">      f"({sum(retenidos) / 100:.2f})".replace(".", ","))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 43 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af03_degradado.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia <code>TOPE_TARJETA</code> a <code>5_000</code> (50,00) y mira cuántas compras se rechazan.</span></li><li><span>Pon <code>TOPE_PAGOAHORA</code> en <code>20_000</code> y mira cuánto queda retenido.</span></li></ol><p><b>Qué observar:</b> con los topes del banco salen 1 488, 94, 25 y 13 para las tarjetas (las 25 rechazadas suman 6 544,23) y 11 pagos retenidos por 16 853,42. Un tope más bajo frena más compras honestas; uno más alto deja pasar más riesgo. El número correcto no sale de la técnica: lo decide Maritza.</p></div></section>
+<section><h2>Por dentro: colas de eventos, almacenes en memoria y réplicas</h2><div class="prose"><p>Para contestar en milisegundos a cientos de pagos por segundo, hacen falta tres piezas de ingeniería:</p><ul><li><b>Colas de eventos</b> (<i>event streaming</i>): los eventos se escriben en un registro ordenado y varios programas los leen a su ritmo. Kafka es un ejemplo del mercado. Se divide en <b>particiones</b> (<i>partitions</i>), trozos que se leen en paralelo; si se reparte por tarjeta, las compras de una misma tarjeta quedan en orden.</li><li><b>Almacenes en memoria</b> (<i>in-memory stores</i>): guardan las variables en la memoria del computador y no en el disco, porque la memoria contesta mucho más rápido. Redis es un ejemplo.</li><li><b>Réplicas</b> (<i>replicas</i>): una copia de los datos en un <b>segundo centro de datos</b>, para que la falla de un lugar no deje a Centinela sin historia.</li></ul><p>Un detalle tiene nombre: ¿cuántas decisiones hay en curso a la vez? Por la <b>ley de Little</b> (<i>Little's law</i>), es la tasa de llegada por el tiempo de cada una: 350 por segundo por 0,031 segundos son unas <b>11</b> decisiones simultáneas. Si cada una pasara a tardar medio segundo, serían 175, y ahí empiezan las colas.</p></div><figure class="fig fig-arquitectura" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 560 380" role="img" aria-label="Por dentro: los eventos llegan a una cola repartida en particiones; varios nodos de decisión leen de almacenes en memoria con réplica en un segundo centro de datos.">
+<defs><marker id="af03-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af03-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af03-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af03-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af03-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af03-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af03-6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af03-6-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="20" width="150" height="56" rx="8" class="c-apl" />
+<text x="85.0" y="44.8" text-anchor="middle" class="t t-b" style="font-size:12px">Procesadora</text>
+<text x="85.0" y="59.8" text-anchor="middle" class="t" style="font-size:12px">y switch</text>
+<path d="M160 48 L196 48" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-6-g)"/>
+<rect x="200" y="20" width="160" height="56" rx="8" class="c-tra" />
+<text x="280.0" y="44.8" text-anchor="middle" class="t t-b" style="font-size:12px">Balanceador</text>
+<text x="280.0" y="59.8" text-anchor="middle" class="t" style="font-size:12px">reparte el tráfico</text>
+<path d="M280 76 L280 100 L130 100 L130 122" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-6-g)"/>
+<rect x="70" y="124" width="120" height="56" rx="8" class="c-enl" />
+<text x="130.0" y="148.8" text-anchor="middle" class="t t-b" style="font-size:12px">Nodo 1</text>
+<text x="130.0" y="163.8" text-anchor="middle" class="t" style="font-size:12px">reglas y modelo</text>
+<path d="M130 180 L130 224" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af03-6-fis)"/>
+<path d="M280 76 L280 100 L290 100 L290 122" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-6-g)"/>
+<rect x="230" y="124" width="120" height="56" rx="8" class="c-enl" />
+<text x="290.0" y="148.8" text-anchor="middle" class="t t-b" style="font-size:12px">Nodo 2</text>
+<text x="290.0" y="163.8" text-anchor="middle" class="t" style="font-size:12px">reglas y modelo</text>
+<path d="M290 180 L290 224" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af03-6-fis)"/>
+<path d="M280 76 L280 100 L450 100 L450 122" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af03-6-g)"/>
+<rect x="390" y="124" width="120" height="56" rx="8" class="c-enl" />
+<text x="450.0" y="148.8" text-anchor="middle" class="t t-b" style="font-size:12px">Nodo 3</text>
+<text x="450.0" y="163.8" text-anchor="middle" class="t" style="font-size:12px">reglas y modelo</text>
+<path d="M450 180 L450 224" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#af03-6-fis)"/>
+<rect x="20" y="226" width="250" height="62" rx="8" class="c-fis" />
+<text x="145.0" y="253.8" text-anchor="middle" class="t t-b" style="font-size:12px">Centro de datos A</text>
+<text x="145.0" y="268.8" text-anchor="middle" class="t" style="font-size:12px">variables en memoria</text>
+<rect x="290" y="226" width="250" height="62" rx="8" class="c-fis" />
+<text x="415.0" y="253.8" text-anchor="middle" class="t t-b" style="font-size:12px">Centro de datos B</text>
+<text x="415.0" y="268.8" text-anchor="middle" class="t" style="font-size:12px">réplica</text>
+<path d="M270 257 L288 257" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-6-fis)"/>
+<path d="M360 48 L548 48 L548 342 L454 342" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-6-red)"/>
+<rect x="200" y="316" width="250" height="52" rx="8" class="c-red" />
+<text x="325.0" y="338.8" text-anchor="middle" class="t t-b" style="font-size:12px">Cola de eventos</text>
+<text x="325.0" y="353.8" text-anchor="middle" class="t" style="font-size:12px">particiones por tarjeta</text>
+<path d="M196 342 L100 342 L100 292" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af03-6-red)"/>
+<text x="10.0" y="370.0" text-anchor="start" class="t t-m" style="font-size:11px">La cola actualiza los almacenes</text>
+</svg></div><figcaption><b>Por dentro.</b> El balanceador reparte entre nodos; los nodos leen variables de un almacén en memoria con su réplica; la cola recibe cada evento para lo que se hace después (línea punteada) y alimenta los almacenes.</figcaption></figure><div class="prose"><p>Las réplicas y la consistencia entre centros de datos tienen sus propios problemas, que se estudian en <a href="https://aaramirez.github.io/sistemas-distribuidos/temario.html" target="_blank" rel="noopener">Sistemas distribuidos</a>. Los sistemas que actualizan los contadores conforme llegan los eventos se ven en el capítulo 5.</p></div></section>
+<section><h2>Ejemplos del mercado: plataformas de proveedor frente a desarrollos propios</h2><div class="prose"><p>Un banco no suele escribir todo esto desde cero. Hay dos caminos, y muchos combinan ambos.</p><div class="tbl"><table><thead><tr><th>Camino</th><th>Ejemplos públicos</th><th>A favor</th><th>En contra</th></tr></thead><tbody><tr><td>Plataforma de un proveedor</td><td><a href="https://www.fico.com/en/products/fico-falcon-fraud-manager" target="_blank" rel="noopener">FICO Falcon</a>, Feedzai, NICE Actimize, SAS Fraud Management, Featurespace</td><td>llega con reglas, pantallas y modelos aprendidos de muchos bancos</td><td>depende del proveedor y de sus tiempos</td></tr><tr><td>Desarrollo propio</td><td>colas y almacenes como Kafka, <a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/" target="_blank" rel="noopener">Flink</a> y <a href="https://redis.io/docs/latest/develop/data-types/sorted-sets/" target="_blank" rel="noopener">Redis</a></td><td>se ajusta a los datos y al banco</td><td>hay que mantenerlo y operarlo día y noche</td></tr></tbody></table></div><p><b>Centinela</b> está en el medio: es una plataforma de proveedor con reglas del banco y modelos propios de Aurora encima. La puntuación que ofrece la red de tarjetas (por ejemplo, Visa Advanced Authorization o Mastercard Decision Intelligence) es otro servicio de terceros: el banco <b>emisor</b> (<i>issuer</i>, el que entregó la tarjeta) puede usarla como un dato más.</p></div><div class="ml"><b>En la práctica</b><p>Si te piden «una consulta más» para el antifraude, pide tres números: cuánto tarda en el p99, cuánto fraude detecta que hoy se escapa y qué hace el motor si esa consulta no contesta. Una consulta a un servicio externo sin tiempo límite puede tumbar a todo el motor el día que ese servicio se ponga lento.</p></div><div class="caso"><b>Un caso real</b><p>Un banco de la región tuvo una caída de su antifraude con una regla de respaldo escrita años antes para un volumen mucho menor, que nadie había probado. Rechazó casi todo lo que no era presencial y la atención se llenó de llamadas. Desde entonces, prueba el modo degradado a propósito cada pocos meses, en horas de poco movimiento y con un tope que se puede ajustar.</p></div><div class="prose"><p><b>Lo que te llevas:</b> La decisión tiene un presupuesto de tiempo fijo; cada dato que se agrega debe ganarse su lugar en esos milisegundos.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué se gastaron los 31 ms de la compra de 73,15?</summary><p>Recepción 2, enriquecimiento 14, reglas 6, modelo 7, decisión y registro 2.</p></details><details><summary>¿Qué mide el p99 y por qué no basta con el tiempo típico?</summary><p>El tiempo que cumplen 99 de cada 100; en un viernes con 350 compras por segundo, el 1 % lento son varias personas cada segundo.</p></details><details><summary>¿Qué va en el carril sincrónico y qué en el asíncrono?</summary><p>Arriba, lo que cambia la decisión de ese pago; abajo, perfiles, grafos, casos y avisos.</p></details><details><summary>¿Por qué las reglas de respaldo viven fuera de Centinela?</summary><p>Porque si dependieran de Centinela caerían con él.</p></details><details><summary>¿Qué falló en el chequeo de salud del 14 de marzo?</summary><p>Comprobaba que el nodo estaba encendido, no que decidiera.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un «fallo gris» (<i>gray failure</i>) y por qué es más difícil de detectar que un corte total?<small>Pista: busca «gray failure» en sistemas en la nube.</small></li><li>¿Cómo funciona un «cortacircuitos» (<i>circuit breaker</i>) entre un sistema y un servicio lento?<small>Pista: busca «circuit breaker pattern».</small></li><li>¿Qué pasa con el orden de las compras de una misma tarjeta si cambia el número de particiones?<small>Pista: documentación de Apache Kafka.</small></li><li>¿Qué es la «consistencia eventual» y qué efecto puede tener en un contador de compras?<small>Pista: busca «eventual consistency».</small></li><li>¿Cuánto tarda la memoria de un computador frente a un disco sólido?<small>Pista: busca «latency numbers every programmer should know».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://research.google/pubs/the-tail-at-scale/" target="_blank" rel="noopener">Dean y Barroso: The Tail at Scale (inglés) <small>por qué pesa el percentil alto</small></a><a class="vid" href="https://kafka.apache.org/documentation/" target="_blank" rel="noopener">Apache Kafka: documentación (inglés) <small>colas y particiones</small></a><a class="vid" href="https://sre.google/sre-book/handling-overload/" target="_blank" rel="noopener">Google, libro de SRE: sobrecarga (inglés) <small>qué hacer cuando todo llega junto</small></a><a class="vid" href="https://aaramirez.github.io/procesadores-de-tarjetas/09-stand-in.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 9: stand-in <small>cuando el que no contesta es el emisor</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const X=[['Historial del dispositivo',5,9],['Geolocalización de un servicio externo',18,3],['Red de cuentas del destino (grafo)',30,12],['Lista de un consorcio externo',45,6],['Contadores de más ventanas',3,5]];
+  $('#af03a-x').innerHTML=X.map((x,i)=>'<label><input type="checkbox" data-i="'+i+'"> <span>'+x[0]+' · '+x[1]+' ms · +'+x[2]+'</span></label>').join('');
+  const marcadas=()=>[...document.querySelectorAll('[id="03-lab-1"] #af03a-x input')].filter(c=>c.checked).map(c=>+c.dataset.i);
+  function rnd(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return (seed+1)/4294967297;};}
+  function sim(ex,par){
+    const r=rnd(2028),g=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r()),t=m=>m*Math.exp(.35*g());
+    const res=[];
+    for(let k=0;k<2000;k++){
+      const base=[t(8),t(5),t(3)],extra=ex.map(i=>t(X[i][1]));
+      const l=base.concat(extra);
+      const enr=par?Math.max(...l):l.reduce((a,b)=>a+b,0);
+      res.push(t(2)+enr+t(6)+t(6)+t(7)+t(2));
+    }
+    return res.sort((a,b)=>a-b);
+  }
+  function draw(){
+    const ex=marcadas(),par=$('#af03a-m').value==='par';
+    const cons=[['perfil de la clienta',8],['comercio',5],['listas',3]].concat(ex.map(i=>[X[i][0].toLowerCase(),X[i][1]]));
+    const filas=[];let t=0;
+    const pon=(n,ms,x)=>{filas.push([n,t,ms,x]);t+=ms;};
+    pon('recepción',2);
+    if(par){const m=Math.max(...cons.map(c=>c[1]));cons.forEach(c=>filas.push([c[0],t,c[1],c[1]===m&&m>8]));t+=m;}
+    else cons.forEach(c=>pon(c[0],c[1]));
+    pon('distancia al último pago en persona',6);pon('reglas',6);pon('modelo',7);pon('decisión y registro',2);
+    const esc=Math.max(60,t)*1.05;
+    $('#af03a-g').innerHTML=filas.map(f=>'<div class="af03a-s'+(t>50&&(f[3]||f[1]+f[2]>50)?' af03a-x':'')+'"><span>'+f[0]+'</span><div class="af03a-t"><i style="left:'+(f[1]/esc*100).toFixed(1)+'%;width:'+(f[2]/esc*100).toFixed(1)+'%"></i><u style="left:'+(50/esc*100).toFixed(1)+'%"></u></div><output>'+f[2]+' ms</output></div>').join('');
+    const s=sim(ex,par),p99=s[1980],fuera=s.filter(v=>v>50).length/20;
+    const extra=ex.reduce((a,i)=>a+X[i][2],0);
+    $('#af03a-r').innerHTML='<span class="big'+(t>50?' warn':'')+'">Típico: '+t+' ms de 50</span><span>p99: '+p99.toFixed(0)+' ms · pagos fuera de plazo: '+fuera.toFixed(1).replace('.',',')+' %</span><span>Aporte de las consultas agregadas: +'+extra+' fraudes de cada 100 (inventado)</span><span class="'+(t>50?'warn':fuera>1?'warn':'ok')+'">'+(t>50?'Te pasaste: la mayoría de los pagos caería en modo degradado y ese dato no sirve de nada.':fuera>1?'El típico cabe, pero '+fuera.toFixed(1).replace('.',',')+' de cada 100 pagos no llegan a tiempo.':'Cabe con margen.')+'</span>';
+  }
+  $('#af03a-x').addEventListener('change',draw);
+  $('#af03a-m').addEventListener('change',draw);
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$,num}=window.Lab;
+  let visto=false;
+  const d=c=>String(Math.round(c/100)).replace(/\B(?=(\d{3})+$)/g,' ');
+  function datos(ataque){
+    let seed=2028;const r=()=>{seed=(seed*1664525+1013904223)>>>0;return (seed+1)/4294967297;};
+    const g=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r());
+    const prob=ataque?0.02:0.001,o=[];
+    for(let i=0;i<5400;i++){
+      const f=r()<prob,pres=r()<(f?0.25:0.72);
+      o.push({f,pres,m:Math.round((f?12000:3200)*Math.exp(1.1*g()))});
+    }
+    return o;
+  }
+  function corre(o,pol,tope){
+    let fr=0,nf=0,vn=0,vm=0;
+    o.forEach(p=>{
+      const ok=pol==='ap'?true:pol==='re'?false:(p.m<=tope*100||p.pres);
+      if(ok&&p.f){fr+=p.m;nf++;}
+      if(!ok&&!p.f){vn++;vm+=p.m;}
+    });
+    return {fr,nf,vn,vm};
+  }
+  function draw(){
+    const tope=num('#af03b-t');$('#af03b-t-o').textContent=tope;
+    if(!visto)return;
+    const o=datos($('#af03b-a').value==='b'),sel=$('#af03b-p').value;
+    const nom={ap:'Aprobar todo',re:'Rechazar todo',tope:'Hasta '+tope};
+    const r=corre(o,sel,tope);
+    $('#af03b-r').innerHTML='<span class="big">'+nom[sel]+': entraron '+r.nf+' fraudes por '+d(r.fr)+' y se perdieron '+r.vn+' ventas sanas por '+d(r.vm)+'.</span><span>Compara las tres abajo. Ninguna es gratis: se elige cuál dolor se acepta.</span>';
+    $('#af03b-c').innerHTML=['ap','re','tope'].map(k=>{const x=corre(o,k,tope);return '<div class="'+(k===sel?'af03b-on':'')+'"><b>'+nom[k]+'</b><span>Fraude que entra</span><strong>'+d(x.fr)+'</strong><span>Ventas sanas rechazadas</span><strong>'+x.vn+' · '+d(x.vm)+'</strong></div>';}).join('');
+  }
+  $('#af03b-go').addEventListener('click',()=>{visto=true;draw();});
+  $('#af03b-t').addEventListener('input',draw);
+  $('#af03b-p').addEventListener('change',draw);
+  $('#af03b-a').addEventListener('change',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

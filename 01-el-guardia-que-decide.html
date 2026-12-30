@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El guardia que decide · Motores antifraude · Motores antifraude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo decide un banco en milisegundos si una operación es de su cliente o de un ladrón: los tipos de fraude, las reglas y los modelos, los perfiles de comportamiento, la puntuación en tiempo real, la decisión de aprobar, retar o rechazar, el costo de los falsos positivos, el trabajo de los analistas y el fraude en los canales digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-guardia-que-decide">
+<header class="topbar"><a class="brand" href="index.html">Motores <b>antifraude</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 12</span><h1>El guardia que decide en milisegundos: qué es un motor antifraude</h1><p class="lede">Lunes, 03:12. Alguien carga 89,00 en una tienda del exterior con la tarjeta de Patricia, que duerme. En menos de cincuenta milisegundos, un programa del banco decide si eso es suyo o no. Esta vez decide que sí.</p><p class="descargas"><a href="01-el-guardia-que-decide.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes 10 de enero de 2028, 03:12. La tarjeta de crédito de <b>Patricia Rojas</b>, terminada en <b>4417</b>, carga <b>89,00</b> dólares en «GADGETSHOP*ONLINE», una tienda de electrónica del exterior (código de rubro, o <b>MCC</b>, <i>Merchant Category Code</i>, 5732). Patricia duerme. La tarjeta está en su cartera, sobre la mesa de noche.</p><p>En ese mismo instante, a muchos kilómetros de su casa, un programa de Banco Ejemplo recibe los datos de la compra: el monto, la hora, el país, el comercio, el aparato desde el que se hizo. Tiene menos tiempo del que dura un parpadeo. Mira lo que sabe de Patricia y le pone una nota de riesgo de <b>412</b>, en una escala de 0 a 999. La nota queda por debajo del corte, y la compra sale <b>aprobada</b>.</p><p>El martes 11 a las 07:50, Patricia ve el cargo en su app y toca «No reconozco esta compra». <b>Odalys Montiel</b>, analista de fraude del banco, abre el caso. Y <b>Maritza Colmenares</b>, la gerenta de prevención de fraude, hace la pregunta que dará vueltas en todo este curso: «¿Por qué no lo frenamos?».</p></div></section>
+<section><h2>La analogía del portero de un edificio: conoce a los vecinos, desconfía del extraño y no puede tardar</h2><div class="analogia"><b>Imagínalo así</b><p>El portero de un edificio de apartamentos lleva años en la puerta. Saluda sin mirar a la señora del cuarto piso que sale a las siete. Si llega a las tres de la mañana un desconocido que dice venir a buscar un paquete para ella, pregunta. Si es un repartidor que viene todos los jueves, lo deja pasar. No puede pedirle documento a todo el mundo, porque la gente haría fila en la vereda y se quejaría. Y no puede dejar pasar a cualquiera, porque al mes le vaciarían un apartamento.</p></div><div class="prose"><p>Un <b>motor antifraude</b> (<i>fraud detection engine</i>) es ese portero hecho programa. Conoce a sus vecinos (la historia de cada clienta), sospecha del que no encaja y tiene que decidir rápido. La analogía se rompe en tres puntos, y conviene tenerlos presentes:</p><div class="tbl"><table><thead><tr><th>El portero</th><th>El motor antifraude</th></tr></thead><tbody><tr><td>Ve una puerta y unos pocos vecinos</td><td>Ve millones de clientes a la vez</td></tr><tr><td>Puede tardar un minuto en preguntar</td><td>Tiene <b>milisegundos</b> (milésimas de segundo)</td></tr><tr><td>Reconoce caras</td><td>Solo ve datos: números, horas, países, aparatos</td></tr></tbody></table></div><p>Banco Ejemplo llama a su motor <b>Centinela</b>. Es un nombre interno: por debajo es una plataforma comprada en 2019 a un proveedor del mercado, con las reglas que escribe el banco y, desde 2022, modelos propios encima del que trae el proveedor. No es un robot que «sabe» quién es el ladrón. Es un sistema que compara y puntúa.</p></div></section>
+<section><h2>El mapa en una página: dónde va el motor en la autorización y en la banca digital</h2><div class="prose"><p>El panorama completo, con todos sus tipos de fraude, está en <a href="https://aaramirez.github.io/banca/23-deteccion-de-fraude.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. «Detección de fraude»</a>. Este curso lo abre pieza por pieza. Aquí va solo el mapa.</p><p>Centinela no es un sistema aparte al que alguien manda un informe. Está <b>en el camino</b> de la operación, y el camino depende del canal:</p><ul><li>En una compra con tarjeta, el dato viaja del comercio al <b>adquirente</b> (<i>acquirer</i>, el banco del comercio), a la red de tarjetas y a <b>Procesadora Ejemplo</b>, la empresa que procesa las tarjetas por cuenta de Banco Ejemplo. Antes de aprobar, la procesadora le pregunta a Centinela. A esto se le llama <b>autorización</b> (<i>authorization</i>): la respuesta que dice si la compra pasa. El recorrido completo está en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/07-la-autorizacion-paso-a-paso.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 7</a>.</li><li>En la banca digital (app y web), Centinela mira una transferencia <b>antes de enviarla</b>, y también los inicios de sesión y los cambios de datos (teléfono, correo, clave). Una transferencia inmediata viaja por <b>PagoAhora</b>, la red de pagos inmediatos del país; los detalles están en <a href="https://aaramirez.github.io/switch-transaccional/07-pagos-inmediatos.html" target="_blank" rel="noopener">Switch transaccional, cap. 7</a>. Detrás de la app están el <b>core</b> (<i>core banking</i>, el sistema central que lleva cuentas y saldos) y el <b><i>switch</b></i> (el programa que enruta los pagos hacia otros bancos y redes).</li></ul><p>El tiempo que se le da cambia según el camino: <b>50 milisegundos</b> en tarjetas, <b>150</b> en PagoAhora y <b>100</b> en un inicio de sesión.</p></div><figure class="fig fig-arquitectura" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 520 372" role="img" aria-label="Dónde se sienta el motor Centinela: en el camino de la autorización de la tarjeta, donde Procesadora Ejemplo lo consulta con 50 milisegundos, y en la banca digital, donde el switch lo consulta antes de enviar un pago con 150 milisegundos y la app en cada inicio de sesión con 100.">
+<defs><marker id="af01-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af01-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af01-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af01-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af01-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af01-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af01-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af01-1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="85.0" y="18.0" text-anchor="middle" class="t t-b" style="font-size:13px">Compra con tarjeta</text>
+<text x="435.0" y="18.0" text-anchor="middle" class="t t-b" style="font-size:13px">Banca digital</text>
+<rect x="10" y="32" width="150" height="50" rx="8" class="c-apl" />
+<text x="85.0" y="61.3" text-anchor="middle" class="t t-b" style="font-size:12px">Comercio</text>
+<path d="M85 82 L85 122" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-1-g)"/>
+<rect x="10" y="124" width="150" height="50" rx="8" class="c-red" />
+<text x="85.0" y="153.3" text-anchor="middle" class="t t-b" style="font-size:12px">Adquirente y red</text>
+<path d="M85 174 L85 214" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-1-g)"/>
+<rect x="10" y="216" width="150" height="50" rx="8" class="c-tra" />
+<text x="85.0" y="237.8" text-anchor="middle" class="t t-b" style="font-size:12px">Procesadora</text>
+<text x="85.0" y="252.8" text-anchor="middle" class="t" style="font-size:12px">Ejemplo</text>
+<path d="M85 266 L85 306" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-1-g)"/>
+<rect x="10" y="308" width="150" height="50" rx="8" class="c-fis" />
+<text x="85.0" y="329.8" text-anchor="middle" class="t t-b" style="font-size:12px">Banco Ejemplo:</text>
+<text x="85.0" y="344.8" text-anchor="middle" class="t" style="font-size:12px">saldo y límites</text>
+<rect x="360" y="32" width="150" height="50" rx="8" class="c-apl" />
+<text x="435.0" y="61.3" text-anchor="middle" class="t t-b" style="font-size:12px">App y web</text>
+<rect x="360" y="216" width="150" height="50" rx="8" class="c-fis" />
+<text x="435.0" y="245.3" text-anchor="middle" class="t t-b" style="font-size:12px">Switch y core</text>
+<rect x="360" y="308" width="150" height="50" rx="8" class="c-red" />
+<text x="435.0" y="337.3" text-anchor="middle" class="t t-b" style="font-size:12px">PagoAhora</text>
+<path d="M435 82 L435 214" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-1-g)"/>
+<path d="M435 266 L435 306" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-1-g)"/>
+<rect x="200" y="210" width="120" height="62" rx="8" class="c-enl" />
+<text x="260.0" y="230.3" text-anchor="middle" class="t t-b" style="font-size:12px">Centinela</text>
+<text x="260.0" y="245.3" text-anchor="middle" class="t" style="font-size:12px">puntúa y</text>
+<text x="260.0" y="260.3" text-anchor="middle" class="t" style="font-size:12px">decide</text>
+<path d="M160 241 L196 241" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af01-1-enl)"/>
+<path d="M360 241 L324 241" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af01-1-enl)"/>
+<path d="M360 57 L260 57 L260 206" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af01-1-enl)"/>
+<rect x="214.4" y="124.0" width="91.2" height="16" rx="3" style="fill:var(--card)"/>
+<text x="260.0" y="135.0" text-anchor="middle" class="t" style="font-size:11px">sesión: 100 ms</text>
+<rect x="149.4" y="285.0" width="97.1" height="16" rx="3" style="fill:var(--card)"/>
+<text x="198.0" y="296.0" text-anchor="middle" class="t" style="font-size:11px">tarjetas: 50 ms</text>
+<rect x="279.4" y="285.0" width="85.2" height="16" rx="3" style="fill:var(--card)"/>
+<text x="322.0" y="296.0" text-anchor="middle" class="t" style="font-size:11px">pagos: 150 ms</text>
+</svg></div><figcaption><b>Dónde se sienta Centinela.</b> A la izquierda, el camino de una compra con tarjeta; a la derecha, el de la banca digital. Las flechas verdes son las consultas al motor, con el tiempo que tiene para contestar cada una. El motor no está detrás de todo, haciendo un resumen mensual: está en medio, y el camino espera su respuesta.</figcaption></figure><div class="prose"><p>Ahora, el cargo de 89,00 salto a salto:</p><ol class="steps"><li><span>El comercio del exterior pide cobrar 89,00 a la tarjeta.</span></li><li><span>La red lleva la solicitud de autorización (el mensaje <b>ISO 8583</b> <code>0100</code>, el formato con el que hablan las tarjetas, explicado en <a href="https://aaramirez.github.io/banca/13-iso-8583.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 13</a>) hasta Procesadora Ejemplo.</span></li><li><span>La procesadora revisa que la tarjeta esté activa y haya límite.</span></li><li><span>La procesadora le pregunta a Centinela: ¿es ella?</span></li><li><span>Centinela puntúa: <b>412</b>. La matriz del banco para compras sin tarjeta presente dice <b>aprobar</b> por debajo de 600.</span></li><li><span>Sale la respuesta <code>0110</code> con el código <code>00</code> (aprobada), y vuelve al comercio.</span></li></ol></div><figure class="fig fig-flujo" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 560 452" role="img" aria-label="Diagrama de secuencia del cargo de 89,00 del 10 de enero de 2028 a las 03:12: el comercio pide cobrar, la red lleva la solicitud al procesador, el procesador consulta a Centinela, Centinela puntúa 412 y responde aprobar, el procesador aprueba con el código 00 y la respuesta vuelve al comercio.">
+<defs><marker id="af01-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af01-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af01-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af01-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af01-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af01-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af01-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af01-2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<path d="M56.0 52 L56.0 432" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="3.0" y="8" width="106.0" height="42" rx="8" class="c-apl" />
+<text x="56.0" y="26.0" text-anchor="middle" class="t t-b" style="font-size:11px">Comercio</text>
+<text x="56.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">del exterior</text>
+<path d="M168.0 52 L168.0 432" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="115.0" y="8" width="106.0" height="42" rx="8" class="c-red" />
+<text x="168.0" y="26.0" text-anchor="middle" class="t t-b" style="font-size:11px">Red</text>
+<text x="168.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">internacional</text>
+<path d="M280.0 52 L280.0 432" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="227.0" y="8" width="106.0" height="42" rx="8" class="c-tra" />
+<text x="280.0" y="26.0" text-anchor="middle" class="t t-b" style="font-size:11px">Procesadora</text>
+<text x="280.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">Ejemplo</text>
+<path d="M392.0 52 L392.0 432" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="339.0" y="8" width="106.0" height="42" rx="8" class="c-enl" />
+<text x="392.0" y="33.0" text-anchor="middle" class="t t-b" style="font-size:11px">Centinela</text>
+<path d="M504.0 52 L504.0 432" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="451.0" y="8" width="106.0" height="42" rx="8" class="c-fis" />
+<text x="504.0" y="26.0" text-anchor="middle" class="t t-b" style="font-size:11px">Cuenta y</text>
+<text x="504.0" y="40.0" text-anchor="middle" class="t" style="font-size:11px">tarjeta 4417</text>
+<path d="M56.0 80 L167.0 80" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af01-2-apl)"/>
+<rect x="64.3" y="62.0" width="95.3" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="74.3" cy="69.37" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="74.3" y="73.4" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<text x="123.0" y="73.0" text-anchor="middle" class="t" style="font-size:11px">cobra 89,00</text>
+<path d="M168.0 120 L279.0 120" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#af01-2-red)"/>
+<rect x="158.5" y="102.0" width="131.0" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="168.5" cy="109.37" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.5"/>
+<text x="168.5" y="113.4" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<text x="235.0" y="113.0" text-anchor="middle" class="t" style="font-size:11px">autorización 0100</text>
+<path d="M280.0 160 L503.0 160" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af01-2-tra)"/>
+<rect x="323.5" y="142.0" width="136.9" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="333.5" cy="149.37" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.5"/>
+<text x="333.5" y="153.4" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<text x="403.0" y="153.0" text-anchor="middle" class="t" style="font-size:11px">¿tarjeta y límite?</text>
+<path d="M504.0 200 L281.0 200" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af01-2-fis)"/>
+<rect x="371.1" y="182.0" width="41.9" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="381.1" cy="189.37" r="9" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.5"/>
+<text x="381.1" y="193.4" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<text x="403.0" y="193.0" text-anchor="middle" class="t" style="font-size:11px">sí</text>
+<path d="M280.0 240 L391.0 240" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af01-2-tra)"/>
+<rect x="294.3" y="222.0" width="83.5" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="304.3" cy="229.37" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.5"/>
+<text x="304.3" y="233.4" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<text x="347.0" y="233.0" text-anchor="middle" class="t" style="font-size:11px">¿es ella?</text>
+<path d="M392.0 272 L418.0 272 L418.0 286 L396.0 286" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af01-2-enl)"/>
+<rect x="424.0" y="272.0" width="95.3" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="434.0" cy="279.37" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<text x="434.0" y="283.4" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+<text x="482.7" y="283.0" text-anchor="middle" class="t" style="font-size:11px">puntúa: 412</text>
+<path d="M392.0 320 L281.0 320" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af01-2-enl)"/>
+<rect x="267.5" y="302.0" width="136.9" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="277.5" cy="309.37" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<text x="277.5" y="313.4" text-anchor="middle" class="t t-b" style="font-size:11px">7</text>
+<text x="347.0" y="313.0" text-anchor="middle" class="t" style="font-size:11px">aprobar (bajo 600)</text>
+<path d="M280.0 360 L169.0 360" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af01-2-tra)"/>
+<rect x="164.4" y="342.0" width="119.1" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="174.4" cy="349.37" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.5"/>
+<text x="174.4" y="353.4" text-anchor="middle" class="t t-b" style="font-size:11px">8</text>
+<text x="235.0" y="353.0" text-anchor="middle" class="t" style="font-size:11px">0110: código 00</text>
+<path d="M168.0 400 L57.0 400" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af01-2-red)"/>
+<rect x="73.2" y="382.0" width="77.5" height="16" rx="3" style="fill:var(--card)"/>
+<circle cx="83.2" cy="389.37" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.5"/>
+<text x="83.2" y="393.4" text-anchor="middle" class="t t-b" style="font-size:11px">9</text>
+<text x="123.0" y="393.0" text-anchor="middle" class="t" style="font-size:11px">aprobada</text>
+</svg></div><figcaption><b>El cargo de las 03:12, de punta a punta.</b> Las columnas son los participantes; el tiempo baja. Las flechas continuas son preguntas y las punteadas, respuestas. El paso 6 es Centinela pensando: ahí ocurre la nota de 412.</figcaption></figure><div class="prose"><p>¿Por qué 412 y no 900? Había señales en contra: un aparato que Patricia nunca había usado, un país que no era el suyo, la hora y que la tienda no pidió <b>3-D Secure</b> (<i>Three-Domain Secure</i>, el paso en el que el banco confirma que quien compra en línea es el dueño). Pero el monto era bajo, otras tarjetas habían comprado en ese comercio sin reclamos y la 4417 no tenía fraude anterior. Los datos de la tarjeta venían de una filtración en otro comercio, no de un descuido de Patricia; para el motor, la compra era una más de las miles de compras raras que resultan ser verdaderas. La matriz aprueba bajo 600.</p></div></section>
+<section><h2>Prevenir, detectar y responder: las tres tareas y en qué momento ocurre cada una</h2><div class="prose"><p>Proteger el dinero de Patricia no es un solo trabajo. Son tres, y ocurren en momentos distintos.</p><p>En la tabla aparecen cuatro defensas: el <b>chip</b> (<i>chip</i>, el microprocesador de la tarjeta, difícil de copiar), el <b>PIN</b> (<i>Personal Identification Number</i>, la clave numérica de la tarjeta), las <b>llaves de acceso</b> (<i>passkeys</i>, entrar con la huella o el rostro en vez de una clave) y los <b>tokens</b> (<i>tokens</i>, números sustitutos de la tarjeta, como el de la billetera del teléfono).</p><div class="tbl"><table><thead><tr><th>Tarea</th><th>En inglés</th><th>Cuándo</th><th>Ejemplos</th></tr></thead><tbody><tr><td><b>Prevenir</b></td><td><i>prevention</i></td><td>antes de la operación</td><td>el chip de la tarjeta, las llaves de acceso de la app, los límites, las alertas</td></tr><tr><td><b>Detectar</b></td><td><i>detection</i></td><td>mientras se decide, en milisegundos</td><td>Centinela puntúa la compra y decide</td></tr><tr><td><b>Responder</b></td><td><i>response</i></td><td>después, en minutos o semanas</td><td>bloquear la tarjeta, devolver el dinero, investigar, corregir la regla</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 520 360" role="img" aria-label="Las tres tareas en el tiempo: prevenir antes de que ocurra la operación, detectar mientras se decide, en milisegundos, y responder después, en minutos, horas o semanas.">
+<defs><marker id="af01-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af01-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af01-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af01-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af01-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af01-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af01-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af01-3-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="20" width="190" height="70" rx="8" class="c-apl" />
+<text x="105.0" y="51.8" text-anchor="middle" class="t t-b" style="font-size:12px">Prevenir</text>
+<text x="105.0" y="66.8" text-anchor="middle" class="t" style="font-size:12px">antes de la operación</text>
+<rect x="250" y="20" width="260" height="70" rx="8" class="caja" />
+<text x="380.0" y="51.8" text-anchor="middle" class="t" style="font-size:12px">chip y PIN, llaves de acceso</text>
+<text x="380.0" y="66.8" text-anchor="middle" class="t" style="font-size:12px">tokens, límites, avisos</text>
+<path d="M200 55 L246 55" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#af01-3-apl)"/>
+<path d="M105 90 L105 133" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-3-g)"/>
+<rect x="10" y="135" width="190" height="70" rx="8" class="c-enl" />
+<text x="105.0" y="159.3" text-anchor="middle" class="t t-b" style="font-size:12px">Detectar</text>
+<text x="105.0" y="174.3" text-anchor="middle" class="t" style="font-size:12px">mientras se decide</text>
+<text x="105.0" y="189.3" text-anchor="middle" class="t" style="font-size:12px">milisegundos</text>
+<rect x="250" y="135" width="260" height="70" rx="8" class="caja" />
+<text x="380.0" y="166.8" text-anchor="middle" class="t" style="font-size:12px">Centinela mira cada evento</text>
+<text x="380.0" y="181.8" text-anchor="middle" class="t" style="font-size:12px">y le pone una puntuación</text>
+<path d="M200 170 L246 170" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#af01-3-enl)"/>
+<path d="M105 205 L105 248" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-3-g)"/>
+<rect x="10" y="250" width="190" height="70" rx="8" class="c-tra" />
+<text x="105.0" y="274.3" text-anchor="middle" class="t t-b" style="font-size:12px">Responder</text>
+<text x="105.0" y="289.3" text-anchor="middle" class="t" style="font-size:12px">después</text>
+<text x="105.0" y="304.3" text-anchor="middle" class="t" style="font-size:12px">minutos a semanas</text>
+<rect x="250" y="250" width="260" height="70" rx="8" class="caja" />
+<text x="380.0" y="281.8" text-anchor="middle" class="t" style="font-size:12px">bloquear, llamar, reponer,</text>
+<text x="380.0" y="296.8" text-anchor="middle" class="t" style="font-size:12px">reclamar, aprender del caso</text>
+<path d="M200 285 L246 285" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af01-3-tra)"/>
+</svg></div><figcaption><b>Tres tareas, tres relojes.</b> Se lee de arriba abajo. A la izquierda, la tarea y su momento; a la derecha, con qué se hace. Detectar es la única que tiene un reloj de milisegundos.</figcaption></figure><div class="prose"><p>Prevenir es lo más barato: si una tarjeta no se puede copiar, no hay nada que detectar. Cómo funciona la app por dentro, con sus llaves de acceso, está en <a href="https://aaramirez.github.io/banca-digital/04-autenticacion-fuerte.html" target="_blank" rel="noopener">Banca digital y omnicanal, cap. 4</a>. Ninguna prevención es perfecta, así que hay que detectar. Y ninguna detección es perfecta, así que hay que saber responder: en el caso de enero, <b>Rubí Tarazona</b>, de disputas, bloqueó la 4417 el martes, abonó un crédito provisional el miércoles y el jueves envió el <b>contracargo</b> (<i>chargeback</i>, el reverso que el banco le reclama al comercio), que se cuenta en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/12-contracargos.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 12</a>. El miércoles Patricia tenía tarjeta nueva, terminada en <b>0181</b>.</p></div></section>
+<section><h2>Las piezas del motor: eventos, datos, reglas, modelos, decisión, casos</h2><div class="prose"><p>Si abres Centinela encuentras seis piezas. Cada una tiene su capítulo más adelante.</p><ol class="steps"><li><span><b>Eventos</b> (<i>events</i>): cada cosa que pasa y hay que mirar: un pago, una transferencia, una sesión, un cambio de teléfono.</span></li><li><span><b>Datos</b> (<i>data</i>): lo que se le agrega al evento. La historia de Patricia, el aparato, el comercio, las listas. Muchos se guardan en un <b>almacén de variables</b> (<i>feature store</i>), una memoria rápida donde están los datos ya calculados.</span></li><li><span><b>Reglas</b> (<i>rules</i>): condiciones escritas por personas: «si hay más de tres compras mínimas en diez minutos, frenar».</span></li><li><span><b>Modelos</b> (<i>models</i>): programas que aprendieron de operaciones pasadas cuáles se parecían a un fraude y devuelven una <b>puntuación</b> (<i>score</i>): la nota de 0 a 999.</span></li><li><span><b>Decisión</b> (<i>decision</i>): con la puntuación y las reglas, <b>aprobar</b>, <b>retar</b> (pedir una prueba más, como confirmar en la app) o <b>rechazar</b>.</span></li><li><span><b>Casos</b> (<i>cases</i>): lo que una persona revisa después, como el reclamo de Patricia.</span></li></ol></div><figure class="fig fig-flujo" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 520 462" role="img" aria-label="Las piezas del motor en cadena: eventos, enriquecimiento con datos, reglas y modelos, decisión y casos; la etiqueta de cada caso cerrado vuelve a los datos y a las reglas.">
+<defs><marker id="af01-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af01-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af01-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af01-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af01-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af01-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af01-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af01-4-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="120" y="10" width="280" height="56" rx="8" class="c-apl" />
+<text x="260.0" y="34.8" text-anchor="middle" class="t t-b" style="font-size:12px">1. Eventos</text>
+<text x="260.0" y="49.8" text-anchor="middle" class="t" style="font-size:12px">pago, transferencia, sesión, cambio de dato</text>
+<path d="M260 66 L260 88" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-4-g)"/>
+<rect x="120" y="90" width="280" height="56" rx="8" class="c-fis" />
+<text x="260.0" y="114.8" text-anchor="middle" class="t t-b" style="font-size:12px">2. Datos</text>
+<text x="260.0" y="129.8" text-anchor="middle" class="t" style="font-size:12px">historia, dispositivo, comercio, listas</text>
+<path d="M260 146 L260 168" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-4-g)"/>
+<rect x="120" y="170" width="280" height="56" rx="8" class="c-enl" />
+<text x="260.0" y="194.8" text-anchor="middle" class="t t-b" style="font-size:12px">3-4. Reglas y modelos</text>
+<text x="260.0" y="209.8" text-anchor="middle" class="t" style="font-size:12px">condiciones y puntuación de 0 a 999</text>
+<path d="M260 226 L260 248" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-4-g)"/>
+<rect x="120" y="250" width="280" height="56" rx="8" class="c-tra" />
+<text x="260.0" y="274.8" text-anchor="middle" class="t t-b" style="font-size:12px">5. Decisión</text>
+<text x="260.0" y="289.8" text-anchor="middle" class="t" style="font-size:12px">aprobar, retar o rechazar</text>
+<path d="M260 306 L260 328" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#af01-4-g)"/>
+<rect x="120" y="330" width="280" height="56" rx="8" class="c-red" />
+<text x="260.0" y="354.8" text-anchor="middle" class="t t-b" style="font-size:12px">6. Casos</text>
+<text x="260.0" y="369.8" text-anchor="middle" class="t" style="font-size:12px">lo que una analista revisa</text>
+<path d="M400 278 L470 278" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#af01-4-tra)"/>
+<rect x="442.2" y="289.0" width="55.5" height="16" rx="3" style="fill:var(--card)"/>
+<text x="470.0" y="300.0" text-anchor="middle" class="t" style="font-size:11px">responde</text>
+<path d="M120 358 L50 358 L50 118 L116 118" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af01-4-red)"/>
+<path d="M50 198 L116 198" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af01-4-red)"/>
+<rect x="120" y="408" width="280" height="46" rx="8" class="caja" />
+<text x="260.0" y="428.0" text-anchor="middle" class="t" style="font-size:11px">etiqueta: fraude o legítima</text>
+<text x="260.0" y="442.0" text-anchor="middle" class="t" style="font-size:11px">vuelve a los datos y a las reglas</text>
+<path d="M260 386 L260 406" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#af01-4-red)"/>
+<path d="M120 431 L50 431 L50 358" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4"/>
+</svg></div><figcaption><b>Las piezas y el ciclo.</b> De arriba abajo, el camino de un evento. La flecha punteada de la izquierda es la más olvidada: la decisión de la analista, la etiqueta, vuelve a los datos y a las reglas. Un motor que no recibe esa vuelta deja de aprender.</figcaption></figure><div class="prose"><p>En enero, Banco Ejemplo tenía <b>412 reglas</b> activas, y de un tercio de ellas nadie sabía quién era el dueño. El capítulo 4 las ordena. El equipo que las cuida son <b>12 analistas</b> en tres turnos (Odalys está en el de día), con <b>Aurora Salcedo</b> y otra científica de datos.</p></div><div class="ml"><b>En la práctica</b><p>Cuando alguien del banco dice «el antifraude rechazó a un cliente», pregunta qué pieza actuó. Pudo ser una <b>regla</b> («tarjeta bloqueada», que no necesita puntaje), la <b>puntuación</b> por encima del corte o una <b>analista</b> que la frenó a mano. Cada una se arregla distinto, y cada una deja rastro en la pantalla del caso.</p></div></section>
+<section><h2>Las dos pérdidas: el fraude que se escapa y la clienta honesta que se frena</h2><div class="prose"><p>Maritza pregunta por qué no se frenó el cargo de 89,00. La respuesta corta es: porque se podía, pero a un precio.</p><p>El motor puede equivocarse hacia dos lados:</p><ul><li><b>Fraude que se escapa</b> (en jerga, <b>falso negativo</b>, <i>false negative</i>): aprueba algo que no debía. Se pierde el dinero y queda el trabajo de reclamar.</li><li><b>Falsa alarma</b> (<b>falso positivo</b>, <i>false positive</i>): frena o reta algo legítimo. La clienta queda mirando «rechazada» en la caja, llama al <b>0800-555-0200</b> y a veces guarda la tarjeta en un cajón.</li></ul></div><figure class="fig fig-comparacion" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 520 300" role="img" aria-label="Las dos pérdidas: el fraude que se escapa, cuando el motor aprueba algo que no debía, y la clienta honesta frenada, cuando rechaza o reta algo legítimo. Al bajar el corte sube la segunda; al subirlo, la primera.">
+<defs><marker id="af01-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="af01-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="af01-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="af01-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="af01-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="af01-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="af01-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="af01-5-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="195.0" y="22.0" text-anchor="middle" class="t t-b" style="font-size:12px">el motor aprueba</text>
+<text x="395.0" y="22.0" text-anchor="middle" class="t t-b" style="font-size:12px">el motor frena</text>
+<text x="45.0" y="80.0" text-anchor="middle" class="t" style="font-size:12px">era</text>
+<text x="45.0" y="96.0" text-anchor="middle" class="t t-b" style="font-size:12px">fraude</text>
+<text x="45.0" y="172.0" text-anchor="middle" class="t" style="font-size:12px">era</text>
+<text x="45.0" y="188.0" text-anchor="middle" class="t t-b" style="font-size:12px">honesta</text>
+<rect x="95" y="36" width="200" height="92" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5" />
+<text x="195.0" y="71.3" text-anchor="middle" class="t t-b" style="font-size:12px">Fraude escapado</text>
+<text x="195.0" y="86.3" text-anchor="middle" class="t" style="font-size:12px">se pierde el dinero</text>
+<text x="195.0" y="101.3" text-anchor="middle" class="t" style="font-size:12px">y hay que reclamar</text>
+<rect x="295" y="36" width="200" height="92" rx="8" class="c-enl" />
+<text x="395.0" y="78.8" text-anchor="middle" class="t t-b" style="font-size:12px">Fraude detenido</text>
+<text x="395.0" y="93.8" text-anchor="middle" class="t" style="font-size:12px">el objetivo</text>
+<rect x="95" y="128" width="200" height="92" rx="8" class="caja" />
+<text x="195.0" y="170.8" text-anchor="middle" class="t t-b" style="font-size:12px">Aprobada y sana</text>
+<text x="195.0" y="185.8" text-anchor="middle" class="t" style="font-size:12px">nadie se entera</text>
+<rect x="295" y="128" width="200" height="92" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5" />
+<text x="395.0" y="163.3" text-anchor="middle" class="t t-b" style="font-size:12px">Clienta frenada</text>
+<text x="395.0" y="178.3" text-anchor="middle" class="t" style="font-size:12px">compra perdida,</text>
+<text x="395.0" y="193.3" text-anchor="middle" class="t" style="font-size:12px">llamada, enojo</text>
+<path d="M150 252 L440 252" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af01-5-w)"/>
+<path d="M440 278 L150 278" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#af01-5-w)"/>
+<rect x="198.9" y="235.0" width="192.1" height="16" rx="3" style="fill:var(--card)"/>
+<text x="295.0" y="246.0" text-anchor="middle" class="t" style="font-size:11px">frenar más: menos fraude escapa</text>
+<rect x="181.1" y="261.0" width="227.8" height="16" rx="3" style="fill:var(--card)"/>
+<text x="295.0" y="272.0" text-anchor="middle" class="t" style="font-size:11px">frenar menos: menos clientas molestas</text>
+</svg></div><figcaption><b>Cuatro resultados, dos pérdidas.</b> Las filas dicen qué era la operación; las columnas, qué hizo el motor. Las casillas rojas son las dos pérdidas. Las flechas de abajo dicen lo que pasa al mover el corte: no se pueden bajar las dos a la vez.</figcaption></figure><div class="prose"><p>Bajar el corte para atrapar el cargo de Patricia significa frenar también a todas las personas honestas cuyas compras puntúan 412 o más. La primera práctica del capítulo lo cuenta con números inventados; el capítulo 8 lo hace en serio, con precio en cada error. Un motor no busca <b>cero</b> fraude: busca la menor suma de pérdida y molestia.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El portero: decide tú</h3></div><p class="hint">Vas a recibir veinte operaciones, una por una, con lo que sabe el motor. Decide aprobar o frenar, sin saber si fueron fraude. Una ya la conoces, el cargo de las 03:12: decide como si no supieras el final. Al terminar, mira tu marcador: cuánto fraude detuviste, a cuántas clientas honestas molestaste y cuánto tardaste en decidir.</p><style>
+[id="01-lab-1"] .af01a-op{border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+[id="01-lab-1"] .af01a-op h4{margin:0;font:700 1.15rem var(--f-mono)}
+[id="01-lab-1"] .af01a-d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 14px;font:500 .88rem var(--f-display)}
+[id="01-lab-1"] .af01a-d b{color:var(--muted);font-weight:600;margin-right:4px}
+[id="01-lab-1"] .af01a-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+[id="01-lab-1"] .af01a-m div{background:var(--paper);border-radius:8px;padding:8px 10px;font:500 .8rem var(--f-display)}
+[id="01-lab-1"] .af01a-m strong{display:block;font:700 1.2rem var(--f-mono);color:var(--accent)}
+[id="01-lab-1"] .af01a-p{display:grid;grid-template-columns:repeat(20,1fr);gap:2px}
+[id="01-lab-1"] .af01a-p i{height:10px;border-radius:2px;background:var(--line)}
+[id="01-lab-1"] .af01a-p i.af01a-ok{background:var(--good)}
+[id="01-lab-1"] .af01a-p i.af01a-mal{background:var(--warm)}
+</style>
+<p class="hint">Veinte operaciones simuladas. Ves lo mismo que ve el motor; no ves si fue fraude. En la vida real el fraude es una operación de cada miles: aquí hay muchos más a propósito.</p>
+<div class="af01a-p" id="af01a-p" aria-hidden="true"></div>
+<div class="af01a-op" id="af01a-op" aria-live="polite"></div>
+<div class="btns"><button type="button" class="primary" id="af01a-ap">Aprobar</button><button type="button" id="af01a-fr">Frenar</button><button type="button" id="af01a-sig">Siguiente</button><button type="button" id="af01a-ini">Empezar de nuevo</button></div>
+<div class="readout texto" id="af01a-r" aria-live="polite"></div>
+<div class="af01a-m" id="af01a-m"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Prepara tu carpeta y juega con el corte</h3></div><p>Vas a crear la carpeta <code>antifraude</code>, con un entorno virtual (<i>virtual environment</i>, una instalación de Python aislada para este proyecto), que usan las prácticas de todo el curso, y un programa que puntúa operaciones simuladas. Necesitas <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3</a>. Usa solo la biblioteca estándar y no envía nada por la red.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>mkdir $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/antifraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Si PowerShell no deja activar el entorno, ejecuta <code>Set-ExecutionPolicy -Scope Process RemoteSigned</code> (vale solo para esa ventana) y repite la activación.</p><p>Guarda en la carpeta este programa como <code>af01_portero.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un portero de juguete: puntúa operaciones y cuenta las dos pérdidas. Todo es simulado.</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">random.seed(2028)</span>
+<span class="ln"></span>
+<span class="ln"># 1. El cargo de 89,00 del 10-1-2028 a las 03:12, parte por parte</span>
+<span class="ln">SENALES = [</span>
+<span class="ln">    ("punto de partida", 150),</span>
+<span class="ln">    ("dispositivo que ella nunca usó", 140),</span>
+<span class="ln">    ("país que ella nunca usó", 120),</span>
+<span class="ln">    ("de madrugada", 70),</span>
+<span class="ln">    ("en línea y sin 3-D Secure", 40),</span>
+<span class="ln">    ("monto bajo", -60),</span>
+<span class="ln">    ("comercio visto en otras tarjetas sin reclamos", -40),</span>
+<span class="ln">    ("la tarjeta no tiene fraude anterior", -8),</span>
+<span class="ln">]</span>
+<span class="ln">puntos = 0</span>
+<span class="ln">print("El cargo de 89,00 en GADGETSHOP*ONLINE")</span>
+<span class="ln">for nombre, valor in SENALES:</span>
+<span class="ln">    puntos += valor</span>
+<span class="ln">    print(f"  {valor:+5d}  {nombre}")</span>
+<span class="ln">print(f"  puntuación: {puntos}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 2. Cien mil operaciones: 99 900 honestas y 100 fraudes</span>
+<span class="ln">def puntuacion(media, dispersion):</span>
+<span class="ln">    return min(999, max(0, round(random.gauss(media, dispersion))))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">honestas = [puntuacion(180, 130) for _ in range(99_900)]</span>
+<span class="ln">fraudes = [puntuacion(620, 220) for _ in range(100)]</span>
+<span class="ln"></span>
+<span class="ln">print("\nCorte  fraudes detenidos  fraudes que pasan  honestas frenadas")</span>
+<span class="ln">for corte in (400, 600, 850):</span>
+<span class="ln">    detenidos = sum(p &gt;= corte for p in fraudes)</span>
+<span class="ln">    frenadas = sum(p &gt;= corte for p in honestas)</span>
+<span class="ln">    print(f"{corte:5d} {detenidos:18d} {len(fraudes) - detenidos:18d} {frenadas:18d}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 37 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con el entorno activado:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python af01_portero.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira cómo se arman los 412 puntos. Cambia el valor de «monto bajo» a <code>0</code> y vuelve a ejecutar.</span></li><li><span>Mira la segunda tabla y prueba agregar el corte <code>300</code>.</span></li></ol><p><b>Qué observar:</b> con los valores originales salen <b>412</b> puntos. Sin el descuento por monto bajo serían 472, todavía bajo 600. En la tabla, el corte 400 detiene 85 de 100 fraudes (y frenaría el cargo de Patricia), pero molesta a <b>4 609</b> personas honestas; el 600 detiene 60 y molesta a 59; el 850 detiene 18 y no molesta a nadie. Son operaciones inventadas: los puntos de cada señal son una ilustración; en los capítulos 4 y 6 verás cómo las reglas y los modelos los calculan de verdad.</p></div></section>
+<section><h2>Fraude y lavado no son lo mismo: víctima frente a cómplice</h2><div class="prose"><p>El <b>fraude</b> (<i>fraud</i>) quita dinero a alguien mediante engaño o robo: hay una víctima y quiere que se lo devuelvan. El <b>lavado</b> (<i>money laundering</i>) esconde de dónde salió un dinero ilegal para que parezca limpio: quien mueve el dinero suele ser parte de la operación y no hay alguien que llame a reclamar.</p><div class="tbl"><table><thead><tr><th></th><th>Fraude</th><th>Lavado</th></tr></thead><tbody><tr><td>Quién perjudica</td><td>a una persona o a un banco concreto</td><td>al sistema financiero y a la sociedad</td></tr><tr><td>Reloj</td><td>segundos: hay que frenar antes de que salga</td><td>días y semanas: se mira el patrón</td></tr><tr><td>Qué se hace</td><td>frenar, avisar, reponer</td><td>investigar y reportar al supervisor</td></tr></tbody></table></div><p>Los dos se cruzan en las <b>cuentas mula</b> (<i>money mule accounts</i>), cuentas que reciben el dinero robado y lo pasan a otra: el fraude las usa y el lavado las persigue. Este curso trata del fraude; la otra mitad está en <a href="https://aaramirez.github.io/prevencion-de-lavado/temario.html" target="_blank" rel="noopener">Prevención de lavado y sanciones</a> y en <a href="https://aaramirez.github.io/banca/24-prevencion-de-lavado.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 24</a>. La mula vuelve en el capítulo 12.</p></div></section>
+<section><h2>El banco ficticio, la clienta, la analista y la banda: el ejemplo que recorre el curso</h2><div class="prose"><p>Todo lo que viene ocurre en el mismo barrio de ejemplos.</p><div class="tbl"><table><thead><tr><th>Quién</th><th>Su papel</th></tr></thead><tbody><tr><td><b>Banco Ejemplo</b></td><td>un banco mediano de la región, con app, web, tarjetas y PagoAhora</td></tr><tr><td><b>Patricia Rojas</b></td><td>la clienta: farmacéutica, paga, compra en línea, viaja y transfiere</td></tr><tr><td><b>Maritza Colmenares</b></td><td>gerenta de prevención de fraude: dueña de Centinela, del presupuesto, de los umbrales y del comité de reglas</td></tr><tr><td><b>Odalys Montiel</b></td><td>analista de fraude del turno de día: revisa lo que Centinela marca, llama a clientes y escribe reglas</td></tr><tr><td><b>Aurora Salcedo</b></td><td>científica de datos del equipo: perfiles, modelos y grafos</td></tr><tr><td><b>Los Halcones</b></td><td>la banda: compra datos, prueba tarjetas, roba la línea del celular, toma cuentas, llama haciéndose pasar por el banco y recluta mulas</td></tr></tbody></table></div><p>El año del caso es <b>2028</b>. El curso empieza con el cargo de 89,00 que Centinela dejó pasar y termina con una llamada en noviembre, cuando alguien intenta que Patricia mueva su propio dinero. En cada capítulo, los Halcones prueban una jugada y el motor tiene una pieza para contestarla.</p></div><div class="caso"><b>Un caso real</b><p>Un banco mediano de la región medía su antifraude solo por el fraude detenido. El tablero mejoraba mes a mes, hasta que la atención telefónica avisó que las llamadas por tarjetas rechazadas se habían multiplicado. Desde entonces, el tablero muestra las dos pérdidas juntas: lo que se escapó y a cuántas personas se frenó sin razón.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Un motor antifraude no busca cero fraude: busca la menor suma de pérdida y molestia dentro de unos pocos milisegundos.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué respondió Centinela al cargo de 89,00 y por qué?</summary><p>Aprobó: la puntuación fue 412, por debajo de 600. Pesaron el dispositivo y el país nuevos, pero el monto era bajo, el comercio no tenía reclamos y la tarjeta no tenía fraude anterior.</p></details><details><summary>¿Qué tres tareas protegen el dinero y en qué momento ocurren?</summary><p>Prevenir (antes), detectar (mientras se decide, en milisegundos) y responder (después).</p></details><details><summary>¿Cuáles son las dos pérdidas del motor?</summary><p>El fraude que se escapa (falso negativo) y la clienta honesta frenada (falso positivo).</p></details><details><summary>¿Cuánto tiempo tiene Centinela en una compra con tarjeta y en un pago por PagoAhora?</summary><p>50 y 150 milisegundos.</p></details><details><summary>¿En qué se distingue el fraude del lavado?</summary><p>El fraude quita dinero a una víctima; el lavado esconde de dónde viene un dinero ilegal. Se cruzan en las cuentas mula.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Quién asigna el código de rubro (MCC) a un comercio y qué pasa si está mal puesto?<small>Pista: busca «merchant category code misclassification».</small></li><li>¿Qué es un «contracargo» y quién termina pagando cuando la compra no se autenticó?<small>Pista: mira cómo lo explica tu banco o una red de tarjetas.</small></li><li>¿Cuánto es un parpadeo, medido en milisegundos, y qué tanto cambia de una persona a otra?<small>Pista: busca «duración del parpadeo humano».</small></li><li>¿Cómo se filtran los datos de las tarjetas de un comercio y cómo se entera un banco?<small>Pista: busca «common point of purchase» en tarjetas.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/banca/23-deteccion-de-fraude.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 23: detección de fraude <small>el panorama que este curso abre</small></a><a class="vid" href="https://aaramirez.github.io/procesadores-de-tarjetas/07-la-autorizacion-paso-a-paso.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 7: la autorización paso a paso <small>dónde se consulta al motor</small></a><a class="vid" href="https://www.eba.europa.eu/publications-and-media/press-releases/joint-eba-ecb-report-payment-fraud-strong-authentication-remains-effective-fraudsters-are-adapting" target="_blank" rel="noopener">EBA y BCE: informe conjunto sobre fraude en los pagos (inglés) <small>cifras europeas</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // monto en centavos; f = fue fraude; p = puntuación de Centinela
+  const O=[
+    ['Sábado 11:20',8640,'Supermercados La Plaza','chip y PIN, en el país','el plástico','compra casi todos los sábados',0,31],
+    ['Lunes 03:12',8900,'GADGETSHOP*ONLINE (electrónica, exterior)','en línea, sin 3-D Secure','nunca visto','otras tarjetas compraron ahí sin reclamos; la tarjeta no tiene fraude anterior',1,412],
+    ['Viernes 23:40',1860,'Farmacia de turno, en el país','chip y PIN','el plástico','trabaja en una farmacia y sale tarde',0,120],
+    ['Martes 02:05',100,'Juegos en línea (exterior)','en línea','nunca visto','es la cuarta compra de 1,00 en 6 minutos',1,930],
+    ['Miércoles 14:10',6400,'Tienda de ropa en línea, nunca usada','en línea, con su billetera','su teléfono','primer pedido en esa tienda',0,210],
+    ['Jueves 19:30',12990,'Hogar Ejemplo en línea','en línea, con 3-D Secure','su teléfono','ya compró ahí',0,150],
+    ['Domingo 01:17',54000,'Consolas de videojuegos (exterior)','en línea','nunca visto','monto muy por encima de su promedio',1,880],
+    ['Día 1, 08:15',65000,'PagoAhora a su arrendador','transferencia desde la app','su teléfono','el mismo pago cada mes',0,20],
+    ['Martes 16:40',90000,'PagoAhora a un beneficiario nuevo','transferencia desde la web','nunca visto','la clave se cambió hace 10 minutos',1,905],
+    ['Jueves 12:05',950,'Panadería cerca de su trabajo','sin contacto','el plástico','compras chicas habituales',0,40],
+    ['Viernes 21:15',41200,'Agencia de viajes en línea (exterior)','en línea, con su billetera','su teléfono','nunca había comprado pasajes',0,610],
+    ['Lunes 04:30',20000,'Retiro en un cajero del exterior','banda magnética y PIN','el plástico (o una copia)','40 minutos antes compró en persona en el país',1,940],
+    ['Sábado 10:00',699,'Suscripción de música','cargo automático','(sin dispositivo)','el mismo cargo todos los meses',0,25],
+    ['Miércoles 13:20',1000,'Recarga de saldo de Móvil Ejemplo','en línea','nunca visto','monto habitual de una recarga',1,540],
+    ['Domingo 18:05',3500,'Estación de gasolina en otra ciudad del país','chip y PIN','el plástico','salió de viaje en auto por la mañana',0,260],
+    ['Jueves 00:50',24500,'Tienda de ropa en línea','en línea','su teléfono','pronto es el cumpleaños de su hermano',0,390],
+    ['Viernes 11:11',30000,'Tarjetas de regalo en línea','en línea','nunca visto','antes hubo tres intentos con código de seguridad errado',1,870],
+    ['Viernes 20:45',80000,'PagoAhora a un beneficiario nuevo','transferencia desde la app','su teléfono','hay una llamada en curso mientras confirma',1,780],
+    ['Martes 09:30',3500,'Curso en línea (exterior)','en línea','computadora nueva','el monto es bajo',0,470],
+    ['Lunes 15:00',4200,'Pago de la luz','desde la app','su teléfono','lo paga todos los meses',0,15]
+  ];
+  const d=c=>(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,' ');
+  let i=0,hecho=false,res=[],t0=0;
+  function cuenta(){
+    const s={fd:0,fdm:0,fe:0,fem:0,hm:0,ha:0};
+    res.forEach(r=>{const o=O[r.i];
+      if(o[6]){if(r.frena){s.fd++;s.fdm+=o[1];}else{s.fe++;s.fem+=o[1];}}
+      else{if(r.frena)s.hm++;else s.ha++;}});
+    return s;
+  }
+  function final(){
+    const cf=O.filter(o=>o[6]&&o[7]>=600).length,hf=O.filter(o=>!o[6]&&o[7]>=600).length;
+    const t=res.reduce((a,r)=>a+r.s,0)/res.length;
+    return '<span class="big">Terminaste las veinte.</span><span>Si Centinela frenara o retara todo desde 600 puntos, habría detenido '+cf+' de 8 fraudes y molestado a '+hf+' de 12 operaciones honestas. Dejaría pasar el cargo de 89,00 (412) y la recarga (540).</span><span>Tardaste en promedio '+t.toFixed(1).replace('.',',')+' segundos por decisión. Centinela tiene 0,05 segundos.</span>';
+  }
+  function draw(){
+    const o=O[i],fin=res.length===O.length;
+    $('#af01a-p').innerHTML=O.map((x,k)=>{const r=res[k];return '<i class="'+(r?((!!x[6]===r.frena)?'af01a-ok':'af01a-mal'):'')+'"></i>';}).join('');
+    $('#af01a-op').innerHTML='<div class="hint">Operación '+(i+1)+' de '+O.length+'</div><h4>'+d(o[1])+' · '+o[2]+'</h4><div class="af01a-d"><div><b>Cuándo</b>'+o[0]+'</div><div><b>Cómo</b>'+o[3]+'</div><div><b>Dispositivo</b>'+o[4]+'</div><div><b>Historia</b>'+o[5]+'</div></div>';
+    $('#af01a-ap').disabled=$('#af01a-fr').disabled=hecho;
+    $('#af01a-sig').disabled=!hecho||i===O.length-1;
+    const r=res[i];
+    if(!r)$('#af01a-r').innerHTML='<span>Decide: aprobar o frenar.</span>';
+    else{
+      const bien=!!o[6]===r.frena;
+      $('#af01a-r').innerHTML='<span class="'+(bien?'ok':'warn')+'">'+(o[6]?(r.frena?'Fraude detenido.':'Era fraude y pasó: '+d(o[1])+' perdidos.'):(r.frena?'Era ella: frenaste a una clienta honesta.':'Era ella: compra aprobada.'))+'</span><span>Centinela le puso '+o[7]+' de 999.</span>'+(fin?final():'');
+    }
+    const s=cuenta();
+    $('#af01a-m').innerHTML=[['Fraudes detenidos',s.fd+' · '+d(s.fdm)],['Fraudes que pasaron',s.fe+' · '+d(s.fem)],['Honestas molestadas',s.hm],['Honestas aprobadas',s.ha]].map(x=>'<div>'+x[0]+'<strong>'+x[1]+'</strong></div>').join('');
+  }
+  function decide(frena){
+    if(hecho)return;hecho=true;res[i]={i:i,frena:frena,s:Math.min(120,(performance.now()-t0)/1000)};draw();
+  }
+  function reinicia(){i=0;hecho=false;res=[];t0=performance.now();draw();}
+  $('#af01a-ap').addEventListener('click',()=>decide(false));
+  $('#af01a-fr').addEventListener('click',()=>decide(true));
+  $('#af01a-sig').addEventListener('click',()=>{if(i<O.length-1){i++;hecho=false;t0=performance.now();draw();}});
+  $('#af01a-ini').addEventListener('click',reinicia);
+  reinicia();
+})();
+</script>
+</body>
+</html>
